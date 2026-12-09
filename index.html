@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c08a4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Life">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>My Life · #0087</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--ink:#2f2a25;--mut:#8a8178;--line:#ece4d8;--ac:#b9803f;--red:#cf4f47;--green:#3b8f5c;--amber:#c98a1d;--blue:#4a78c0;--r:14px;--ft:system-ui,-apple-system,'Segoe UI',Roboto,'PingFang SC','Microsoft YaHei',sans-serif;--acp:color-mix(in srgb,var(--ac) 15%,var(--card));--sh:0 1px 2px rgba(60,40,20,.05),0 4px 14px rgba(60,40,20,.05)}
+[data-theme=pink]{--bg:#fdf4f6;--ac:#cc6584;--line:#f1dfe5}
+[data-theme=sage]{--bg:#f3f6f1;--ac:#5c8a68;--line:#dfe8dc}
+[data-theme=blue]{--bg:#f2f5fa;--ac:#4673b8;--line:#dde4ef}
+.dark{--bg:#1b1a19;--card:#262422;--ink:#ece7e0;--mut:#a49b90;--line:#38342f;--sh:none}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--ft);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1{font-size:24px;margin:0;letter-spacing:-.01em}h2{font-size:18px;margin:0}h3{font-size:16px;margin:0}h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:18px 0 8px;font-weight:600}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.nav{background:var(--card);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}.brand i{width:34px;height:34px;border-radius:10px;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px}.brand b{display:block;font-size:15px}.brand span{font-size:12px;color:var(--mut)}
+.nv{display:flex;align-items:center;gap:12px;border:0;background:none;padding:10px 12px;border-radius:10px;text-align:left;font-weight:500;color:var(--mut)}.nv span:first-child{font-size:18px;width:22px;text-align:center}.nv:hover{background:var(--acp);color:var(--ink)}.nv.on{background:var(--acp);color:var(--ink);font-weight:650}.nv em{margin-left:auto;font-style:normal;font-size:11px;background:var(--line);border-radius:10px;padding:0 7px}
+.main{padding:26px 32px 90px;max-width:1240px;width:100%;margin:0 auto;min-width:0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:16px;min-width:0}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:550;white-space:nowrap}.btn:hover{border-color:var(--ac)}.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pri:hover{filter:brightness(.95)}.btn.ghost{background:none;border-color:transparent}.btn.ghost:hover{background:var(--acp)}.btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}.btn.danger{color:var(--red)}.btn.pri.danger{background:var(--red);border-color:var(--red);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{border:0;background:none;color:var(--ac);padding:2px 6px;font-weight:550}.lnk.danger{color:var(--red)}.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;width:36px;height:36px;font-size:18px;line-height:1}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:20px;padding:1px 9px;background:var(--line);color:var(--ink);white-space:nowrap}.chip.green{background:#dff1e6;color:#21683d}.chip.red{background:#fbe0dd;color:#a2322b}.chip.amber{background:#fbefd5;color:#8a5a06}.chip.blue{background:#e0eafa;color:#2e5592}.chip.ac{background:var(--acp);color:var(--ac)}
+.dark .chip.green{background:#1f3a29;color:#8fd3a8}.dark .chip.red{background:#43211e;color:#f2a49c}.dark .chip.amber{background:#43341a;color:#f0c879}.dark .chip.blue{background:#1e2c45;color:#9fbdf0}
+.mut{color:var(--mut)}.sm{font-size:13px}.neg{color:var(--red)}.pos{color:var(--green)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1}.nw{white-space:nowrap}.r{text-align:right}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}.tabs button{border:0;background:none;padding:9px 12px;font-weight:550;color:var(--mut);border-bottom:2px solid transparent;white-space:nowrap}.tabs button.on{color:var(--ink);border-bottom-color:var(--ac)}
+.seg{display:inline-flex;background:var(--line);border-radius:10px;padding:3px}.seg button{border:0;background:none;border-radius:8px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--mut)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--ac) 40%,transparent);border-color:var(--ac)}textarea{resize:vertical;line-height:1.6}input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--ac)}input[type=color]{padding:2px;height:38px;width:52px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field>span{font-size:12px;font-weight:600;color:var(--mut)}.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.fgrid .full{grid-column:1/-1}.ck{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}.tbl tr:last-child td{border-bottom:0}.tbl .num{text-align:right;white-space:nowrap}.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:var(--acp)}.scroll{overflow-x:auto}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}.kpi span{font-size:12px;color:var(--mut);font-weight:600}.kpi b{display:block;font-size:22px;margin:4px 0 2px}.kpi small{color:var(--mut);font-size:12px}.kpi.bank{border-top:3px solid var(--blue)}.kpi.plan{border-top:3px solid var(--ac)}
+.bar{height:7px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:5px}.bar i.over{background:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two>*{min-width:0}
+/* overlay / modal */
+.ov{position:fixed;inset:0;background:rgba(30,22,15,.38);display:grid;place-items:center;z-index:50;padding:16px}.modal{background:var(--card);border-radius:16px;width:min(560px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.25)}.modal.wide{width:min(820px,100%)}.mh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.mb{padding:18px 20px;overflow:auto}.mf{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line);flex-wrap:wrap}.mf .l{margin-right:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:80;font-weight:550;box-shadow:0 6px 20px rgba(0,0,0,.2)}.toast.err{background:var(--red);color:#fff}
+/* diary */
+.dlay{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.mbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}.mbar b{font-size:17px;min-width:150px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cwd{text-align:center;font-size:11px;color:var(--mut);font-weight:600;padding-bottom:2px}
+.cday{position:relative;aspect-ratio:1/1;border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px}.cday .dn{position:absolute;top:4px;left:7px;font-size:12px;color:var(--mut);font-weight:600}.cday .me{font-size:24px;line-height:1}.cday .me.sm{font-size:14px;color:var(--mut)}.cday[style]{background:color-mix(in srgb,var(--mc) 16%,var(--card))}.cday.tdy .dn{color:var(--ac)}.cday.tdy{border-color:var(--ac)}.cday.on{outline:2px solid var(--ac);outline-offset:1px}.cday .nd{position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.dlist{display:flex;flex-direction:column}.drow{display:grid;grid-template-columns:78px 1fr;gap:14px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 6px;border-radius:0}.drow:hover,.drow.on{background:var(--acp)}.dl{display:flex;flex-direction:column;align-items:center}.dl b{font-size:22px;line-height:1}.dl span{font-size:12px;color:var(--mut)}.dl .me{font-size:20px;color:inherit}.dr{display:flex;flex-direction:column;gap:2px;white-space:pre-line}
+.moods{display:flex;flex-wrap:wrap;gap:6px}.mood{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:5px 11px;font-size:14px}.mood.sm{font-size:13px;padding:3px 9px}.mood.on{background:color-mix(in srgb,var(--mc) 28%,var(--card));border-color:var(--mc);font-weight:600}
+#dtext{min-height:190px}.notes{display:flex;flex-direction:column;gap:8px}.note{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--ac) 5%,var(--card))}.note p{margin:0 0 4px;white-space:pre-line}.nadd{display:flex;gap:8px;margin-top:10px}.dstate{font-size:13px}.dstate.dirty{color:var(--amber);font-weight:600}
+.mrow{display:grid;grid-template-columns:56px 1fr 52px auto auto;gap:8px;margin-bottom:8px;align-items:center}.emo{text-align:center;font-size:18px}
+/* finance */
+.qe{display:grid;grid-template-columns:130px 1fr 220px auto;gap:8px;align-items:center}.qsug{font-size:12px;color:var(--mut)}
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.flt>*{width:auto;flex:1 1 140px}.flt .q{flex:2 1 220px}
+.trow{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}.trow:hover{background:var(--acp)}.tic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px}.tamt{font-weight:650;text-align:right;white-space:nowrap}.tdate{font-size:12px;font-weight:700;color:var(--mut);padding:14px 6px 4px;text-transform:uppercase;letter-spacing:.04em}
+.fcal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.fday{border:1px solid var(--line);border-radius:10px;min-height:74px;padding:4px 6px;font-size:12px;background:var(--card);text-align:left;display:flex;flex-direction:column}.fday b{color:var(--mut)}.fday .in{color:var(--green);font-weight:600}.fday .out{color:var(--red);font-weight:600}
+.acard{display:grid;gap:4px}.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.agrid .card{margin:0}
+.wrow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line)}.wrow.h{font-size:12px;color:var(--mut);font-weight:600}
+/* cats */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.ccard{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0;overflow:hidden;text-align:left;box-shadow:var(--sh)}.ccard:hover{border-color:var(--ac)}.ccard .cimg{aspect-ratio:4/3}.ccard div.ci{padding:12px 14px}.ccard b{font-size:17px}
+.av{display:grid;place-items:center;color:#fff;font-weight:700;background-size:cover;background-position:center;overflow:hidden}.av.c{border-radius:50%}.cimg{width:100%;font-size:54px}
+.chead{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.chead .av{width:92px;height:92px;font-size:38px}
+.rem{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}.rem:last-child{border-bottom:0}.rem .av{width:32px;height:32px;font-size:14px}
+dl.dd{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:0}dl.dd dt{color:var(--mut);font-size:13px}dl.dd dd{margin:0;white-space:pre-line}
+.vcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.stats div{background:var(--acp);border-radius:12px;padding:10px 12px}.stats span{font-size:12px;color:var(--mut)}.stats b{display:block;font-size:18px}
+.chart{width:100%;height:220px}.chart text{fill:var(--mut);font-size:11px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.ph1{border:0;padding:0;background:var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1/1;position:relative}.ph1 img{width:100%;height:100%;object-fit:cover;display:block}.ph1 span{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-size:12px;padding:14px 8px 6px;text-align:left}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.files a{font-size:13px}
+.splitg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}.splitg label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px}.splitg input[type=number]{width:90px;padding:4px 6px}.custom-off .camt{display:none}
+/* scripts */
+.car{position:relative;height:400px;perspective:1300px;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;touch-action:pan-y}.stage{position:relative;width:220px;height:320px;transform-style:preserve-3d}.cbook{position:absolute;inset:0;border:0;padding:0;background:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;transform-style:preserve-3d}.cbook .book{width:220px;height:320px}.carb{position:absolute;top:50%;transform:translateY(-50%);z-index:60;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;box-shadow:var(--sh)}.carb.l{left:8px}.carb.r{right:8px}
+.book{position:relative;width:150px;height:218px;border-radius:4px 12px 12px 4px;box-shadow:inset 6px 0 0 rgba(0,0,0,.18),inset 8px 0 10px rgba(0,0,0,.12),0 10px 24px rgba(0,0,0,.22);display:flex;flex-direction:column;justify-content:space-between;padding:22px 16px 14px 22px;text-align:center;overflow:hidden;background-size:cover;background-position:center}.book .bt{font-size:22px;font-weight:700;line-height:1.25;margin-top:30%;text-shadow:0 1px 2px rgba(0,0,0,.25);word-break:break-word}.book .bm{display:flex;justify-content:space-between;font-size:12px;opacity:.92}.book.img .bt{margin-top:auto;background:rgba(0,0,0,.45);border-radius:6px;padding:4px 6px;font-size:18px}.book.img .bm{background:rgba(0,0,0,.45);border-radius:6px;padding:2px 6px;margin-top:6px}
+.deco-frame:after{content:'';position:absolute;inset:12px 10px 12px 16px;border:1.5px solid currentColor;opacity:.55;border-radius:4px;pointer-events:none}.deco-stars:after{content:'✦  ✧  ✦';position:absolute;top:16px;left:0;right:0;letter-spacing:4px;opacity:.75}.deco-dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.5px,transparent 1.6px)!important;background-size:14px 14px!important}.deco-band:before{content:'';position:absolute;left:0;right:0;top:62%;height:16px;background:currentColor;opacity:.25}
+.carinfo{text-align:center;margin-top:8px}.carinfo h2{font-size:22px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 16px}.sgi{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px}.sgi .book{transition:transform .2s}.sgi:hover .book{transform:translateY(-4px) rotate(-1deg)}
+.shead{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}.stars{font-size:22px;letter-spacing:2px}.stars button{border:0;background:none;padding:0 1px;color:var(--amber);font-size:24px}
+.sec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.sec p{white-space:pre-line;margin:6px 0 0}
+.bnav{display:none}
+@media print{body>*{display:none!important}#print{display:block!important;padding:20px;color:#000}#print table{width:100%;border-collapse:collapse}#print td,#print th{border:1px solid #999;padding:6px;text-align:left;font-size:12px}}
+#print{display:none}
+@media (max-width:860px){.dlay,.two{grid-template-columns:1fr}.qe{grid-template-columns:1fr 1fr}.qe .btn{grid-column:1/-1}.wrow{grid-template-columns:1fr 1fr;row-gap:2px}.wrow.h{display:none}.shead{grid-template-columns:1fr;justify-items:center}dl.dd{grid-template-columns:1fr}dl.dd dt{margin-top:6px}.stats{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.nav{display:none}.main{padding:16px 14px 96px}.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);gap:1px;padding:4px 0}.bnav button span:first-child{font-size:20px}.bnav button.on{color:var(--ac);font-weight:700}.car{height:340px}.stage,.cbook .book{width:180px;height:262px}h1{font-size:21px}.mrow{grid-template-columns:48px 1fr 44px;}.mrow .btn{grid-column:auto}.cgrid{grid-template-columns:1fr 1fr;gap:10px}.ccard .cimg{font-size:36px}.ccard div.ci{padding:8px 10px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi b{font-size:17px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="print"></div>
+<script>
+/* ============ basics ============ */
+const KEY = 'life-0087';
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'], MS = MONTHS.map(m => m.slice(0,3));
+const WD = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], WDL = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+/* Malaysia time (GMT+8) for every date in the app */
+const myt = () => new Date(Date.now() + 8 * 3600e3);
+const today = () => myt().toISOString().slice(0, 10);
+const nowT = () => myt().toISOString().slice(0, 16).replace('T', ' ');
+const addD = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const addM = (d, n) => { const x = new Date(d + 'T00:00:00Z'), day = x.getUTCDate(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + n); const last = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); x.setUTCDate(Math.min(day, last)); return x.toISOString().slice(0, 10); };
+const wdi = d => (new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7;
+const fd = d => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '';
+const fdt = t => t ? `${fd(t.slice(0, 10))} ${t.slice(11, 16)}` : '';
+const sum = (a, f) => a.reduce((s, x) => s + (+f(x) || 0), 0);
+const r2 = n => Math.round((+n || 0) * 100) / 100;
+const money = n => `${n < 0 ? '−' : ''}${S.settings.cur} ${Math.abs(r2(n)).toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const ymLabel = ym => `${MONTHS[+ym.slice(5, 7) - 1]} ${ym.slice(0, 4)}`;
+const opts = (list, val) => list.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(v) === String(val ?? '') ? 'selected' : ''}>${esc(l)}</option>`; }).join('');
+const chip = (t, c = '') => `<span class="chip ${c}">${esc(t)}</span>`;
+const seg = (a, list, cur, extra = '') => `<div class="seg">${list.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-a="${a}" data-v="${v}" ${extra}>${l}</button>`).join('')}</div>`;
+const tabs = (k, list, cur) => `<div class="tabs" role="tablist">${list.map(([v, l]) => `<button role="tab" class="${cur === v ? 'on' : ''}" aria-selected="${cur === v}" data-a="tab" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const bar = (v, max) => { const p = max > 0 ? Math.min(100, v / max * 100) : (v > 0 ? 100 : 0); return `<div class="bar"><i class="${max > 0 && v > max || (max <= 0 && v > 0) ? 'over' : ''}" style="width:${p}%"></i></div>`; };
+const age = b => { if (!b) return ''; const t = today(); let y = +t.slice(0, 4) - +b.slice(0, 4), m = +t.slice(5, 7) - +b.slice(5, 7); if (t.slice(8) < b.slice(8)) m--; if (m < 0) { y--; m += 12; } return y > 0 ? `${y} yr${y > 1 ? 's' : ''}${m ? ' ' + m + ' mo' : ''}` : `${Math.max(m, 0)} mo`; };
+function toast(msg, k = 'ok') { document.querySelectorAll('.toast').forEach(t => t.remove()); const t = document.createElement('div'); t.className = 'toast ' + k; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+function download(name, text, type = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+const csv = rows => '﻿' + rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+/* files are kept in the browser in this prototype; pictures are shrunk to save space */
+function readFile(f) {
+  return new Promise((res, rej) => {
+    if (f.size > 3e6) { toast(`${f.name} is larger than 3 MB`, 'err'); res(null); return; }
+    const r = new FileReader(); r.onerror = rej;
+    r.onload = () => {
+      if (!f.type.startsWith('image/')) { res(r.result); return; }
+      const img = new Image(); img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .78)); }; img.onerror = () => res(r.result); img.src = r.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
+const fileLinks = fs => fs && fs.length ? `<div class="files">${fs.map(x => `<a href="${x.src}" download="${esc(x.name)}" target="_blank">📎 ${esc(x.name)}</a>`).join('')}</div>` : '';
+
+/* ============ state ============ */
+let S;
+const U = { mod: 'diary', fin: 'overview', ym: today().slice(0, 7), dday: today(), dview: 'cal', draft: null, dirty: false, editNote: null, modal: null,
+  tf: { q: '', cat: '', acct: '', wallet: '', type: '', from: '', to: '' }, tview: 'list', tym: today().slice(0, 7), qManual: false,
+  cat: null, ctab: 'profile', catOthers: false, wtrend: 'all', album: '',
+  scr: null, stab: 'info', sview: 'carousel', sidx: 0, sf: { q: '', genre: '', rating: '', status: '', col: '' }, set: 'prefs', editSec: null };
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Browser storage is full. Remove some photos or attachments.', 'err'); } }
+function commit() { save(); render(); }
+function toBin(mod, kind, label, data) { S.bin.unshift({ id: uid(), mod, kind, label, data, at: nowT() }); }
+
+/* ============ demo data ============ */
+function seed() {
+  const T = today(), cur = T.slice(0, 7), prev = addM(cur + '-01', -1).slice(0, 7), d = n => addD(T, n), md = (ym, day) => `${ym}-${String(day).padStart(2, '0')}`, tday = +T.slice(8);
+  const moods = [['happy','Happy','😊','#f4c04e'],['calm','Calm','😌','#8cc7a1'],['tired','Tired','😴','#a7a3d9'],['sad','Sad','😢','#7fa9dc'],['angry','Angry','😠','#e2796a'],['excited','Excited','🤩','#f39bc2'],['grateful','Grateful','🥰','#f0a875']].map(([id, name, emoji, color]) => ({ id, name, emoji, color }));
+  const diary = {};
+  [[-1,'happy',['grateful'],'Kopi with Mei Ling after work. We talked about planning a trip to Penang in March.\nCats were extra clingy tonight, Mochi slept on my laptop again.'],
+   [-2,'tired',[],'Long day at the office. Month-end closing.'],
+   [-4,'calm',['grateful'],'Slow Sunday. Cleaned the house, changed the litter, read a few chapters.'],
+   [-6,'excited',['happy'],'Played 年轮 again with the gang — still the best emotional script.'],
+   [-9,'sad',['tired'],'Oreo vomited twice. Booked the vet for tomorrow if he does not eat.'],
+   [-12,'happy',[],'Bonus came in!'],[-15,'angry',['tired'],'Stuck in jam on the Federal Highway for 1.5 hours.']].forEach(([n, m, ms, t]) => { diary[d(n)] = { mood: m, moods: ms, text: t, saved: d(n) + ' 22:10' }; });
+  const notes = [[-1,'Buy Churu for Kopi','18:20'],[-1,'Penang trip: check flight prices','21:45'],[-4,'Water the plants','09:30'],[0,'Call mum tonight','08:10']].map(([n, t, h]) => ({ id: uid(), date: d(n), text: t, at: d(n) + ' ' + h }));
+  const accounts = [{ id: 'mbb', name: 'Maybank', type: 'Savings account', opening: 4200, rate: 0.25, method: 'Daily balance', freq: 'Monthly', notes: 'Salary account' },
+    { id: 'ryt', name: 'Ryt Bank', type: 'Digital bank', opening: 3000, rate: 3, method: 'Daily balance', freq: 'Daily', notes: '' },
+    { id: 'gx', name: 'GXBank', type: 'Digital bank', opening: 2500, rate: 2.5, method: 'Daily balance', freq: 'Daily', notes: '' },
+    { id: 'cash', name: 'Cash', type: 'Cash', opening: 250, rate: 0, method: '', freq: '', notes: '' }];
+  const wallets = [['live','Living Expenses','🏠','reset','pct',45],['fun','Entertainment','🎬','reset','pct',8],['ins','Insurance','🛡️','reset','fixed',250],['sav','Savings','🐷','none','pct',20],['inv','Investment','📈','carry','pct',10],['soc','Social & Gifts','🎁','carry','fixed',150],['pet','Cats','🐾','carry','fixed',400]]
+    .map(([id, name, emoji, mode, t, v]) => ({ id, name, emoji, mode, alloc: { type: t, v } }));
+  const cats = [['food','Food & Beverage','🍜','#e9a23b','live'],['transport','Transport','🚗','#5b8fd6','live'],['shop','Shopping','🛍️','#d66ba0','live'],['fun','Entertainment','🎬','#9b6bd6','fun'],['bills','Bills & Utilities','💡','#e0c43a','live'],['health','Healthcare','🩺','#e06b6b','live'],['ins','Insurance','🛡️','#5aa7a0','ins'],['edu','Education','📖','#6b8ad6','live'],['savings','Savings','🐷','#e58fb0','sav'],['invest','Investment','📈','#3f9a62','inv'],['social','Social & Gifts','🎁','#d6866b','soc'],['pets','Pets','🐾','#b08a5a','pet']]
+    .map(([id, name, emoji, color, wallet]) => ({ id: 'c-' + id, name, emoji, color, kind: 'expense', wallet }))
+    .concat([['salary','Salary','💼'],['bonus','Bonus','🎉'],['freelance','Freelance','🧑‍💻'],['interest','Bank Interest','🏦'],['cashback','Cashback','💳'],['gift','Gift','🎁'],['other','Other Income','➕']].map(([id, name, emoji]) => ({ id: 'i-' + id, name, emoji, color: '#3f9a62', kind: 'income' })));
+  const txns = [], merch = {};
+  const ex = (date, desc, amount, c, acct) => { const ct = cats.find(x => x.id === 'c-' + c); txns.push({ id: uid(), date, type: 'expense', desc, amount, cat: ct.id, acct, wallet: ct.wallet, src: 'manual', hist: [] }); merch[desc.toLowerCase()] = ct.id; };
+  const inc = (date, desc, amount, c, acct) => txns.push({ id: uid(), date, type: 'income', desc, amount, cat: 'i-' + c, acct, wallet: '', src: 'manual', hist: [] });
+  [[1,'TNB',128.4,'bills','mbb'],[2,'Grab',18.5,'transport','gx'],[3,'Tealive',9.9,'food','gx'],[5,'Shopee',64.2,'shop','ryt'],[6,'Unifi',129,'bills','mbb'],[8,'Petronas',80,'transport','mbb'],[10,'Prudential',250,'ins','mbb'],[12,'GSC Mid Valley',38,'fun','gx'],[15,'Village Grocer',142.6,'food','mbb'],[18,'Mamak dinner',24,'food','cash'],[20,'Birthday gift for Mei Ling',120,'social','ryt'],[22,'Netflix',54.9,'fun','mbb'],[27,'Guardian',32.5,'health','gx']].forEach(([n, ...r]) => ex(md(prev, n), ...r));
+  inc(md(prev, 25), 'Salary', 5800, 'salary', 'mbb'); inc(md(prev, 28), 'Ryt Bank interest', 7.12, 'interest', 'ryt'); inc(md(prev, 28), 'GXBank interest', 5.08, 'interest', 'gx'); inc(md(prev, 12), 'Year-end bonus', 2000, 'bonus', 'mbb');
+  [[1,'TNB',131.2,'bills','mbb'],[2,'Grab',22,'transport','gx'],[3,'Tealive',9.9,'food','gx'],[4,'Shopee',39.9,'shop','ryt'],[5,'Mamak dinner',18,'food','cash'],[6,'Unifi',129,'bills','mbb'],[7,'Petronas',75,'transport','mbb'],[8,'Udemy course',49.9,'edu','gx'],[9,'Village Grocer',96.3,'food','mbb'],[12,'GSC Mid Valley',42,'fun','gx'],[14,'Grab',16,'transport','gx'],[18,'Uniqlo',89.9,'shop','ryt']].filter(r => r[0] <= tday).forEach(([n, ...r]) => ex(md(cur, n), ...r));
+  const kitties = [
+    { id: 'mochi', name: 'Mochi', gender: 'Female', birthday: '2021-03-14', breed: 'British Shorthair', color: 'Blue grey', personality: 'Calm, loves sunbathing', favFood: 'Tuna mousse', favToy: 'Feather wand', habits: 'Sleeps on the laptop', notes: '', adoption: '2021-06-01', chip: '900123456789012', neutered: 'Spayed', blood: 'A', allergies: 'Chicken', conditions: '', vet: 'Klinik Haiwan SS2 · 03-7875 1234', status: 'Active', tone: '#9aa3ad', budget: 150, hHide: [] },
+    { id: 'oreo', name: 'Oreo', gender: 'Male', birthday: '2020-08-02', breed: 'Local (Tuxedo)', color: 'Black & white', personality: 'Playful, talkative', favFood: 'Chicken kibble', favToy: 'Laser pointer', habits: 'Knocks things off tables', notes: '', adoption: '2020-10-10', chip: '', neutered: 'Neutered', blood: 'A', allergies: '', conditions: 'Sensitive stomach', vet: 'Klinik Haiwan SS2 · 03-7875 1234', status: 'Active', tone: '#3a3a3a', budget: 150, hHide: [] },
+    { id: 'kopi', name: 'Kopi', gender: 'Male', birthday: '2022-11-20', breed: 'Local (Ginger tabby)', color: 'Orange', personality: 'Greedy and brave', favFood: 'Churu', favToy: 'Paper balls', habits: 'Begs at dinner', notes: '', adoption: '2023-01-15', chip: '', neutered: 'Neutered', blood: '', allergies: '', conditions: '', vet: '', status: 'Active', tone: '#d9893b', budget: 120, hHide: [] },
+    { id: 'luna', name: 'Luna', gender: 'Female', birthday: '2019-05-05', breed: 'Persian', color: 'White', personality: 'Shy, gentle', favFood: 'Wet salmon', favToy: 'Catnip mouse', habits: 'Hides under the bed', notes: 'Needs daily brushing', adoption: '2019-08-01', chip: '900987654321098', neutered: 'Spayed', blood: 'B', allergies: '', conditions: '', vet: 'Pet Medic Bangsar', status: 'Active', tone: '#d8cfc4', budget: 180, hHide: [] },
+    { id: 'tiger', name: 'Tiger', gender: 'Male', birthday: '2018-02-01', breed: 'Local', color: 'Brown tabby', personality: 'Independent', favFood: '', favToy: '', habits: '', notes: 'Rehomed to Aunty Lim in Ipoh', adoption: '2018-04-01', chip: '', neutered: 'Neutered', blood: '', allergies: '', conditions: '', vet: '', status: 'Rehomed', tone: '#8a6a45', budget: 0, hHide: [] }];
+  const cw = [];
+  [['mochi', 4.1], ['oreo', 5.2], ['kopi', 4.6], ['luna', 3.6]].forEach(([c, k], i) => { for (let m = 9; m >= 1; m--) cw.push({ id: uid(), cat: c, date: addD(d(-m * 30), i), kg: r2(k + Math.sin(m + i) * 0.15 + (9 - m) * 0.02), note: '' }); cw.push({ id: uid(), cat: c, date: d(-3 + i % 2), kg: r2(k + 0.18), note: '' }); });
+  cw.push({ id: uid(), cat: 'tiger', date: '2023-05-01', kg: 5.8, note: '' });
+  const vac = [{ id: uid(), cat: 'mochi', name: 'Tricat (F3)', date: d(-350), next: d(15), clinic: 'Klinik Haiwan SS2', batch: 'TC-2291', notes: '', files: [] },
+    { id: uid(), cat: 'oreo', name: 'Rabies', date: d(-370), next: d(-5), clinic: 'Klinik Haiwan SS2', batch: 'RB-1182', notes: '', files: [] },
+    { id: uid(), cat: 'oreo', name: 'Tricat (F3)', date: d(-200), next: d(165), clinic: 'Klinik Haiwan SS2', batch: 'TC-2033', notes: '', files: [] },
+    { id: uid(), cat: 'kopi', name: 'Tricat (F3)', date: d(-30), next: d(335), clinic: 'Klinik Haiwan SS2', batch: 'TC-2410', notes: '', files: [] },
+    { id: uid(), cat: 'luna', name: 'FeLV', date: d(-360), next: d(5), clinic: 'Pet Medic Bangsar', batch: 'FL-778', notes: '', files: [] }];
+  const visits = [{ id: uid(), cat: 'oreo', date: d(-8), clinic: 'Klinik Haiwan SS2', vet: 'Dr. Tan', reason: 'Vomiting', symptoms: 'Vomited twice, low appetite', diagnosis: 'Mild gastritis', treatment: 'Injection + bland diet for 5 days', meds: 'Famotidine', temp: 38.9, kg: 5.3, blood: 'Normal range', follow: d(3), next: '', files: [] },
+    { id: uid(), cat: 'mochi', date: d(-120), clinic: 'Klinik Haiwan SS2', vet: 'Dr. Tan', reason: 'Annual check-up', symptoms: '', diagnosis: 'Healthy', treatment: 'Dental scaling recommended next year', meds: '', temp: 38.5, kg: 4.2, blood: '', follow: '', next: '', files: [] }];
+  const meds = [{ id: uid(), cat: 'oreo', name: 'Famotidine 10 mg', dose: '1/4 tablet', start: d(-7), end: d(3), freq: 2, times: '08:00, 20:00', status: 'Ongoing', notes: 'Give with a little wet food', files: [], log: [[-6,'08:05',1],[-6,'20:10',1],[-5,'08:00',1],[-5,'20:30',0],[-1,'08:10',1],[-1,'20:00',1],[0,'08:15',1]].map(([n, h, g]) => ({ at: d(n) + ' ' + h, given: !!g })) }];
+  const hItems = ['Appetite','Water Intake','Food Intake','Energy Level','Stool Condition','Urination','Vomiting','Symptoms'].map((name, i) => ({ id: 'h' + i, name, cat: '', del: false }));
+  const health = [[-2,'oreo',{h0:'Less than usual',h3:'Low',h4:'Soft',h6:'No'},'Ate half his breakfast'],[-1,'oreo',{h0:'Normal',h3:'Normal',h4:'Normal',h6:'No'},'Back to normal'],[-1,'mochi',{h0:'Good',h1:'Normal',h3:'Active',h4:'Normal',h6:'No'},'']].map(([n, cat, vals, note]) => ({ id: uid(), cat, date: d(n), vals, note, files: [] }));
+  const foods = [{ id: 'f1', name: 'Indoor Adult', brand: 'Royal Canin', type: 'Dry Food', fav: false, allergy: false, notes: '' }, { id: 'f2', name: 'Tuna Fillet', brand: 'Applaws', type: 'Wet Food', fav: true, allergy: false, notes: '' }, { id: 'f3', name: 'Churu Tuna', brand: 'Ciao', type: 'Treats', fav: true, allergy: false, notes: '' }, { id: 'f4', name: 'Chicken & Rice', brand: 'Brand X', type: 'Dry Food', fav: false, allergy: true, notes: 'Mochi itches after eating' }];
+  const feed = [];
+  ['mochi','oreo','kopi','luna'].forEach(c => [[0,'08:00','f1','30 g','Breakfast'],[-1,'19:00','f2','1 can','Dinner'],[-1,'08:00','f1','30 g','Breakfast'],[-1,'15:00','f3','1 stick','Snack']].forEach(([n, h, f, a, m]) => feed.push({ id: uid(), cat: c, at: d(n) + 'T' + h, food: f, amount: a, meal: m, notes: '' })));
+  /* cat expenses: shared costs are split between cats; linked ones are also one Finance transaction with the same ID */
+  const cexp = [], share = ids => { const each = Math.floor(120 / ids.length * 100) / 100; return Object.fromEntries(ids.map((c, i) => [c, i ? each : r2(120 - each * (ids.length - 1))])); };
+  const ce = (id, date, category, desc, amount, split, fin, acct) => { cexp.push({ id, date, category, desc, amount, split, acct, notes: '', files: [], fin }); if (fin) txns.push({ id, date, type: 'expense', desc: `${desc} (${Object.keys(split).map(c => kitties.find(k => k.id === c).name).join(', ')})`, amount, cat: 'c-pets', acct, wallet: 'pet', src: 'cats', hist: [] }); };
+  ce('cx' + uid(), md(cur, 1 <= tday ? 1 : tday), 'Food', 'Royal Canin Indoor 10 kg', 120, share(['mochi', 'oreo', 'kopi', 'luna']), true, 'mbb');
+  ce('cx' + uid(), d(-8), 'Medical', 'Vet visit: gastritis', 185, { oreo: 185 }, true, 'mbb');
+  ce('cx' + uid(), md(prev, 20), 'Hygiene', 'Tofu litter x4', 64, { mochi: 16, oreo: 16, kopi: 16, luna: 16 }, false, 'cash');
+  ce('cx' + uid(), md(prev, 9), 'Grooming', 'Grooming for Luna', 90, { luna: 90 }, true, 'gx');
+  const scripts = [
+    { name: '年轮', genre: ['情感', '还原'], status: 'Completed', rating: 5, bg: '#5b3a29', fg: '#f4e3c3', font: 'serif', deco: 'frame', type: '盒装本', intro: '一棵老树见证了三代人的悲欢离合。', plays: [[-6, '林晚', ['Mei Ling', 'Jason', 'Aiman', 'Priya', 'Ken'], '哭到不行'], [-200, '阿青', ['Mei Ling', 'Jason', 'Wei Jie', 'Sarah', 'Ken'], '第一次玩']] },
+    { name: '雾都谜案', genre: ['推理'], status: 'Completed', rating: 4, bg: '#24364f', fg: '#dfe8f5', font: 'serif', deco: 'stars', type: '城限', intro: '维多利亚时代的伦敦，一场连环命案。', plays: [[-45, '侦探 Holmes', ['Jason', 'Wei Jie', 'Ken', 'Aiman', 'Priya', 'Sarah'], '']] },
+    { name: '午夜回声', genre: ['恐怖'], status: 'Completed', rating: 3, bg: '#17171a', fg: '#e8d9b0', font: 'serif', deco: 'band', type: '独家', intro: '废弃医院里的回声。', plays: [[-90, '护士小周', ['Mei Ling', 'Sarah', 'Ken', 'Aiman'], 'NPC 很吓人']] },
+    { name: '欢乐喜剧人', genre: ['欢乐'], status: 'Completed', rating: 4, bg: '#e86a5c', fg: '#fff7e8', font: 'hand', deco: 'dots', type: '盒装本', intro: '一场荒唐的选秀节目。', plays: [[-20, '王大锤', ['Jason', 'Priya', 'Wei Jie', 'Ken', 'Mei Ling', 'Aiman'], '笑到肚子痛']] },
+    { name: '王座之争', genre: ['阵营', '机制'], status: 'In Progress', rating: 0, bg: '#2f5641', fg: '#f1e6c8', font: 'serif', deco: 'frame', type: '城限', intro: '七大家族争夺王座。分两天玩完。', plays: [[-2, '北境公爵', ['Jason', 'Aiman', 'Wei Jie', 'Ken', 'Sarah', 'Priya', 'Mei Ling'], '第一天结束']] },
+    { name: '星河彼岸', genre: ['情感'], status: 'Want to Play', rating: 0, bg: '#5a4fb3', fg: '#fff', font: 'sans', deco: 'stars', type: '盒装本', intro: '', plays: [] }
+  ].map((s, i) => ({ id: 's' + i, name: s.name, type: s.type, genre: s.genre, status: s.status, rating: s.rating, created: d(-300 + i * 30),
+    cover: { mode: 'custom', bg: s.bg, fg: s.fg, font: s.font, deco: s.deco, img: '' },
+    info: { location: 'Mystery Room SS15', gm: 'Ah Kit', duration: '5 hours', players: '6' }, custom: [], hide: [],
+    intro: s.intro, world: i === 0 ? '民国时期的江南小镇。' : '', background: '',
+    sections: i === 0 ? [{ id: uid(), name: 'Character Introduction', text: '林晚：镇上教书先生的女儿。' }, { id: uid(), name: 'Final Reveal', text: '老树下埋着的，是那封未寄出的信。' }] : [],
+    review: i === 0 ? { free: '情感本天花板，后半段每个人都在哭。', fav: '读信环节', memorable: '最后一幕全员沉默', character: '林晚的选择很痛', disliked: '前期节奏稍慢', recommend: 'Yes' } : {},
+    collections: i === 0 ? ['My Favourite', '5 Stars Collection'] : i === 1 ? ['Best Plot Twist'] : [],
+    plays: s.plays.map(([n, ch, pl, note]) => ({ id: uid(), date: d(n), character: ch, players: pl, duration: '5 hours', location: 'Mystery Room SS15', gm: 'Ah Kit', notes: note })),
+    docs: i === 0 ? [{ id: uid(), folder: 'My Notes', name: '线索整理', kind: 'text', text: '1. 老树\n2. 信封\n3. 怀表', src: '' }] : [] }));
+  return {
+    v: 1, settings: { theme: 'cream', dark: false, cur: 'RM', remDays: 7, notif: true },
+    moods, diary, notes,
+    accounts, wallets, cats, txns, merch, transfers: [{ id: uid(), date: md(prev, 26), from: 'mbb', to: 'ryt', amount: 1500, note: 'Move to higher interest' }], realloc: [],
+    rules: [{ id: uid(), kind: 'expense', desc: 'Netflix', amount: 54.9, cat: 'c-fun', acct: 'mbb', wallet: 'fun', freq: 'monthly', every: 1, next: md(cur, 22), mode: 'auto', active: true },
+      { id: uid(), kind: 'expense', desc: 'Prudential', amount: 250, cat: 'c-ins', acct: 'mbb', wallet: 'ins', freq: 'monthly', every: 1, next: md(cur, 10), mode: 'reminder', active: true },
+      { id: uid(), kind: 'income', desc: 'Salary', amount: 5800, cat: 'i-salary', acct: 'mbb', wallet: '', freq: 'monthly', every: 1, next: md(cur, 25), mode: 'auto', active: true }],
+    savings: [{ id: uid(), date: md(prev, 26), type: 'Deposit', desc: 'Monthly savings', amount: 1000 }, { id: uid(), date: addM(md(prev, 26), -1), type: 'Deposit', desc: 'Monthly savings', amount: 1000 }, { id: uid(), date: md(prev, 14), type: 'Withdrawal', desc: 'Car service', amount: 350 }],
+    invest: [{ id: uid(), date: md(prev, 26), type: 'ASB', desc: 'Monthly ASB', amount: 500, acct: 'mbb', wallet: 'inv' }, { id: uid(), date: addM(md(prev, 5), -2), type: 'FD', desc: '12-month FD 3.65%', amount: 2000, acct: 'ryt', wallet: 'inv' }, { id: uid(), date: md(prev, 16), type: 'Gold', desc: 'Public Gold 1 g', amount: 380, acct: 'gx', wallet: 'inv' }],
+    fin: { monthly: '', start: prev, defAcct: 'mbb' },
+    kitties, cw, vac, visits, meds, hItems, health, foods, feed, cexp, photos: [], albums: ['Growing Up', 'Daily Life', 'Funny Moments', 'Medical Photos', 'Special Memories'],
+    scripts, friends: ['Mei Ling', 'Jason', 'Aiman', 'Wei Jie', 'Priya', 'Ken', 'Sarah'], genres: ['推理', '情感', '恐怖', '欢乐', '机制', '还原', '阵营'], collections: ['My Favourite', '5 Stars Collection', 'Best Plot Twist', 'Played with Friends'], folders: ['Story & Background', 'Character Information', 'Investigation & Clues', 'My Notes', 'Original Documents'],
+    bin: []
+  };
+}
+/* empty start: keeps moods, categories, wallets and lists; no records, one Cash account */
+function blank() {
+  const s = seed();
+  Object.assign(s, { diary: {}, notes: [], txns: [], merch: {}, transfers: [], realloc: [], rules: [], savings: [], invest: [], kitties: [], cw: [], vac: [], visits: [], meds: [], health: [], feed: [], cexp: [], photos: [], scripts: [], friends: [], bin: [] });
+  s.accounts = [{ id: 'cash', name: 'Cash', type: 'Cash', opening: 0, rate: 0, method: '', freq: '', notes: '' }];
+  s.fin = { monthly: '', start: today().slice(0, 7), defAcct: 'cash' };
+  s.foods = s.foods.filter(f => f.id !== 'f4');
+  return s;
+}
+function load() { let first = false; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; } if (!S || !S.v) { S = seed(); first = true; } const n = runRules(); if (n) save(); if (first) U.modal = { kind: 'welcome', p: {} }; }
+
+/* ============ events ============ */
+const A = {}, F = {}, IN = {}, C = {}, MOD = {};
+document.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el) return; const fn = A[el.dataset.a]; if (fn) fn(el.dataset, el, e); });
+document.addEventListener('submit', e => { const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault(); const fdt = new FormData(f); F[f.dataset.f](Object.fromEntries(fdt), f, fdt); });
+document.addEventListener('input', e => { const el = e.target.closest('[data-i]'); if (el && IN[el.dataset.i]) IN[el.dataset.i](el, e); });
+document.addEventListener('change', e => { const el = e.target.closest('[data-c]'); if (el && C[el.dataset.c]) C[el.dataset.c](el, e); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && U.modal) { closeModal(); return; }
+  if (U.mod === 'scripts' && !U.scr && U.sview === 'carousel' && !U.modal && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { if (e.key === 'ArrowLeft') A.carMove({ n: -1 }); if (e.key === 'ArrowRight') A.carMove({ n: 1 }); }
+});
+window.addEventListener('beforeunload', e => { if (U.dirty) { e.preventDefault(); e.returnValue = ''; } });
+/* the diary is saved by hand: leaving with unsaved changes asks first */
+function guard() { if (!U.dirty) return true; if (!confirm('Your diary has unsaved changes. Leave without saving?')) return false; U.dirty = false; U.draft = null; return true; }
+A.nav = x => { if (x.v === U.mod && !U.cat && !U.scr) return; if (!guard()) return; U.mod = x.v; U.cat = null; U.scr = null; U.modal = null; render(); window.scrollTo(0, 0); };
+A.tab = x => { U[x.k] = x.v; render(); };
+A.modal = x => { U.modal = { kind: x.k, p: { ...x } }; render(); setTimeout(() => { const f = document.querySelector('.modal [autofocus], .modal input:not([type=hidden]):not([type=checkbox]), .modal textarea'); if (f) f.focus(); }, 0); };
+A.closeModal = () => closeModal();
+A.ovClose = (x, el, e) => { if (e.target === el) closeModal(); };
+function closeModal() { U.modal = null; render(); }
+function confirmDel(what) { return confirm(`Move ${what} to the Recycle Bin?`); }
+
+/* ============ render ============ */
+const NAV = [['diary', '📔', 'My Diary', 'Diary'], ['finance', '💰', 'My Finance', 'Finance'], ['cats', '🐱', 'My Cats', 'Cats'], ['scripts', '📚', 'My Script Library', 'Scripts'], ['settings', '⚙️', 'Settings', 'Settings']];
+function render() {
+  const act = document.activeElement, aid = act && act.id, sel = aid && typeof act.selectionStart === 'number' ? [act.selectionStart, act.selectionEnd] : null;
+  const keep = [...document.querySelectorAll('[data-keep]')].map(e => [e.dataset.keep, e.scrollTop]);
+  document.documentElement.dataset.theme = S.settings.theme; document.documentElement.classList.toggle('dark', !!S.settings.dark);
+  const page = { diary: pgDiary, finance: pgFinance, cats: pgCats, scripts: pgScripts, settings: pgSettings }[U.mod]();
+  const nb = S.bin.length;
+  document.getElementById('app').innerHTML = `<div class="app"><nav class="nav" aria-label="Main"><div class="brand"><i>✿</i><div><b>My Life</b><span>#0087</span></div></div>${NAV.map(([k, i, l]) => `<button class="nv ${U.mod === k ? 'on' : ''}" data-a="nav" data-v="${k}" ${U.mod === k ? 'aria-current="page"' : ''}><span>${i}</span><span>${l}</span>${k === 'settings' && nb ? `<em title="Recycle Bin">${nb}</em>` : ''}</button>`).join('')}</nav>
+    <main class="main">${page}</main></div><nav class="bnav" aria-label="Main">${NAV.map(([k, i, , s]) => `<button class="${U.mod === k ? 'on' : ''}" data-a="nav" data-v="${k}"><span>${i}</span><span>${s}</span></button>`).join('')}</nav>${modalHTML()}`;
+  keep.forEach(([k, t]) => { const e = document.querySelector(`[data-keep="${k}"]`); if (e) e.scrollTop = t; });
+  if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(...sel); } catch (e) {} } }
+  if (U.mod === 'scripts' && !U.scr && U.sview === 'carousel') carSwipe();
+}
+function modalHTML() {
+  if (!U.modal) return ''; const fn = MOD[U.modal.kind]; if (!fn) return ''; const m = fn(U.modal.p);
+  return `<div class="ov" data-a="ovClose"><div class="modal ${m.wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(m.title)}"><div class="mh"><h3>${esc(m.title)}</h3><button class="ib" data-a="closeModal" aria-label="Close">✕</button></div><div class="mb" data-keep="mb">${m.body}</div>${m.foot != null ? `<div class="mf">${m.foot}</div>` : ''}</div></div>`;
+}
+const ph = (t, acts = '') => `<div class="ph"><div><h1>${t}</h1></div>${acts ? `<div class="acts">${acts}</div>` : ''}</div>`;
+
+/* =====================================================================
+   MODULE 01 · MY DIARY
+   ===================================================================== */
+const mood = id => S.moods.find(m => m.id === id);
+function draft() { if (!U.draft || U.draft.d !== U.dday) { const e = S.diary[U.dday]; U.draft = { d: U.dday, mood: e ? e.mood : '', moods: e ? [...e.moods] : [], text: e ? e.text : '' }; } return U.draft; }
+function pgDiary() {
+  const [y, m] = U.ym.split('-').map(Number);
+  const head = ph('My Diary', seg('dView', [['cal', 'Calendar'], ['list', 'List']], U.dview) + `<button class="btn" data-a="modal" data-k="moods">Moods</button>`);
+  const mbar = `<div class="mbar"><button class="ib" data-a="dMonth" data-n="-1" aria-label="Previous month">‹</button><b>${MONTHS[m - 1]} ${y}</b><button class="ib" data-a="dMonth" data-n="1" aria-label="Next month">›</button><span class="grow"></span><button class="btn sm" data-a="dToday">Today</button></div>`;
+  return head + `<div class="dlay"><section class="card">${mbar}${U.dview === 'cal' ? calHTML() : listHTML()}</section><section class="card">${dayHTML()}</section></div>`;
+}
+function calHTML() {
+  const [y, m] = U.ym.split('-').map(Number), off = wdi(U.ym + '-01'), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), t = today();
+  let h = WD.map(d => `<div class="cwd">${d}</div>`).join('') + '<div></div>'.repeat(off);
+  for (let d = 1; d <= n; d++) {
+    const ds = `${U.ym}-${String(d).padStart(2, '0')}`, e = S.diary[ds], md = e && mood(e.mood), nn = S.notes.some(x => x.date === ds);
+    h += `<button class="cday ${ds === U.dday ? 'on' : ''} ${ds === t ? 'tdy' : ''}" data-a="dDay" data-d="${ds}" ${md ? `style="--mc:${md.color}"` : ''} aria-label="${fd(ds)}${md ? ', ' + esc(md.name) : ''}"><span class="dn">${d}</span>${md ? `<span class="me">${md.emoji}</span>` : e ? '<span class="me sm">✎</span>' : ''}${nn ? '<i class="nd"></i>' : ''}</button>`;
+  }
+  return `<div class="cal">${h}</div>`;
+}
+function listHTML() {
+  const days = [...new Set([...Object.keys(S.diary), ...S.notes.map(n => n.date)])].filter(d => d.startsWith(U.ym)).sort().reverse();
+  if (!days.length) return `<div class="empty">No diary in ${ymLabel(U.ym)}</div>`;
+  return `<div class="dlist">${days.map(d => { const e = S.diary[d], md = e && mood(e.mood), nn = S.notes.filter(x => x.date === d).length;
+    return `<button class="drow ${d === U.dday ? 'on' : ''}" data-a="dDay" data-d="${d}"><span class="dl"><b>${d.slice(8)}</b><span>${WD[wdi(d)]}</span>${md ? `<span class="me">${md.emoji}</span>` : ''}</span><span class="dr">${e && e.text ? esc(e.text.length > 160 ? e.text.slice(0, 160) + '…' : e.text) : '<span class="mut">No main diary</span>'}${nn ? `<span class="mut sm">${nn} quick note${nn > 1 ? 's' : ''}</span>` : ''}</span></button>`; }).join('')}</div>`;
+}
+function dayHTML() {
+  const d = draft(), e = S.diary[U.dday], notes = S.notes.filter(n => n.date === U.dday).sort((a, b) => a.at.localeCompare(b.at)), live = S.moods.filter(m => !m.del);
+  const mm = live.map(m => `<button class="mood ${d.mood === m.id ? 'on' : ''}" style="--mc:${m.color}" data-a="dMood" data-id="${m.id}" aria-pressed="${d.mood === m.id}">${m.emoji} ${esc(m.name)}</button>`).join('');
+  const am = live.filter(m => m.id !== d.mood).map(m => `<button class="mood sm ${d.moods.includes(m.id) ? 'on' : ''}" style="--mc:${m.color}" data-a="dMood2" data-id="${m.id}" aria-pressed="${d.moods.includes(m.id)}">${m.emoji} ${esc(m.name)}</button>`).join('');
+  return `<div class="ch"><h2>${WDL[wdi(U.dday)]}, ${fd(U.dday)}</h2><span id="dstate" class="dstate ${U.dirty ? 'dirty' : 'mut'}">${U.dirty ? 'Unsaved changes' : e ? 'Saved ' + fdt(e.saved) : ''}</span></div>
+    <h4>Main mood</h4><div class="moods">${mm}</div>
+    <h4>Other moods</h4><div class="moods">${am || '<span class="mut sm">—</span>'}</div>
+    <h4>Main diary</h4><textarea id="dtext" data-i="dText" rows="8" placeholder="How was your day?" aria-label="Main diary">${esc(d.text)}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn pri" data-a="dSave">Save</button>${U.dirty ? `<button class="btn ghost" data-a="dRevert">Discard changes</button>` : ''}<span class="grow"></span>${e ? `<button class="btn ghost danger" data-a="dDel">Delete</button>` : ''}</div>
+    <h4>Quick notes${notes.length ? ` · ${notes.length}` : ''}</h4>
+    <div class="notes">${notes.map(n => U.editNote === n.id
+      ? `<form class="note" data-f="noteEdit" data-id="${n.id}"><textarea id="ne-${n.id}" name="text" rows="2" required>${esc(n.text)}</textarea><div class="row" style="margin-top:6px"><button class="btn sm pri">Save</button><button type="button" class="btn sm ghost" data-a="noteCancel">Cancel</button></div></form>`
+      : `<div class="note"><p>${esc(n.text)}</p><div class="row between"><span class="mut sm">${n.at.slice(11, 16)}</span><span><button class="lnk" data-a="noteEdit" data-id="${n.id}">Edit</button><button class="lnk danger" data-a="noteDel" data-id="${n.id}">Delete</button></span></div></div>`).join('')}</div>
+    <form class="nadd" data-f="noteAdd"><input id="nadd" name="text" placeholder="Add a quick note" autocomplete="off" required aria-label="New quick note"><button class="btn">Add</button></form>`;
+}
+A.dView = x => { U.dview = x.v; render(); };
+A.dDay = x => { if (x.d === U.dday) return; if (!guard()) return; U.dday = x.d; U.draft = null; U.editNote = null; render(); };
+A.dMonth = x => { if (!guard()) return; const n = addM(U.ym + '-01', +x.n); U.ym = n.slice(0, 7); U.dday = U.ym === today().slice(0, 7) ? today() : n; U.draft = null; render(); };
+A.dToday = () => { if (!guard()) return; U.ym = today().slice(0, 7); U.dday = today(); U.draft = null; render(); };
+A.dMood = x => { const d = draft(); d.mood = d.mood === x.id ? '' : x.id; d.moods = d.moods.filter(i => i !== d.mood); U.dirty = true; render(); };
+A.dMood2 = x => { const d = draft(); d.moods = d.moods.includes(x.id) ? d.moods.filter(i => i !== x.id) : [...d.moods, x.id]; U.dirty = true; render(); };
+IN.dText = t => { draft().text = t.value; if (!U.dirty) { U.dirty = true; render(); } };
+A.dRevert = () => { U.dirty = false; U.draft = null; render(); };
+A.dSave = () => { const d = draft(); if (!d.text.trim() && !d.mood && !d.moods.length) { toast('Write something or choose a mood first', 'err'); return; } S.diary[U.dday] = { mood: d.mood, moods: d.moods, text: d.text, saved: nowT() }; U.dirty = false; toast('Diary saved'); commit(); };
+A.dDel = () => { if (!confirmDel('this diary')) return; toBin('Diary', 'diary', `Diary · ${fd(U.dday)}`, { date: U.dday, entry: S.diary[U.dday] }); delete S.diary[U.dday]; U.draft = null; U.dirty = false; toast('Moved to Recycle Bin'); commit(); };
+F.noteAdd = v => { S.notes.push({ id: uid(), date: U.dday, text: v.text.trim(), at: nowT() }); commit(); document.getElementById('nadd').focus(); };
+A.noteEdit = x => { U.editNote = x.id; render(); const t = document.getElementById('ne-' + x.id); if (t) t.focus(); };
+A.noteCancel = () => { U.editNote = null; render(); };
+F.noteEdit = (v, f) => { S.notes.find(n => n.id === f.dataset.id).text = v.text.trim(); U.editNote = null; toast('Quick note saved'); commit(); };
+A.noteDel = x => { const n = S.notes.find(n => n.id === x.id); if (!confirmDel('this quick note')) return; toBin('Diary', 'note', `Quick note · ${fd(n.date)} · ${n.text.slice(0, 40)}`, n); S.notes = S.notes.filter(y => y !== n); toast('Moved to Recycle Bin'); commit(); };
+MOD.moods = () => ({ title: 'Moods', body: `${S.moods.filter(m => !m.del).map(m => `<form class="mrow" data-f="moodSave" data-id="${m.id}"><input name="emoji" value="${esc(m.emoji)}" class="emo" maxlength="4" required aria-label="Emoji"><input name="name" value="${esc(m.name)}" required aria-label="Name"><input type="color" name="color" value="${m.color}" aria-label="Colour"><button class="btn sm">Save</button><button type="button" class="btn sm ghost danger" data-a="moodDel" data-id="${m.id}">Delete</button></form>`).join('')}
+  <h4>New mood</h4><form class="mrow" data-f="moodSave" data-id=""><input name="emoji" placeholder="🙂" class="emo" maxlength="4" required aria-label="Emoji"><input name="name" placeholder="Name" required aria-label="Name"><input type="color" name="color" value="#f0b35a" aria-label="Colour"><button class="btn sm pri">Add</button></form>`, foot: `<button class="btn" data-a="closeModal">Done</button>` });
+F.moodSave = (v, f) => { const id = f.dataset.id; if (id) { Object.assign(mood(id), { emoji: v.emoji, name: v.name.trim(), color: v.color }); toast('Mood saved'); } else { S.moods.push({ id: uid(), emoji: v.emoji, name: v.name.trim(), color: v.color }); toast('Mood added'); } commit(); };
+/* a deleted mood is hidden from the pickers but past days keep showing it */
+A.moodDel = x => { if (!confirm('Delete this mood? Past days keep it.')) return; mood(x.id).del = true; commit(); };
+
+/* =====================================================================
+   MODULE 02 · MY FINANCE   (Bank balance ≠ Budget balance)
+   ===================================================================== */
+const acct = id => S.accounts.find(a => a.id === id), wal = id => S.wallets.find(w => w.id === id), fcat = id => S.cats.find(c => c.id === id);
+const curYM = () => today().slice(0, 7);
+function acctBal(id) { const a = acct(id); return r2(+a.opening + sum(S.txns.filter(t => t.acct === id), t => t.type === 'income' ? t.amount : -t.amount) + sum(S.transfers.filter(t => t.to === id), t => t.amount) - sum(S.transfers.filter(t => t.from === id), t => t.amount) - sum(S.invest.filter(t => t.acct === id), t => t.amount)); }
+const bankTotal = () => sum(S.accounts, a => acctBal(a.id));
+const incomeOf = ym => sum(S.txns.filter(t => t.type === 'income' && t.date.startsWith(ym)), t => t.amount);
+const expenseOf = ym => sum(S.txns.filter(t => t.type === 'expense' && t.date.startsWith(ym)), t => t.amount);
+const allocOf = w => w.alloc.type === 'pct' ? r2(S.fin.monthly * w.alloc.v / 100) : r2(w.alloc.v);
+const monthsBetween = (a, b) => { const o = []; let c = a; while (c <= b && o.length < 240) { o.push(c); c = addM(c + '-01', 1).slice(0, 7); } return o; };
+const reNet = (wid, ym) => sum(S.realloc.filter(r => r.to === wid && r.date.startsWith(ym)), r => r.amount) - sum(S.realloc.filter(r => r.from === wid && r.date.startsWith(ym)), r => r.amount);
+const spentW = (wid, ym) => sum(S.txns.filter(t => t.type === 'expense' && t.wallet === wid && t.date.startsWith(ym)), t => t.amount) + sum(S.invest.filter(t => t.wallet === wid && t.date.startsWith(ym)), t => t.amount);
+/* Reset Monthly: this month only. Carry Forward / No Monthly Budget: everything since the budget start month adds up */
+function wState(w) {
+  const cur = curYM(), ms = w.mode === 'reset' ? [cur] : monthsBetween(S.fin.start, cur);
+  const avail = r2(sum(ms, m => allocOf(w) + reNet(w.id, m))), spent = r2(sum(ms, m => spentW(w.id, m)));
+  return { alloc: allocOf(w), avail, spent, left: r2(avail - spent), month: r2(spentW(w.id, cur)), carried: w.mode === 'reset' ? 0 : r2(avail - allocOf(w) - reNet(w.id, cur) - (spent - spentW(w.id, cur))) };
+}
+const nextDate = (d, f, k = 1) => f === 'weekly' ? addD(d, 7 * k) : f === 'yearly' ? addM(d, 12 * k) : f === 'custom' ? addD(d, +k || 30) : addM(d, k);
+/* automatic rules create their transactions when they fall due; each carries the rule's ID so it is never made twice */
+function runRules() {
+  const t = today(); let n = 0;
+  S.rules.forEach(r => { if (!r.active || r.mode !== 'auto') return; let g = 0; while (r.next <= t && g < 60) { if (!S.txns.some(x => x.rule === r.id && x.date === r.next)) { S.txns.push({ id: uid(), date: r.next, type: r.kind, desc: r.desc, amount: +r.amount, cat: r.cat, acct: r.acct, wallet: r.kind === 'expense' ? r.wallet : '', src: 'auto', rule: r.id, hist: [] }); n++; } r.next = nextDate(r.next, r.freq, r.every); g++; } });
+  return n;
+}
+const KW = [['grab|uber|petronas|shell|caltex|toll|lrt|mrt|parking|touch ?n ?go|bolt', 'Transport'], ['mcd|kfc|starbucks|kopi|restaurant|cafe|food|nasi|mamak|tealive|zus|grocer|lotus|aeon|99 speedmart|dinner|lunch|breakfast', 'Food & Beverage'], ['shopee|lazada|uniqlo|ikea|mall|zara|h&m', 'Shopping'], ['tnb|unifi|maxis|celcom|digi|syabas|air selangor|indah water|astro|bill', 'Bills & Utilities'], ['netflix|spotify|cinema|gsc|tgv|steam|disney', 'Entertainment'], ['clinic|klinik|pharmacy|guardian|watsons|hospital|dental', 'Healthcare'], ['insurance|takaful|prudential|aia|great eastern|allianz', 'Insurance'], ['course|udemy|tuition|book', 'Education'], ['gift|angpau|ang pau|wedding|birthday', 'Social & Gifts'], ['cat|vet|litter|whiskas|royal canin|churu', 'Pets']];
+/* category suggestion: same description used before → its category; otherwise a keyword guess. The user can always change it */
+function suggestCat(desc) {
+  const k = (desc || '').trim().toLowerCase(); if (k.length < 2) return null;
+  if (S.merch[k] && fcat(S.merch[k]) && !fcat(S.merch[k]).del) return { id: S.merch[k], why: 'used before' };
+  const hit = Object.keys(S.merch).find(m => m.length > 2 && (k.startsWith(m) || m.startsWith(k))); if (hit && fcat(S.merch[hit])) return { id: S.merch[hit], why: 'used before' };
+  const kw = KW.find(([re]) => new RegExp(re).test(k)); if (kw) { const c = S.cats.find(c => c.name === kw[1] && !c.del); if (c) return { id: c.id, why: 'suggested' }; }
+  return null;
+}
+const catOpts = (kind, val) => opts([['', 'Choose category'], ...S.cats.filter(c => (!kind || c.kind === kind) && (!c.del || c.id === val)).map(c => [c.id, `${c.emoji} ${c.name}`])], val);
+const acctOpts = (val, blank) => opts([...(blank ? [['', blank]] : []), ...S.accounts.map(a => [a.id, a.name])], val);
+const walOpts = (val, blank) => opts([...(blank ? [['', blank]] : []), ...S.wallets.map(w => [w.id, `${w.emoji} ${w.name}`])], val);
+const FTABS = [['overview', 'Overview'], ['txns', 'Transactions'], ['accounts', 'Bank accounts'], ['wallets', 'Budget wallets'], ['recurring', 'Recurring'], ['si', 'Savings & investments'], ['cats', 'Categories']];
+function pgFinance() {
+  return ph('My Finance', `<button class="btn" data-a="modal" data-k="transfer" data-t="bank">⇄ Transfer</button><button class="btn pri" data-a="modal" data-k="txn">＋ Transaction</button>`) + tabs('fin', FTABS, U.fin) +
+    ({ overview: finOverview, txns: finTxns, accounts: finAccounts, wallets: finWallets, recurring: finRecurring, si: finSI, cats: finCats }[U.fin])();
+}
+function finOverview() {
+  const cur = curYM(), ws = S.wallets.map(w => ({ w, s: wState(w) })), alloc = sum(ws, x => x.s.alloc), exp = expenseOf(cur), left = sum(ws, x => x.s.left), mn = MS[+cur.slice(5) - 1];
+  const due = S.rules.filter(r => r.active && r.mode === 'reminder' && r.next <= addD(today(), S.settings.remDays)).sort((a, b) => a.next.localeCompare(b.next));
+  const recent = S.txns.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  return `<div class="kpis"><div class="kpi bank"><span>Total bank balance</span><b>${money(bankTotal())}</b><small>Real money · ${S.accounts.length} accounts</small></div><div class="kpi plan"><span>Budget allocated · ${mn}</span><b>${money(alloc)}</b><small>${S.fin.monthly === '' || S.fin.monthly == null ? `<button class="lnk" style="padding:0" data-a="setMonthly">Enter monthly amount</button>` : `Plan of ${money(S.fin.monthly)}`}</small></div><div class="kpi"><span>Expenses · ${mn}</span><b>${money(exp)}</b><small>Income ${money(incomeOf(cur))}</small></div><div class="kpi plan"><span>Remaining budget</span><b class="${left < 0 ? 'neg' : ''}">${money(left)}</b><small>Left in all wallets</small></div></div>
+  ${due.length ? `<section class="card"><div class="ch"><h3>Due soon</h3></div>${due.map(r => `<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(r.desc)} <span class="mut sm">· ${fd(r.next)}</span> ${r.next < today() ? chip('Overdue', 'red') : r.next === today() ? chip('Today', 'amber') : ''}</span><span class="row"><b>${money(r.amount)}</b><button class="btn sm pri" data-a="ruleRecord" data-id="${r.id}">Record payment</button></span></div>`).join('')}</section>` : ''}
+  <div class="two"><section class="card"><div class="ch"><h3>Bank accounts</h3><button class="lnk" data-a="tab" data-k="fin" data-v="accounts">All</button></div><table class="tbl">${S.accounts.map(a => `<tr><td>${esc(a.name)}<br><span class="mut sm">${esc(a.type)}</span></td><td class="num"><b>${money(acctBal(a.id))}</b></td></tr>`).join('')}</table></section>
+  <section class="card"><div class="ch"><h3>Budget wallets · ${mn}</h3><button class="lnk" data-a="tab" data-k="fin" data-v="wallets">All</button></div>${ws.map(({ w, s }) => `<div style="margin-bottom:10px"><div class="row between sm"><span>${w.emoji} ${esc(w.name)}</span><span><b class="${s.left < 0 ? 'neg' : ''}">${money(s.left)}</b> <span class="mut">left of ${money(s.avail)}</span></span></div>${bar(s.spent, s.avail)}</div>`).join('')}</section></div>
+  <section class="card"><div class="ch"><h3>Recent transactions</h3><button class="lnk" data-a="tab" data-k="fin" data-v="txns">All</button></div>${recent.map(txRow).join('') || '<div class="empty">No transactions</div>'}</section>`;
+}
+function txRow(t) {
+  const c = fcat(t.cat), a = acct(t.acct), w = wal(t.wallet);
+  return `<div class="trow" data-a="modal" data-k="txn" data-id="${t.id}"><span class="tic" style="background:${c ? c.color + '26' : 'var(--line)'}">${c ? c.emoji : '•'}</span><span style="min-width:0"><b>${esc(t.desc)}</b> ${t.src === 'auto' ? chip('Auto', 'blue') : ''}${t.src === 'cats' ? chip('🐱 My Cats', 'ac') : ''}${t.hist && t.hist.length ? chip('Edited') : ''}<br><span class="mut sm">${fd(t.date)} · ${c ? esc(c.name) : 'Uncategorised'} · ${a ? esc(a.name) : '—'}${w ? ' · ' + esc(w.name) : ''}</span></span><span class="tamt ${t.type === 'income' ? 'pos' : ''}">${t.type === 'income' ? '+' : '−'}${money(t.amount)}</span></div>`;
+}
+function txFiltered() {
+  const f = U.tf, q = f.q.trim().toLowerCase();
+  return S.txns.filter(t => (!q || (t.desc + ' ' + (fcat(t.cat) || {}).name).toLowerCase().includes(q)) && (!f.cat || t.cat === f.cat) && (!f.acct || t.acct === f.acct) && (!f.wallet || t.wallet === f.wallet) && (!f.type || t.type === f.type) && (!f.from || t.date >= f.from) && (!f.to || t.date <= f.to))
+    .sort((a, b) => b.date.localeCompare(a.date) || (b.id > a.id ? 1 : -1));
+}
+function finTxns() {
+  const f = U.tf, list = txFiltered(), anyF = f.q || f.cat || f.acct || f.wallet || f.type || f.from || f.to;
+  const s0 = suggestCat(U.qdesc || '');
+  const quick = `<form class="card qe" data-f="quick" autocomplete="off"><input id="qa" name="amount" type="number" step="0.01" min="0.01" placeholder="Amount" required aria-label="Amount"><input id="qdesc" name="desc" data-i="qDesc" placeholder="What was it? e.g. Grab, Tealive" required aria-label="Description" value="${esc(U.qdesc || '')}"><div><select id="qcat" name="cat" data-c="qCat" aria-label="Category">${catOpts('expense', U.qcat || (s0 && s0.id) || '')}</select><div id="qsug" class="qsug">${s0 && !U.qManual ? esc(s0.why) : ''}</div></div><button class="btn pri">Add expense</button></form>`;
+  const flt = `<div class="flt"><input class="q" id="tf-q" data-i="tfQ" placeholder="Search description" value="${esc(f.q)}" aria-label="Search"><select data-c="tf" data-k="type" aria-label="Type">${opts([['', 'Income & expense'], ['expense', 'Expenses'], ['income', 'Income']], f.type)}</select><select data-c="tf" data-k="cat" aria-label="Category">${opts([['', 'All categories'], ...S.cats.map(c => [c.id, c.emoji + ' ' + c.name])], f.cat)}</select><select data-c="tf" data-k="acct" aria-label="Account">${acctOpts(f.acct, 'All accounts')}</select><select data-c="tf" data-k="wallet" aria-label="Wallet">${walOpts(f.wallet, 'All wallets')}</select><input type="date" data-c="tf" data-k="from" value="${f.from}" aria-label="From"><input type="date" data-c="tf" data-k="to" value="${f.to}" aria-label="To">${anyF ? `<button class="btn ghost sm" data-a="tfClear">Clear</button>` : ''}</div>`;
+  const inc = sum(list.filter(t => t.type === 'income'), t => t.amount), out = sum(list.filter(t => t.type === 'expense'), t => t.amount);
+  let body;
+  if (U.tview === 'cal') {
+    const [y, m] = U.tym.split('-').map(Number), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), ml = list.filter(t => t.date.startsWith(U.tym));
+    let h = WD.map(d => `<div class="cwd">${d}</div>`).join('') + '<div></div>'.repeat(wdi(U.tym + '-01'));
+    for (let d = 1; d <= n; d++) { const ds = `${U.tym}-${String(d).padStart(2, '0')}`, di = sum(ml.filter(t => t.date === ds && t.type === 'income'), t => t.amount), dx = sum(ml.filter(t => t.date === ds && t.type === 'expense'), t => t.amount); h += `<button class="fday" data-a="tDay" data-d="${ds}"><b>${d}</b>${di ? `<span class="in">+${r2(di)}</span>` : ''}${dx ? `<span class="out">−${r2(dx)}</span>` : ''}</button>`; }
+    const mi = sum(ml.filter(t => t.type === 'income'), t => t.amount), mo = sum(ml.filter(t => t.type === 'expense'), t => t.amount);
+    body = `<div class="mbar"><button class="ib" data-a="tMonth" data-n="-1" aria-label="Previous month">‹</button><b>${ymLabel(U.tym)}</b><button class="ib" data-a="tMonth" data-n="1" aria-label="Next month">›</button><span class="grow"></span><span class="sm">Income <b class="pos">${money(mi)}</b> · Expenses <b class="neg">${money(mo)}</b> · Net <b>${money(mi - mo)}</b></span></div><div class="fcal">${h}</div>`;
+  } else {
+    const byM = {}; list.forEach(t => { (byM[t.date.slice(0, 7)] = byM[t.date.slice(0, 7)] || []).push(t); });
+    body = list.length ? Object.entries(byM).map(([ym, ts]) => `<div class="row between tdate"><span>${ymLabel(ym)}</span><span class="sm">+${money(sum(ts.filter(t => t.type === 'income'), t => t.amount))} · −${money(sum(ts.filter(t => t.type === 'expense'), t => t.amount))}</span></div>${ts.map(txRow).join('')}`).join('') : '<div class="empty">No transactions match</div>';
+  }
+  return quick + `<section class="card"><div class="ch"><div class="row">${seg('tView', [['list', 'List'], ['cal', 'Calendar']], U.tview)}<span class="sm mut">${list.length} transaction${list.length === 1 ? '' : 's'} · Income <b class="pos">${money(inc)}</b> · Expenses <b class="neg">${money(out)}</b></span></div><button class="btn sm" data-a="exportTx">Export CSV</button></div>${flt}${body}</section>`;
+}
+IN.qDesc = t => { U.qdesc = t.value; const s = suggestCat(t.value), sel = document.getElementById('qcat'), hint = document.getElementById('qsug'); if (!U.qManual && sel) { sel.value = s ? s.id : ''; U.qcat = sel.value; } if (hint) hint.textContent = s && !U.qManual ? s.why : ''; };
+C.qCat = t => { U.qManual = true; U.qcat = t.value; const h = document.getElementById('qsug'); if (h) h.textContent = ''; };
+F.quick = v => {
+  if (!v.cat) { toast('Choose a category', 'err'); return; }
+  const c = fcat(v.cat); S.txns.push({ id: uid(), date: today(), type: 'expense', desc: v.desc.trim(), amount: r2(v.amount), cat: v.cat, acct: S.fin.defAcct, wallet: c.wallet || '', src: 'manual', hist: [] });
+  S.merch[v.desc.trim().toLowerCase()] = v.cat; U.qdesc = ''; U.qcat = ''; U.qManual = false; toast(`Added ${money(v.amount)} · ${c.name} · ${acct(S.fin.defAcct).name}`); commit(); document.getElementById('qa').focus();
+};
+IN.tfQ = t => { U.tf.q = t.value; render(); };
+C.tf = t => { U.tf[t.dataset.k] = t.value; render(); };
+A.tfClear = () => { U.tf = { q: '', cat: '', acct: '', wallet: '', type: '', from: '', to: '' }; render(); };
+A.tView = x => { U.tview = x.v; render(); };
+A.tMonth = x => { U.tym = addM(U.tym + '-01', +x.n).slice(0, 7); render(); };
+A.tDay = x => { U.tf.from = U.tf.to = x.d; U.tview = 'list'; render(); };
+A.exportTx = () => download(`transactions-${today()}.csv`, csv([['Date', 'Type', 'Description', 'Amount', 'Category', 'Account', 'Wallet', 'Source'], ...txFiltered().map(t => [fd(t.date), t.type, t.desc, t.amount, (fcat(t.cat) || {}).name, (acct(t.acct) || {}).name, (wal(t.wallet) || {}).name, t.src])]), 'text/csv');
+/* add / edit a transaction; every change to a saved one is kept in its edit history */
+MOD.txn = p => {
+  const t = p.id ? S.txns.find(x => x.id === p.id) : { type: p.type || 'expense', date: today(), desc: p.desc || '', amount: p.amount || '', cat: p.cat || '', acct: p.acct || S.fin.defAcct, wallet: '' };
+  const linked = t.src === 'cats', ro = linked ? 'disabled' : '';
+  const hist = t.hist && t.hist.length ? `<h4>Edit history</h4><table class="tbl sm"><tr><th>When</th><th>Field</th><th>Was</th><th>Now</th></tr>${t.hist.slice().reverse().map(h => `<tr><td class="nw">${fdt(h.at)}</td><td>${esc(h.field)}</td><td>${esc(h.from)}</td><td>${esc(h.to)}</td></tr>`).join('')}</table>` : '';
+  return { title: p.id ? 'Edit transaction' : 'New transaction',
+    body: `<form id="fTx" data-f="txn" data-id="${p.id || ''}" class="fgrid">${linked ? `<div class="full chip ac" style="justify-self:start">🐱 From My Cats · amount, date and description are edited there</div>` : ''}
+      <label class="field"><span>Type</span><select name="type" ${ro}>${opts([['expense', 'Expense'], ['income', 'Income']], t.type)}</select></label>
+      <label class="field"><span>Date</span><input type="date" name="date" value="${t.date}" required ${ro}></label>
+      <label class="field full"><span>Description</span><input name="desc" value="${esc(t.desc)}" required data-i="txDesc" autocomplete="off" ${ro}></label>
+      <label class="field"><span>Amount (${S.settings.cur})</span><input type="number" step="0.01" min="0.01" name="amount" value="${t.amount}" required ${ro}></label>
+      <label class="field"><span>Category</span><select name="cat" id="tx-cat" required>${`<optgroup label="Expense">${S.cats.filter(c => c.kind === 'expense' && (!c.del || c.id === t.cat)).map(c => `<option value="${c.id}" ${c.id === t.cat ? 'selected' : ''}>${c.emoji} ${esc(c.name)}</option>`).join('')}</optgroup><optgroup label="Income">${S.cats.filter(c => c.kind === 'income' && (!c.del || c.id === t.cat)).map(c => `<option value="${c.id}" ${c.id === t.cat ? 'selected' : ''}>${c.emoji} ${esc(c.name)}</option>`).join('')}</optgroup>`}</select></label>
+      <label class="field"><span>Payment account</span><select name="acct" required>${acctOpts(t.acct)}</select></label>
+      <label class="field"><span>Budget wallet</span><select name="wallet">${walOpts(t.wallet, 'From category')}</select></label>
+      ${t.src === 'auto' ? `<div class="full mut sm">Made by a recurring rule</div>` : ''}</form>${hist}`,
+    foot: `${p.id ? `<button class="btn ghost danger l" data-a="txDel" data-id="${p.id}">Delete</button>` : ''}${linked ? `<button class="btn" data-a="openCatExp" data-id="${t.id}">Open in My Cats</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fTx">Save</button>` };
+};
+IN.txDesc = t => { const s = suggestCat(t.value), c = document.getElementById('tx-cat'); if (s && c && !c.dataset.touched) c.value = s.id; };
+document.addEventListener('change', e => { if (e.target.id === 'tx-cat') e.target.dataset.touched = 1; });
+F.txn = (v, f) => {
+  const id = f.dataset.id, c = fcat(v.cat); if (!c) { toast('Choose a category', 'err'); return; }
+  const old = id && S.txns.find(t => t.id === id), linked = old && old.src === 'cats';
+  const nv = linked ? { cat: v.cat, acct: v.acct, wallet: c.kind === 'income' ? '' : (v.wallet || c.wallet || '') } : { type: c.kind, date: v.date, desc: v.desc.trim(), amount: r2(v.amount), cat: v.cat, acct: v.acct, wallet: c.kind === 'income' ? '' : (v.wallet || c.wallet || '') };
+  if (old) {
+    const show = (k, x) => k === 'cat' ? (fcat(x) || {}).name : k === 'acct' ? (acct(x) || {}).name : k === 'wallet' ? ((wal(x) || {}).name || '—') : k === 'date' ? fd(x) : x;
+    Object.keys(nv).forEach(k => { if (String(old[k] ?? '') !== String(nv[k] ?? '')) old.hist.push({ at: nowT(), field: { type: 'Type', date: 'Date', desc: 'Description', amount: 'Amount', cat: 'Category', acct: 'Account', wallet: 'Wallet' }[k], from: show(k, old[k]), to: show(k, nv[k]) }); });
+    Object.assign(old, nv);
+  } else S.txns.push({ id: uid(), ...nv, src: 'manual', hist: [] });
+  if (!linked) S.merch[nv.desc.toLowerCase()] = v.cat;
+  closeModal(); toast('Transaction saved'); commit();
+};
+A.txDel = x => {
+  const t = S.txns.find(y => y.id === x.id);
+  if (t.src === 'cats') { if (!confirm('This expense also belongs to My Cats. Move both to the Recycle Bin?')) return; delCatExp(t.id); closeModal(); commit(); return; }
+  if (!confirmDel('this transaction')) return; toBin('Finance', 'txn', `${fd(t.date)} · ${t.desc} · ${money(t.amount)}`, { txn: t }); S.txns = S.txns.filter(y => y !== t); closeModal(); toast('Moved to Recycle Bin'); commit();
+};
+A.openCatExp = x => { const ce = S.cexp.find(c => c.id === x.id); if (!ce) return; U.mod = 'cats'; U.cat = Object.keys(ce.split)[0]; U.ctab = 'exp'; U.modal = { kind: 'cexp', p: { id: ce.id } }; render(); };
+/* transfers move money between accounts or budget between wallets; neither is income or expense */
+MOD.transfer = p => {
+  const k = p.t || 'bank';
+  return { title: 'Transfer', body: `${seg('trKind', [['bank', 'Bank account transfer'], ['wallet', 'Budget wallet reallocation']], k)}<form id="fTr" data-f="transfer" data-t="${k}" class="fgrid" style="margin-top:14px">
+    <label class="field"><span>From</span><select name="from" required>${k === 'bank' ? acctOpts('') : walOpts('')}</select></label><label class="field"><span>To</span><select name="to" required>${k === 'bank' ? acctOpts(S.accounts[1] && S.accounts[1].id) : walOpts(S.wallets[3] && S.wallets[3].id)}</select></label>
+    <label class="field"><span>Amount (${S.settings.cur})</span><input type="number" step="0.01" min="0.01" name="amount" required></label><label class="field"><span>Date</span><input type="date" name="date" value="${today()}" required></label><label class="field full"><span>Note</span><input name="note" autocomplete="off"></label></form>`,
+    foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fTr">Transfer</button>` };
+};
+A.trKind = x => { U.modal.p.t = x.v; render(); };
+F.transfer = (v, f) => {
+  if (v.from === v.to) { toast('Choose two different ' + (f.dataset.t === 'bank' ? 'accounts' : 'wallets'), 'err'); return; }
+  const r = { id: uid(), date: v.date, from: v.from, to: v.to, amount: r2(v.amount), note: v.note || '' };
+  if (f.dataset.t === 'bank') { S.transfers.push(r); toast(`${money(r.amount)} moved ${acct(v.from).name} → ${acct(v.to).name}`); } else { S.realloc.push(r); toast(`${money(r.amount)} reallocated ${wal(v.from).name} → ${wal(v.to).name}`); }
+  closeModal(); commit();
+};
+function finAccounts() {
+  const y = today().slice(0, 4), mElapsed = +today().slice(5, 7);
+  const cards = S.accounts.map(a => {
+    const b = acctBal(a.id), estM = a.rate ? b * a.rate / 100 / 12 : 0, act = sum(S.txns.filter(t => t.acct === a.id && t.cat === 'i-interest' && t.date.startsWith(y)), t => t.amount);
+    return `<div class="card acard"><div class="row between"><b>${esc(a.name)}</b><button class="lnk" data-a="modal" data-k="acct" data-id="${a.id}">Edit</button></div><span class="mut sm">${esc(a.type)}${a.notes ? ' · ' + esc(a.notes) : ''}</span><b style="font-size:22px">${money(b)}</b>
+      ${a.rate ? `<span class="sm">${a.rate}% p.a. · ${esc(a.method || '')}${a.freq ? ' · credited ' + esc(a.freq.toLowerCase()) : ''}</span><span class="sm">Estimated ≈ ${money(estM)} / month</span><span class="sm">${y}: actual <b>${money(act)}</b> · estimated ≈ ${money(estM * mElapsed)}</span><button class="btn sm" data-a="modal" data-k="txn" data-type="income" data-cat="i-interest" data-acct="${a.id}" data-desc="${esc(a.name)} interest">Record actual interest</button>` : ''}</div>`;
+  }).join('');
+  const tr = S.transfers.slice().sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="ch"><span class="sm">Total <b>${money(bankTotal())}</b></span><button class="btn" data-a="modal" data-k="acct">＋ Account</button></div><div class="agrid">${cards}</div>
+    <section class="card" style="margin-top:16px"><div class="ch"><h3>Account transfers</h3><button class="btn sm" data-a="modal" data-k="transfer" data-t="bank">⇄ Transfer</button></div>${tr.length ? `<table class="tbl"><tr><th>Date</th><th>From</th><th>To</th><th>Note</th><th class="num">Amount</th><th></th></tr>${tr.map(t => `<tr><td>${fd(t.date)}</td><td>${esc(acct(t.from).name)}</td><td>${esc(acct(t.to).name)}</td><td>${esc(t.note)}</td><td class="num">${money(t.amount)}</td><td class="r"><button class="lnk danger" data-a="trDel" data-id="${t.id}" data-k="transfers">Delete</button></td></tr>`).join('')}</table>` : '<div class="empty">No transfers</div>'}</section>`;
+}
+A.trDel = x => { const r = S[x.k].find(t => t.id === x.id); if (!confirmDel('this transfer')) return; toBin('Finance', 'row', `${x.k === 'transfers' ? 'Transfer' : 'Reallocation'} · ${fd(r.date)} · ${money(r.amount)}`, { coll: x.k, item: r }); S[x.k] = S[x.k].filter(t => t !== r); commit(); };
+MOD.acct = p => { const a = p.id ? acct(p.id) : { name: '', type: 'Savings account', opening: 0, rate: 0, method: 'Daily balance', freq: 'Monthly', notes: '' };
+  return { title: p.id ? 'Edit account' : 'New bank account', body: `<form id="fAc" data-f="acct" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Account name</span><input name="name" value="${esc(a.name)}" required></label><label class="field"><span>Account type</span><select name="type">${opts(['Savings account', 'Current account', 'Digital bank', 'E-wallet', 'Cash', 'Other'], a.type)}</select></label><label class="field"><span>Opening balance</span><input type="number" step="0.01" name="opening" value="${a.opening}" required></label><label class="field"><span>Interest rate (% p.a.)</span><input type="number" step="0.01" min="0" name="rate" value="${a.rate || ''}"></label><label class="field"><span>Calculation method</span><select name="method">${opts(['', 'Daily balance', 'Monthly average balance', 'Tiered rate'], a.method)}</select></label><label class="field"><span>Interest credited</span><select name="freq">${opts(['', 'Daily', 'Monthly', 'Quarterly', 'Yearly'], a.freq)}</select></label><label class="field full"><span>Notes</span><input name="notes" value="${esc(a.notes)}"></label></form>`,
+    foot: `${p.id && !S.txns.some(t => t.acct === p.id) && !S.transfers.some(t => t.from === p.id || t.to === p.id) ? `<button class="btn ghost danger l" data-a="acctDel" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fAc">Save</button>` }; };
+F.acct = (v, f) => { const o = { name: v.name.trim(), type: v.type, opening: r2(v.opening), rate: +v.rate || 0, method: v.method, freq: v.freq, notes: v.notes }; if (f.dataset.id) Object.assign(acct(f.dataset.id), o); else S.accounts.push({ id: uid(), ...o }); closeModal(); toast('Account saved'); commit(); };
+A.acctDel = x => { if (!confirm('Delete this account?')) return; S.accounts = S.accounts.filter(a => a.id !== x.id); closeModal(); commit(); };
+function finWallets() {
+  const cur = curYM(), ws = S.wallets.map(w => ({ w, s: wState(w) })), alloc = sum(ws, x => x.s.alloc), un = r2(S.fin.monthly - alloc);
+  const MODE = { reset: 'Reset monthly', carry: 'Carry forward', none: 'No monthly budget' };
+  const re = S.realloc.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const set = S.fin.monthly !== '' && S.fin.monthly != null;
+  return `<section class="card"><div class="fgrid" style="align-items:end"><label class="field"><span>Monthly amount to allocate (${S.settings.cur})</span><input id="finMonthly" type="number" step="0.01" min="0" data-c="finMonthly" value="${set ? S.fin.monthly : ''}" placeholder="Enter amount" ${set ? '' : 'style="border-color:var(--amber)"'}></label><label class="field"><span>Budget started</span><input type="month" data-c="finStart" value="${S.fin.start}"></label><div><span class="mut sm">Total allocated</span><br><b>${money(alloc)}</b></div><div><span class="mut sm">Unallocated</span><br>${set ? `<b class="${un < 0 ? 'neg' : ''}">${money(un)}</b>${un < 0 ? ' ' + chip('Over-allocated', 'red') : ''}` : '<b class="mut">—</b>'}</div></div></section>
+  <section class="card"><div class="ch"><h3>Wallets · ${ymLabel(cur)}</h3><div class="row"><button class="btn sm" data-a="modal" data-k="transfer" data-t="wallet">⇄ Reallocate</button><button class="btn sm pri" data-a="modal" data-k="wallet">＋ Wallet</button></div></div>
+  <div class="wrow h"><span>Wallet</span><span>Allocation</span><span>Available</span><span>Spent</span><span>Left</span><span></span></div>
+  ${ws.map(({ w, s }) => `<div class="wrow"><span><b>${w.emoji} ${esc(w.name)}</b><br><span class="mut sm">${MODE[w.mode]}</span></span><span>${w.alloc.type === 'pct' ? (set ? `${w.alloc.v}% · ${money(s.alloc)}` : `${w.alloc.v}%`) : money(s.alloc)}</span><span>${money(s.avail)}${s.carried ? `<br><span class="mut sm">${s.carried > 0 ? '+' : ''}${money(s.carried)} carried</span>` : ''}</span><span>${money(w.mode === 'reset' ? s.spent : s.month)}${w.mode !== 'reset' ? `<br><span class="mut sm">this month</span>` : ''}</span><span><b class="${s.left < 0 ? 'neg' : ''}">${money(s.left)}</b>${bar(s.spent, s.avail)}</span><span><button class="lnk" data-a="modal" data-k="wallet" data-id="${w.id}">Edit</button></span></div>`).join('')}</section>
+  <section class="card"><div class="ch"><h3>Reallocations</h3></div>${re.length ? `<table class="tbl"><tr><th>Date</th><th>From</th><th>To</th><th>Note</th><th class="num">Amount</th><th></th></tr>${re.map(t => `<tr><td>${fd(t.date)}</td><td>${esc((wal(t.from) || {}).name)}</td><td>${esc((wal(t.to) || {}).name)}</td><td>${esc(t.note)}</td><td class="num">${money(t.amount)}</td><td class="r"><button class="lnk danger" data-a="trDel" data-id="${t.id}" data-k="realloc">Delete</button></td></tr>`).join('')}</table>` : '<div class="empty">No reallocations</div>'}</section>`;
+}
+C.finMonthly = t => { S.fin.monthly = t.value === '' ? '' : r2(t.value); commit(); };
+A.setMonthly = () => { U.fin = 'wallets'; render(); const i = document.getElementById('finMonthly'); if (i) i.focus(); };
+C.finStart = t => { if (t.value) { S.fin.start = t.value; commit(); } };
+MOD.wallet = p => { const w = p.id ? wal(p.id) : { name: '', emoji: '👛', mode: 'reset', alloc: { type: 'pct', v: 0 } };
+  return { title: p.id ? 'Edit wallet' : 'New budget wallet', body: `<form id="fWl" data-f="wallet" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Emoji</span><input name="emoji" value="${esc(w.emoji)}" maxlength="4"></label><label class="field"><span>Wallet name</span><input name="name" value="${esc(w.name)}" required></label><label class="field"><span>Allocation</span><select name="atype">${opts([['pct', 'Percentage'], ['fixed', 'Fixed amount']], w.alloc.type)}</select></label><label class="field"><span>Value (% or ${S.settings.cur})</span><input type="number" step="0.01" min="0" name="av" value="${w.alloc.v}" required></label><label class="field full"><span>Budget cycle</span><select name="mode">${opts([['reset', 'Reset monthly'], ['carry', 'Carry forward unused budget'], ['none', 'No monthly budget (keeps adding up)']], w.mode)}</select></label></form>`,
+    foot: `${p.id && !S.txns.some(t => t.wallet === p.id) ? `<button class="btn ghost danger l" data-a="walDel" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fWl">Save</button>` }; };
+F.wallet = (v, f) => { const o = { name: v.name.trim(), emoji: v.emoji || '👛', mode: v.mode, alloc: { type: v.atype, v: +v.av } }; if (f.dataset.id) Object.assign(wal(f.dataset.id), o); else S.wallets.push({ id: uid(), ...o }); closeModal(); toast('Wallet saved'); commit(); };
+A.walDel = x => { if (!confirm('Delete this wallet?')) return; S.wallets = S.wallets.filter(w => w.id !== x.id); closeModal(); commit(); };
+function finRecurring() {
+  const F_ = { weekly: 'Weekly', monthly: 'Monthly', yearly: 'Yearly', custom: 'Every N days' };
+  return `<section class="card"><div class="ch"><h3>Recurring income & expenses</h3><button class="btn pri sm" data-a="modal" data-k="rule">＋ Rule</button></div>${S.rules.length ? `<div class="scroll"><table class="tbl"><tr><th>Description</th><th>Type</th><th class="num">Amount</th><th>Repeats</th><th>Next</th><th>Mode</th><th>Status</th><th></th></tr>${S.rules.map(r => `<tr><td><b>${esc(r.desc)}</b><br><span class="mut sm">${esc((fcat(r.cat) || {}).name || '')} · ${esc((acct(r.acct) || {}).name || '')}</span></td><td>${r.kind === 'income' ? 'Income' : 'Expense'}</td><td class="num">${money(r.amount)}</td><td>${F_[r.freq]}${r.freq === 'custom' ? ` (${r.every})` : ''}</td><td class="nw">${fd(r.next)}${r.active && r.mode === 'reminder' && r.next <= today() ? ' ' + chip('Due', 'amber') : ''}</td><td>${r.mode === 'auto' ? chip('Automatic', 'blue') : chip('Reminder only')}</td><td>${r.active ? chip('Active', 'green') : chip('Paused')}</td><td class="r nw">${r.mode === 'reminder' && r.active ? `<button class="btn sm" data-a="ruleRecord" data-id="${r.id}">Record</button>` : ''}<button class="lnk" data-a="rulePause" data-id="${r.id}">${r.active ? 'Pause' : 'Resume'}</button><button class="lnk" data-a="modal" data-k="rule" data-id="${r.id}">Edit</button></td></tr>`).join('')}</table></div>` : '<div class="empty">No recurring rules</div>'}</section>`;
+}
+MOD.rule = p => { const r = p.id ? S.rules.find(x => x.id === p.id) : { kind: 'expense', desc: '', amount: '', cat: '', acct: S.fin.defAcct, wallet: '', freq: 'monthly', every: 1, next: today(), mode: 'reminder', active: true };
+  return { title: p.id ? 'Edit rule' : 'New recurring rule', body: `<form id="fRu" data-f="rule" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Type</span><select name="kind">${opts([['expense', 'Expense'], ['income', 'Income']], r.kind)}</select></label><label class="field"><span>Description</span><input name="desc" value="${esc(r.desc)}" required></label><label class="field"><span>Amount</span><input type="number" step="0.01" min="0.01" name="amount" value="${r.amount}" required></label><label class="field"><span>Category</span><select name="cat" required>${catOpts('', r.cat)}</select></label><label class="field"><span>Account</span><select name="acct">${acctOpts(r.acct)}</select></label><label class="field"><span>Budget wallet</span><select name="wallet">${walOpts(r.wallet, 'From category')}</select></label><label class="field"><span>Repeats</span><select name="freq">${opts([['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['custom', 'Every N days']], r.freq)}</select></label><label class="field"><span>N days (custom)</span><input type="number" min="1" name="every" value="${r.every}"></label><label class="field"><span>Next date</span><input type="date" name="next" value="${r.next}" required></label><label class="field"><span>Mode</span><select name="mode">${opts([['reminder', 'Reminder only'], ['auto', 'Automatic transaction']], r.mode)}</select></label></form>`,
+    foot: `${p.id ? `<button class="btn ghost danger l" data-a="ruleDel" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fRu">Save</button>` }; };
+F.rule = (v, f) => { const c = fcat(v.cat); const o = { kind: v.kind, desc: v.desc.trim(), amount: r2(v.amount), cat: v.cat, acct: v.acct, wallet: v.kind === 'income' ? '' : (v.wallet || (c && c.wallet) || ''), freq: v.freq, every: +v.every || 1, next: v.next, mode: v.mode }; if (f.dataset.id) Object.assign(S.rules.find(r => r.id === f.dataset.id), o); else S.rules.push({ id: uid(), active: true, ...o }); const n = runRules(); closeModal(); toast(n ? `Rule saved · ${n} transaction${n > 1 ? 's' : ''} created` : 'Rule saved'); commit(); };
+A.rulePause = x => { const r = S.rules.find(y => y.id === x.id); r.active = !r.active; toast(r.active ? 'Rule resumed' : 'Rule paused'); commit(); };
+A.ruleDel = x => { if (!confirm('Delete this rule? Transactions it already made stay.')) return; S.rules = S.rules.filter(r => r.id !== x.id); closeModal(); commit(); };
+A.ruleRecord = x => { const r = S.rules.find(y => y.id === x.id); U.modal = { kind: 'txn', p: { type: r.kind, desc: r.desc, amount: r.amount, cat: r.cat, acct: r.acct, rule: r.id } }; render(); };
+/* recording a reminder-only rule's payment moves the rule to its next date */
+F.txn = ((orig) => (v, f) => { const ru = U.modal && U.modal.p.rule && S.rules.find(r => r.id === U.modal.p.rule), n0 = S.txns.length; orig(v, f); if (ru && !f.dataset.id && S.txns.length > n0) { const t = S.txns[S.txns.length - 1]; t.rule = ru.id; ru.next = nextDate(ru.next, ru.freq, ru.every); commit(); } })(F.txn);
+function finSI() {
+  const sv = S.savings.slice().sort((a, b) => a.date.localeCompare(b.date)); let bal = 0; const rows = sv.map(s => { bal += s.type === 'Deposit' ? s.amount : -s.amount; return { ...s, bal }; }).reverse();
+  const types = ['ASB', 'FD', 'Stocks', 'Unit Trust', 'Gold', 'Other Investments'];
+  const iv = S.invest.slice().sort((a, b) => b.date.localeCompare(a.date));
+  return `<div class="two"><section class="card"><div class="ch"><h3>Savings</h3><b>${money(bal)}</b></div>
+    <form class="fgrid" data-f="sav" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-bottom:12px"><input type="date" name="date" value="${today()}" required aria-label="Date"><select name="type" aria-label="Type">${opts(['Deposit', 'Withdrawal'])}</select><input name="desc" placeholder="Description" aria-label="Description"><input type="number" step="0.01" min="0.01" name="amount" placeholder="Amount" required aria-label="Amount"><button class="btn pri">Add</button></form>
+    ${rows.length ? `<table class="tbl"><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th></th></tr>${rows.map(s => `<tr><td class="nw">${fd(s.date)}</td><td>${esc(s.desc)}</td><td class="num ${s.type === 'Deposit' ? 'pos' : 'neg'}">${s.type === 'Deposit' ? '+' : '−'}${money(s.amount)}</td><td class="num">${money(s.bal)}</td><td class="r"><button class="lnk danger" data-a="rowDel" data-k="savings" data-id="${s.id}" aria-label="Delete">✕</button></td></tr>`).join('')}</table>` : '<div class="empty">No savings records</div>'}</section>
+  <section class="card"><div class="ch"><h3>Investment contributions</h3><b>${money(sum(S.invest, x => x.amount))}</b></div>
+    <div class="row" style="margin-bottom:12px">${types.map(t => { const v = sum(S.invest.filter(x => x.type === t), x => x.amount); return v ? chip(`${t} ${money(v)}`, 'ac') : ''; }).join('')}</div>
+    <form class="fgrid" data-f="inv" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-bottom:12px"><input type="date" name="date" value="${today()}" required aria-label="Date"><select name="type" aria-label="Investment type">${opts(types)}</select><input name="desc" placeholder="Description" aria-label="Description"><input type="number" step="0.01" min="0.01" name="amount" placeholder="Amount" required aria-label="Amount"><select name="acct" aria-label="Payment account">${acctOpts(S.fin.defAcct)}</select><button class="btn pri">Add</button></form>
+    ${iv.length ? `<table class="tbl"><tr><th>Date</th><th>Type</th><th>Description</th><th>Account</th><th class="num">Amount</th><th></th></tr>${iv.map(s => `<tr><td class="nw">${fd(s.date)}</td><td>${esc(s.type)}</td><td>${esc(s.desc)}</td><td>${esc((acct(s.acct) || {}).name)}</td><td class="num">${money(s.amount)}</td><td class="r"><button class="lnk danger" data-a="rowDel" data-k="invest" data-id="${s.id}" aria-label="Delete">✕</button></td></tr>`).join('')}</table>` : '<div class="empty">No investments</div>'}</section></div>`;
+}
+F.sav = v => { S.savings.push({ id: uid(), date: v.date, type: v.type, desc: v.desc.trim(), amount: r2(v.amount) }); toast('Savings recorded'); commit(); };
+F.inv = v => { S.invest.push({ id: uid(), date: v.date, type: v.type, desc: v.desc.trim(), amount: r2(v.amount), acct: v.acct, wallet: (S.wallets.find(w => /invest/i.test(w.name)) || {}).id || '' }); toast('Investment recorded'); commit(); };
+A.rowDel = x => { const r = S[x.k].find(y => y.id === x.id); if (!confirmDel('this record')) return; toBin('Finance', 'row', `${x.k === 'savings' ? 'Savings' : 'Investment'} · ${fd(r.date)} · ${money(r.amount)}`, { coll: x.k, item: r }); S[x.k] = S[x.k].filter(y => y !== r); commit(); };
+function finCats() {
+  const list = kind => S.cats.filter(c => c.kind === kind && !c.del).map(c => `<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="row"><span class="tic" style="background:${c.color}26">${c.emoji}</span><span>${esc(c.name)}${c.wallet ? `<br><span class="mut sm">→ ${esc((wal(c.wallet) || {}).name || '')}</span>` : ''}</span></span><button class="lnk" data-a="modal" data-k="fcat" data-id="${c.id}">Edit</button></div>`).join('');
+  return `<div class="two"><section class="card"><div class="ch"><h3>Expense categories</h3><button class="btn sm" data-a="modal" data-k="fcat" data-kind="expense">＋ Category</button></div>${list('expense')}</section><section class="card"><div class="ch"><h3>Income categories</h3><button class="btn sm" data-a="modal" data-k="fcat" data-kind="income">＋ Category</button></div>${list('income')}</section></div>`;
+}
+MOD.fcat = p => { const c = p.id ? fcat(p.id) : { name: '', emoji: '🏷️', color: '#b08a5a', kind: p.kind || 'expense', wallet: '' };
+  return { title: p.id ? 'Edit category' : 'New category', body: `<form id="fCa" data-f="fcat" data-id="${p.id || ''}" data-kind="${c.kind}" class="fgrid"><label class="field"><span>Emoji</span><input name="emoji" value="${esc(c.emoji)}" maxlength="4"></label><label class="field"><span>Name</span><input name="name" value="${esc(c.name)}" required></label><label class="field"><span>Colour</span><input type="color" name="color" value="${c.color}"></label>${c.kind === 'expense' ? `<label class="field"><span>Default budget wallet</span><select name="wallet">${walOpts(c.wallet, 'None')}</select></label>` : ''}</form>`,
+    foot: `${p.id ? `<button class="btn ghost danger l" data-a="fcatDel" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fCa">Save</button>` }; };
+F.fcat = (v, f) => { const o = { name: v.name.trim(), emoji: v.emoji || '🏷️', color: v.color, wallet: v.wallet || '' }; if (f.dataset.id) Object.assign(fcat(f.dataset.id), o); else S.cats.push({ id: uid(), kind: f.dataset.kind, ...o }); closeModal(); toast('Category saved'); commit(); };
+/* past transactions keep a deleted category's name */
+A.fcatDel = x => { if (!confirm('Delete this category? Past transactions keep it.')) return; fcat(x.id).del = true; closeModal(); commit(); };
+
+/* =====================================================================
+   MODULE 03 · MY CATS
+   ===================================================================== */
+const kit = id => S.kitties.find(c => c.id === id);
+const kg = id => { const w = S.cw.filter(x => x.cat === id).sort((a, b) => a.date.localeCompare(b.date)); return w.length ? w[w.length - 1].kg : null; };
+const avatar = (c, cls = 'c', sz = '') => `<span class="av ${cls}" style="${c.photo ? `background-image:url(${c.photo})` : `background:${c.tone || '#b08a5a'}`};${sz}">${c.photo ? '' : esc(c.name.slice(0, 1))}</span>`;
+function vacStatus(v) { const t = today(); if (!v.next) return ['Completed', 'green']; if (v.next < t) return ['Overdue', 'red']; if (v.next <= addD(t, Math.max(14, S.settings.remDays))) return ['Due soon', 'amber']; return ['Upcoming', 'blue']; }
+function catReminders() {
+  const t = today(), soon = addD(t, S.settings.remDays), out = [], act = S.kitties.filter(c => c.status === 'Active');
+  act.forEach(c => {
+    S.vac.filter(v => v.cat === c.id && v.next && v.next <= soon && !S.vac.some(o => o.cat === c.id && o.name === v.name && o.date > v.date)).forEach(v => out.push({ c, d: v.next, t: `${v.name} vaccination`, tab: 'vac', tone: v.next < t ? 'red' : 'amber' }));
+    S.visits.filter(v => v.cat === c.id && ((v.follow && v.follow >= t && v.follow <= soon) || (v.next && v.next.slice(0, 10) >= t && v.next.slice(0, 10) <= soon))).forEach(v => out.push({ c, d: v.follow || v.next.slice(0, 10), t: `Follow-up: ${v.reason}`, tab: 'vet', tone: 'blue' }));
+    S.meds.filter(m => m.cat === c.id && m.status === 'Ongoing' && m.start <= t && (!m.end || m.end >= t)).forEach(m => { const g = m.log.filter(l => l.at.startsWith(t) && l.given).length; if (g < m.freq) out.push({ c, d: t, t: `${m.name} · ${g} of ${m.freq} given today`, tab: 'meds', tone: 'amber' }); });
+  });
+  return out.sort((a, b) => a.d.localeCompare(b.d));
+}
+const CTABS = [['profile', 'Profile'], ['weight', 'Weight'], ['vac', 'Vaccines'], ['vet', 'Vet visits'], ['meds', 'Medication'], ['health', 'Daily health'], ['food', 'Food & feeding'], ['exp', 'Expenses'], ['photos', 'Photos']];
+function pgCats() {
+  const c = U.cat && kit(U.cat); if (c) return catProfile(c);
+  const act = S.kitties.filter(x => x.status === 'Active'), oth = S.kitties.filter(x => x.status !== 'Active'), rem = catReminders(), cur = curYM();
+  const spent = sum(S.cexp.filter(e => e.date.startsWith(cur)), e => e.amount);
+  const card = x => `<button class="ccard" data-a="catOpen" data-id="${x.id}"><span class="av cimg" style="${x.photo ? `background-image:url(${x.photo})` : `background:${x.tone}`}">${x.photo ? '' : '🐱'}</span><div class="ci"><b>${esc(x.name)}</b>${x.status !== 'Active' ? ' ' + chip(x.status) : ''}<br><span class="mut sm">${esc(age(x.birthday))}${kg(x.id) ? ' · ' + kg(x.id) + ' kg' : ''}</span></div></button>`;
+  return ph('My Cats', `<button class="btn" data-a="modal" data-k="cexp">＋ Expense</button><button class="btn pri" data-a="modal" data-k="cat">＋ Add cat</button>`) +
+    `${rem.length ? `<section class="card"><div class="ch"><h3>Reminders</h3><span class="mut sm">Next ${S.settings.remDays} days</span></div>${rem.map(r => `<div class="rem" data-a="catOpen" data-id="${r.c.id}" data-tab="${r.tab}">${avatar(r.c)}<span class="grow"><b>${esc(r.c.name)}</b> · ${esc(r.t)}</span>${chip(r.d < today() ? 'Overdue · ' + fd(r.d) : r.d === today() ? 'Today' : fd(r.d), r.tone)}</div>`).join('')}</section>` : ''}
+    <div class="ch"><span class="sm mut">${act.length} cat${act.length === 1 ? '' : 's'} · spent ${money(spent)} in ${MS[+cur.slice(5) - 1]}</span></div>
+    <div class="cgrid">${act.map(card).join('') || '<div class="empty">No active cats</div>'}</div>
+    ${oth.length ? `<div style="margin-top:22px"><button class="btn ghost" data-a="catOthers">${U.catOthers ? '▾' : '▸'} Other cats · ${oth.length}</button>${U.catOthers ? ['Archived', 'Rehomed', 'Passed Away'].map(s => { const l = oth.filter(x => x.status === s); return l.length ? `<h4>${s}</h4><div class="cgrid">${l.map(card).join('')}</div>` : ''; }).join('') : ''}</div>` : ''}`;
+}
+A.catOthers = () => { U.catOthers = !U.catOthers; render(); };
+A.catOpen = x => { U.cat = x.id; U.ctab = x.tab || 'profile'; U.album = ''; render(); window.scrollTo(0, 0); };
+A.catBack = () => { U.cat = null; render(); };
+function catProfile(c) {
+  const k = kg(c.id);
+  const head = `<button class="lnk" data-a="catBack" style="padding-left:0;margin-bottom:8px">‹ All cats</button><section class="card"><div class="chead">${avatar(c)}<div class="grow"><h1>${esc(c.name)}</h1><div class="row" style="margin-top:4px">${c.gender ? chip(c.gender) : ''}${c.birthday ? chip(age(c.birthday)) : ''}${k ? chip(k + ' kg', 'ac') : ''}${c.breed ? `<span class="mut sm">${esc(c.breed)}</span>` : ''}</div></div><div class="acts"><select data-c="catStatus" aria-label="Status" style="width:auto">${opts(['Active', 'Archived', 'Rehomed', 'Passed Away'], c.status)}</select><button class="btn" data-a="modal" data-k="cat" data-id="${c.id}">Edit profile</button></div></div></section>`;
+  const body = { profile: tabProfile, weight: tabWeight, vac: tabVac, vet: tabVet, meds: tabMeds, health: tabHealth, food: tabFood, exp: tabExp, photos: tabPhotos }[U.ctab](c);
+  return head + tabs('ctab', CTABS, U.ctab) + body;
+}
+/* status never deletes records; other statuses move off the dashboard */
+C.catStatus = t => { const c = kit(U.cat), was = c.status; c.status = t.value; toast(`${c.name}: ${was} → ${t.value}`); commit(); };
+const PF = [['Basic information', [['gender', 'Gender'], ['birthday', 'Birthday', 'date'], ['breed', 'Breed'], ['color', 'Colour / appearance']]], ['Personal details', [['personality', 'Personality'], ['favFood', 'Favourite food'], ['favToy', 'Favourite toy'], ['habits', 'Special habits'], ['notes', 'Notes / description']]], ['Additional information', [['adoption', 'Adoption date', 'date'], ['chip', 'Microchip number'], ['neutered', 'Neutered / spayed'], ['blood', 'Blood type'], ['allergies', 'Allergies'], ['conditions', 'Existing health conditions'], ['vet', 'Emergency contact / vet clinic']]]];
+function tabProfile(c) { return PF.map(([h, fs]) => `<section class="card"><h3 style="margin-bottom:10px">${h}</h3><dl class="dd">${fs.map(([k, l, t]) => `<dt>${l}</dt><dd>${c[k] ? esc(t === 'date' ? fd(c[k]) : c[k]) : '<span class="mut">—</span>'}</dd>`).join('')}${h === 'Basic information' ? `<dt>Current weight</dt><dd>${kg(c.id) ? kg(c.id) + ' kg' : '—'}</dd>` : ''}</dl></section>`).join('') +
+  `<section class="card"><div class="ch"><h3>Export</h3></div><div class="row"><button class="btn sm" data-a="catCsv" data-v="weight">Weight history (Excel)</button><button class="btn sm" data-a="catCsv" data-v="exp">Expenses (Excel)</button><button class="btn sm" data-a="catCsv" data-v="feed">Feeding (Excel)</button><button class="btn sm" data-a="catPrint" data-v="vac">Vaccination history (PDF)</button><button class="btn sm" data-a="catPrint" data-v="med">Medical report (PDF)</button></div></section>`; }
+MOD.cat = p => { const c = p.id ? kit(p.id) : { name: '', status: 'Active', tone: '#c8a27a' };
+  return { title: p.id ? `Edit ${c.name}` : 'Add a cat', wide: true, body: `<form id="fCat" data-f="cat" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Cat name *</span><input name="name" value="${esc(c.name)}" required></label><label class="field"><span>Photo</span><input type="file" name="photoF" accept="image/*"></label><label class="field"><span>Card colour</span><input type="color" name="tone" value="${c.tone || '#c8a27a'}"></label>
+    ${PF.map(([h, fs]) => `<h4 class="full">${h}</h4>` + fs.map(([k, l, t]) => k === 'gender' ? `<label class="field"><span>${l}</span><select name="gender">${opts(['', 'Female', 'Male'], c.gender)}</select></label>` : k === 'neutered' ? `<label class="field"><span>${l}</span><select name="neutered">${opts(['', 'Spayed', 'Neutered', 'Not yet', 'Unknown'], c.neutered)}</select></label>` : `<label class="field ${k === 'notes' || k === 'vet' ? 'full' : ''}"><span>${l}</span><input type="${t || 'text'}" name="${k}" value="${esc(c[k] || '')}"></label>`).join('')).join('')}
+    <label class="field"><span>Monthly budget (${S.settings.cur})</span><input type="number" step="0.01" min="0" name="budget" value="${c.budget || ''}"></label></form>`,
+    foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fCat">Save</button>` }; };
+F.cat = async (v, f, fd_) => {
+  const id = f.dataset.id, c = id ? kit(id) : { id: uid(), status: 'Active', hHide: [] };
+  PF.forEach(([, fs]) => fs.forEach(([k]) => { c[k] = (v[k] || '').trim(); })); c.name = v.name.trim(); c.tone = v.tone; c.budget = +v.budget || 0;
+  const ph_ = fd_.get('photoF'); if (ph_ && ph_.size) { const src = await readFile(ph_); if (src) { c.photo = src; S.photos.push({ id: uid(), cat: c.id, date: today(), src, caption: 'Profile photo', album: 'Daily Life' }); } }
+  if (!id) S.kitties.push(c); closeModal(); toast(`${c.name} saved`); if (!id) { U.cat = c.id; U.ctab = 'profile'; } commit();
+};
+/* generic records: one form and one save for weight, vaccines, visits, medication, feeding and food */
+const RS = {
+  cw: { t: 'Weight', f: [['date', 'Date', 'date', 1], ['kg', 'Weight (kg)', 'number', 1, '0.01'], ['note', 'Notes', 'text']] },
+  vac: { t: 'Vaccination', f: [['name', 'Vaccine name', 'text', 1], ['date', 'Vaccination date', 'date', 1], ['next', 'Next due date', 'date'], ['clinic', 'Vet / clinic', 'text'], ['batch', 'Batch number', 'text'], ['notes', 'Notes', 'textarea'], ['file', 'Certificate / attachment', 'file']] },
+  visits: { t: 'Vet visit', wide: 1, f: [['date', 'Visit date', 'date', 1], ['clinic', 'Clinic name', 'text'], ['vet', 'Vet name', 'text'], ['reason', 'Reason for visit', 'text', 1], ['symptoms', 'Symptoms', 'textarea'], ['diagnosis', 'Diagnosis', 'textarea'], ['treatment', 'Treatment', 'textarea'], ['meds', 'Medication prescribed', 'text'], ['temp', 'Temperature (°C)', 'number', 0, '0.1'], ['kg', 'Weight during visit (kg)', 'number', 0, '0.01'], ['blood', 'Blood test results', 'textarea'], ['follow', 'Follow-up date', 'date'], ['next', 'Next appointment', 'datetime-local'], ['file', 'Reports / prescription / photos', 'file']] },
+  meds: { t: 'Medication', wide: 1, f: [['name', 'Medication name', 'text', 1], ['dose', 'Dosage', 'text', 1], ['start', 'Start date', 'date', 1], ['end', 'End date', 'date'], ['freq', 'Times per day', 'number', 1, '1'], ['times', 'Medication time(s)', 'text'], ['status', 'Status', 'select', 1, ['Ongoing', 'Completed', 'Paused']], ['notes', 'Notes / side effects', 'textarea'], ['file', 'Medication photo / prescription', 'file']] },
+  feed: { t: 'Feeding', f: [['at', 'Date & time', 'datetime-local', 1], ['food', 'Food', 'food', 1], ['amount', 'Amount', 'text'], ['meal', 'Meal type', 'select', 1, ['Breakfast', 'Lunch', 'Dinner', 'Snack']], ['notes', 'Notes', 'text']] },
+  foods: { t: 'Food', global: 1, f: [['name', 'Food name', 'text', 1], ['brand', 'Food brand', 'text'], ['type', 'Food type', 'select', 1, ['Dry Food', 'Wet Food', 'Treats', 'Other']], ['fav', 'Favourite food', 'check'], ['allergy', 'Causes allergy', 'check'], ['notes', 'Notes', 'text']] }
+};
+const nowLocal = () => myt().toISOString().slice(0, 16);
+MOD.rec = p => {
+  const spec = RS[p.type], o = p.id ? S[p.type].find(x => x.id === p.id) : { date: today(), at: nowLocal(), start: today(), freq: 1, status: 'Ongoing', meal: 'Breakfast' };
+  const fld = ([k, l, t, req, x]) => {
+    const val = o[k] ?? '', rq = req ? 'required' : '';
+    if (t === 'textarea') return `<label class="field full"><span>${l}</span><textarea name="${k}" rows="2" ${rq}>${esc(val)}</textarea></label>`;
+    if (t === 'select') return `<label class="field"><span>${l}</span><select name="${k}" ${rq}>${opts(x, val)}</select></label>`;
+    if (t === 'food') return `<label class="field"><span>${l}</span><select name="${k}" ${rq}>${opts([['', 'Choose food'], ...S.foods.filter(f => !f.del || f.id === val).map(f => [f.id, `${f.brand ? f.brand + ' · ' : ''}${f.name}`])], val)}</select></label>`;
+    if (t === 'check') return `<label class="ck"><input type="checkbox" name="${k}" ${val ? 'checked' : ''}> ${l}</label>`;
+    if (t === 'file') return `<label class="field full"><span>${l}</span><input type="file" name="file" multiple accept="image/*,application/pdf">${fileLinks(o.files)}</label>`;
+    return `<label class="field"><span>${l}</span><input type="${t}" name="${k}" value="${esc(val)}" ${x ? `step="${x}"` : ''} ${rq}></label>`;
+  };
+  return { title: `${p.id ? 'Edit' : 'Add'} ${spec.t.toLowerCase()}`, wide: !!spec.wide, body: `<form id="fRec" data-f="rec" class="fgrid">${spec.f.map(fld).join('')}</form>`,
+    foot: `${p.id ? `<button class="btn ghost danger l" data-a="recDel" data-type="${p.type}" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fRec">Save</button>` };
+};
+F.rec = async (v, f, fd_) => {
+  const { type, id } = U.modal.p, spec = RS[type], o = id ? S[type].find(x => x.id === id) : { id: uid(), ...(spec.global ? {} : { cat: U.cat }), files: [] };
+  spec.f.forEach(([k, , t]) => { if (t === 'file') return; if (t === 'check') o[k] = !!v[k]; else if (t === 'number') o[k] = v[k] === '' ? '' : +v[k]; else o[k] = String(v[k] ?? '').trim(); });
+  for (const fl of fd_.getAll('file').filter(x => x && x.size)) { const src = await readFile(fl); if (src) (o.files = o.files || []).push({ name: fl.name, src }); }
+  if (type === 'meds' && !o.log) o.log = [];
+  if (!id) S[type].push(o);
+  /* a weight measured at the vet also goes into the weight history */
+  if (type === 'visits' && o.kg && !S.cw.some(w => w.cat === o.cat && w.date === o.date)) S.cw.push({ id: uid(), cat: o.cat, date: o.date, kg: o.kg, note: 'At vet visit' });
+  closeModal(); toast(`${spec.t} saved`); commit();
+};
+A.recDel = x => { const o = S[x.type].find(y => y.id === x.id); if (!confirmDel(`this ${RS[x.type].t.toLowerCase()} record`)) return; if (x.type === 'foods') { o.del = true; } else { toBin('Cats', 'rec', `${RS[x.type].t} · ${(kit(o.cat) || {}).name || ''} · ${fd(o.date || (o.at || '').slice(0, 10) || o.start)}`, { type: x.type, item: o }); S[x.type] = S[x.type].filter(y => y !== o); } closeModal(); toast('Moved to Recycle Bin'); commit(); };
+const recBtn = (type, l = 'Add') => `<button class="btn sm pri" data-a="modal" data-k="rec" data-type="${type}">＋ ${l}</button>`;
+function lineChart(pts) {
+  if (pts.length < 2) return '<div class="empty">Need at least two weigh-ins for a chart</div>';
+  const W = 640, H = 220, P = 34, ys = pts.map(p => p.y), lo = Math.min(...ys) - 0.1, hi = Math.max(...ys) + 0.1, X = i => P + i * (W - P * 2) / (pts.length - 1), Y = v => H - P + (lo - v) * (H - P * 2) / (hi - lo);
+  const step = Math.ceil(pts.length / 8);
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend"><line x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}" stroke="var(--line)"/>${[lo, (lo + hi) / 2, hi].map(v => `<text x="2" y="${Y(v) + 4}">${v.toFixed(2)}</text><line x1="${P}" x2="${W - P}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="3 4"/>`).join('')}<polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts.map((p, i) => `${X(i)},${Y(p.y)}`).join(' ')}"/>${pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="3.5" fill="var(--ac)"><title>${p.x}: ${p.y} kg</title></circle>${i % step === 0 || i === pts.length - 1 ? `<text x="${X(i)}" y="${H - 10}" text-anchor="middle">${p.x}</text>` : ''}`).join('')}</svg>`;
+}
+function tabWeight(c) {
+  const ws = S.cw.filter(w => w.cat === c.id).sort((a, b) => a.date.localeCompare(b.date)), kgs = ws.map(w => +w.kg);
+  const key = { all: w => w.date, week: w => { const d = addD(w.date, -wdi(w.date)); return d; }, month: w => w.date.slice(0, 7), year: w => w.date.slice(0, 4) }[U.wtrend];
+  const g = {}; ws.forEach(w => { (g[key(w)] = g[key(w)] || []).push(+w.kg); });
+  const lab = k => U.wtrend === 'month' ? MS[+k.slice(5) - 1] + ' ' + k.slice(2, 4) : U.wtrend === 'year' ? k : fd(k).slice(0, 5);
+  const pts = Object.entries(g).map(([k, a]) => ({ x: lab(k), y: r2(sum(a, x => x) / a.length) }));
+  return `<section class="card"><div class="ch"><h3>Weight</h3>${recBtn('cw', 'Weigh-in')}</div>${ws.length ? `<div class="stats"><div><span>Current</span><b>${kgs[kgs.length - 1]} kg</b></div><div><span>Highest</span><b>${Math.max(...kgs)} kg</b></div><div><span>Lowest</span><b>${Math.min(...kgs)} kg</b></div><div><span>Average</span><b>${r2(sum(kgs, x => x) / kgs.length)} kg</b></div></div>
+    ${seg('wTrend', [['all', 'Every weigh-in'], ['week', 'Weekly'], ['month', 'Monthly'], ['year', 'Yearly']], U.wtrend)}${lineChart(pts)}` : '<div class="empty">No weigh-ins yet</div>'}</section>
+    ${ws.length ? `<section class="card"><h3>History</h3><table class="tbl"><tr><th>Date</th><th class="num">Weight</th><th class="num">Change</th><th>Notes</th></tr>${ws.slice().reverse().map((w, i, a) => { const p = a[i + 1], ch = p ? r2(w.kg - p.kg) : 0; return `<tr class="click" data-a="modal" data-k="rec" data-type="cw" data-id="${w.id}"><td>${fd(w.date)}</td><td class="num">${w.kg} kg</td><td class="num ${ch > 0 ? 'pos' : ch < 0 ? 'neg' : 'mut'}">${p ? (ch > 0 ? '+' : '') + ch : '—'}</td><td>${esc(w.note)}</td></tr>`; }).join('')}</table></section>` : ''}`;
+}
+A.wTrend = x => { U.wtrend = x.v; render(); };
+function tabVac(c) {
+  const vs = S.vac.filter(v => v.cat === c.id).sort((a, b) => b.date.localeCompare(a.date));
+  return `<section class="card"><div class="ch"><h3>Vaccinations</h3>${recBtn('vac', 'Vaccination')}</div>${vs.length ? `<div class="scroll"><table class="tbl"><tr><th>Vaccine</th><th>Date</th><th>Next due</th><th>Status</th><th>Clinic</th><th>Batch</th><th></th></tr>${vs.map(v => { const later = S.vac.some(o => o.cat === c.id && o.name === v.name && o.date > v.date), [s, tone] = later ? ['Completed', 'green'] : vacStatus(v); return `<tr class="click" data-a="modal" data-k="rec" data-type="vac" data-id="${v.id}"><td><b>${esc(v.name)}</b></td><td class="nw">${fd(v.date)}</td><td class="nw">${fd(v.next) || '—'}</td><td>${chip(s, tone)}</td><td>${esc(v.clinic)}</td><td>${esc(v.batch)}</td><td>${v.files && v.files.length ? '📎' : ''}</td></tr>`; }).join('')}</table></div>` : '<div class="empty">No vaccinations recorded</div>'}</section>`;
+}
+function tabVet(c) {
+  const vs = S.visits.filter(v => v.cat === c.id).sort((a, b) => b.date.localeCompare(a.date));
+  const L = [['clinic', 'Clinic'], ['vet', 'Vet'], ['symptoms', 'Symptoms'], ['diagnosis', 'Diagnosis'], ['treatment', 'Treatment'], ['meds', 'Medication'], ['temp', 'Temperature'], ['kg', 'Weight'], ['blood', 'Blood test'], ['follow', 'Follow-up'], ['next', 'Next appointment']];
+  return `<section class="card"><div class="ch"><h3>Vet visits & medical records</h3>${recBtn('visits', 'Visit')}</div>${vs.map(v => `<div class="vcard"><div class="row between"><span><b>${fd(v.date)}</b> · ${esc(v.reason)} ${v.follow && v.follow >= today() ? chip('Follow-up ' + fd(v.follow), 'blue') : ''}</span><button class="lnk" data-a="modal" data-k="rec" data-type="visits" data-id="${v.id}">Edit</button></div><dl class="dd" style="margin-top:8px">${L.filter(([k]) => v[k] !== '' && v[k] != null).map(([k, l]) => `<dt>${l}</dt><dd>${esc(k === 'temp' ? v[k] + ' °C' : k === 'kg' ? v[k] + ' kg' : k === 'follow' ? fd(v[k]) : k === 'next' ? fdt(v[k].replace('T', ' ')) : v[k])}</dd>`).join('')}</dl>${fileLinks(v.files)}</div>`).join('') || '<div class="empty">No vet visits recorded</div>'}</section>`;
+}
+function tabMeds(c) {
+  const ms = S.meds.filter(m => m.cat === c.id).sort((a, b) => (a.status === 'Ongoing' ? 0 : 1) - (b.status === 'Ongoing' ? 0 : 1) || b.start.localeCompare(a.start)), t = today();
+  return `<section class="card"><div class="ch"><h3>Medication & treatment</h3>${recBtn('meds', 'Medication')}</div>${ms.map(m => { const g = m.log.filter(l => l.at.startsWith(t) && l.given).length, missed = m.log.filter(l => !l.given).length; return `<div class="vcard"><div class="row between"><span><b>${esc(m.name)}</b> · ${esc(m.dose)} ${chip(m.status, m.status === 'Ongoing' ? 'blue' : m.status === 'Completed' ? 'green' : 'amber')}</span><button class="lnk" data-a="modal" data-k="rec" data-type="meds" data-id="${m.id}">Edit</button></div>
+    <div class="sm mut" style="margin:4px 0">${m.freq}× a day${m.times ? ' · ' + esc(m.times) : ''} · ${fd(m.start)} – ${m.end ? fd(m.end) : 'ongoing'}${missed ? ` · <span class="neg">${missed} missed</span>` : ''}</div>${m.notes ? `<div class="sm">${esc(m.notes)}</div>` : ''}
+    ${m.status === 'Ongoing' ? `<div class="row" style="margin:8px 0"><b>Today ${g} / ${m.freq}</b><button class="btn sm pri" data-a="medLog" data-id="${m.id}" data-v="1">✓ Mark as given</button><button class="btn sm" data-a="medLog" data-id="${m.id}" data-v="0">Missed dose</button></div>` : ''}
+    ${m.log.length ? `<details><summary class="sm">History · ${m.log.length}</summary><table class="tbl sm">${m.log.slice().reverse().map(l => `<tr><td>${fdt(l.at)}</td><td>${l.given ? chip('Given', 'green') : chip('Missed', 'red')}</td></tr>`).join('')}</table></details>` : ''}${fileLinks(m.files)}</div>`; }).join('') || '<div class="empty">No medication recorded</div>'}</section>`;
+}
+A.medLog = x => { const m = S.meds.find(y => y.id === x.id); m.log.push({ at: nowT(), given: x.v === '1' }); toast(x.v === '1' ? `${m.name} given` : 'Missed dose recorded'); commit(); };
+const hItemsFor = c => S.hItems.filter(i => !i.del && (!i.cat || i.cat === c.id) && !(c.hHide || []).includes(i.id));
+function tabHealth(c) {
+  const its = hItemsFor(c), recs = S.health.filter(h => h.cat === c.id).sort((a, b) => b.date.localeCompare(a.date));
+  /* items removed later still show in old records */
+  const used = [...new Set(recs.flatMap(r => Object.keys(r.vals)))].map(id => S.hItems.find(i => i.id === id)).filter(Boolean), cols = [...its, ...used.filter(u => !its.includes(u))];
+  return `<section class="card"><div class="ch"><h3>Daily health</h3><div class="row"><button class="btn sm" data-a="modal" data-k="hItems">Items</button><button class="btn sm pri" data-a="modal" data-k="health">＋ Record</button></div></div>${recs.length ? `<div class="scroll"><table class="tbl"><tr><th>Date</th>${cols.map(i => `<th>${esc(i.name)}${i.del ? ' <span class="mut">(removed)</span>' : ''}</th>`).join('')}<th>Notes</th></tr>${recs.map(r => `<tr class="click" data-a="modal" data-k="health" data-id="${r.id}"><td class="nw">${fd(r.date)}</td>${cols.map(i => `<td>${esc(r.vals[i.id] || '')}</td>`).join('')}<td>${esc(r.note)}${r.files && r.files.length ? ' 📎' : ''}</td></tr>`).join('')}</table></div>` : '<div class="empty">No health records yet</div>'}</section>`;
+}
+const HV = ['Normal', 'Good', 'Less than usual', 'More than usual', 'None', 'Low', 'Active', 'Soft', 'Hard', 'Yes', 'No'];
+MOD.health = p => { const c = kit(U.cat), r = p.id ? S.health.find(h => h.id === p.id) : { date: today(), vals: {}, note: '' }, its = [...hItemsFor(c), ...Object.keys(r.vals).map(id => S.hItems.find(i => i.id === id)).filter(i => i && !hItemsFor(c).includes(i))];
+  return { title: `${c.name} · daily health`, wide: true, body: `<datalist id="hv">${HV.map(v => `<option value="${v}">`).join('')}</datalist><form id="fHe" data-f="health" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Date</span><input type="date" name="date" value="${r.date}" required></label>${its.map(i => `<label class="field"><span>${esc(i.name)}</span><input name="v_${i.id}" list="hv" value="${esc(r.vals[i.id] || '')}" autocomplete="off"></label>`).join('')}<label class="field full"><span>Notes</span><textarea name="note" rows="2">${esc(r.note)}</textarea></label><label class="field full"><span>Photos</span><input type="file" name="file" multiple accept="image/*">${fileLinks(r.files)}</label></form>`,
+    foot: `${p.id ? `<button class="btn ghost danger l" data-a="healthDel" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fHe">Save</button>` }; };
+F.health = async (v, f, fd_) => { const id = f.dataset.id, r = id ? S.health.find(h => h.id === id) : { id: uid(), cat: U.cat, files: [] }; r.date = v.date; r.note = v.note.trim(); r.vals = {}; Object.keys(v).filter(k => k.startsWith('v_') && v[k].trim()).forEach(k => { r.vals[k.slice(2)] = v[k].trim(); }); for (const fl of fd_.getAll('file').filter(x => x && x.size)) { const src = await readFile(fl); if (src) (r.files = r.files || []).push({ name: fl.name, src }); } if (!id) S.health.push(r); closeModal(); toast('Health record saved'); commit(); };
+A.healthDel = x => { const r = S.health.find(h => h.id === x.id); if (!confirmDel('this health record')) return; toBin('Cats', 'rec', `Health · ${kit(r.cat).name} · ${fd(r.date)}`, { type: 'health', item: r }); S.health = S.health.filter(h => h !== r); closeModal(); commit(); };
+MOD.hItems = () => { const c = kit(U.cat), its = S.hItems.filter(i => !i.del && (!i.cat || i.cat === c.id));
+  return { title: `Health items · ${c.name}`, body: `${its.map(i => `<form class="row" data-f="hiRen" data-id="${i.id}" style="margin-bottom:8px"><input name="name" value="${esc(i.name)}" class="grow" style="width:auto" aria-label="Item name"><span class="mut sm nw">${i.cat ? 'Only ' + esc(c.name) : 'All cats'}</span><button class="btn sm">Rename</button><button type="button" class="btn sm ghost" data-a="hiHide" data-id="${i.id}">${(c.hHide || []).includes(i.id) ? 'Show' : 'Hide'}</button><button type="button" class="btn sm ghost danger" data-a="hiDel" data-id="${i.id}">Delete</button></form>`).join('')}
+    <h4>New item</h4><form class="row" data-f="hiAdd"><input name="name" required placeholder="e.g. Eye discharge" class="grow" style="width:auto" aria-label="New item"><select name="scope" style="width:auto" aria-label="For">${opts([['one', 'Only ' + c.name], ['all', 'All cats']])}</select><button class="btn sm pri">Add</button></form>`, foot: `<button class="btn" data-a="closeModal">Done</button>` }; };
+F.hiRen = (v, f) => { S.hItems.find(i => i.id === f.dataset.id).name = v.name.trim(); toast('Renamed'); commit(); };
+F.hiAdd = v => { S.hItems.push({ id: uid(), name: v.name.trim(), cat: v.scope === 'one' ? U.cat : '', del: false }); commit(); };
+A.hiHide = x => { const c = kit(U.cat); c.hHide = c.hHide || []; c.hHide = c.hHide.includes(x.id) ? c.hHide.filter(i => i !== x.id) : [...c.hHide, x.id]; commit(); };
+A.hiDel = x => { if (!confirm('Delete this item? Old records keep their values.')) return; S.hItems.find(i => i.id === x.id).del = true; commit(); };
+function tabFood(c) {
+  const fs = S.foods.filter(f => !f.del), fe = S.feed.filter(f => f.cat === c.id).sort((a, b) => b.at.localeCompare(a.at)), byD = {};
+  fe.forEach(f => { (byD[f.at.slice(0, 10)] = byD[f.at.slice(0, 10)] || []).push(f); });
+  const fn = id => { const f = S.foods.find(x => x.id === id); return f ? `${f.brand ? f.brand + ' · ' : ''}${f.name}` : '—'; };
+  return `<div class="two"><section class="card"><div class="ch"><h3>Feeding history</h3>${recBtn('feed', 'Feeding')}</div>${Object.entries(byD).slice(0, 30).map(([d, l]) => `<div class="tdate">${fd(d)} · ${WD[wdi(d)]}</div><table class="tbl">${l.map(f => `<tr class="click" data-a="modal" data-k="rec" data-type="feed" data-id="${f.id}"><td class="nw">${f.at.slice(11, 16)}</td><td>${chip(f.meal)}</td><td>${esc(fn(f.food))}</td><td class="num">${esc(f.amount)}</td></tr>`).join('')}</table>`).join('') || '<div class="empty">No feeding records</div>'}</section>
+    <section class="card"><div class="ch"><h3>Foods</h3>${recBtn('foods', 'Food')}</div>${fs.map(f => `<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer" data-a="modal" data-k="rec" data-type="foods" data-id="${f.id}"><span><b>${esc(f.name)}</b>${f.fav ? ' ' + chip('★ Favourite', 'amber') : ''}${f.allergy ? ' ' + chip('Allergy', 'red') : ''}<br><span class="mut sm">${esc(f.brand)} · ${esc(f.type)}${f.notes ? ' · ' + esc(f.notes) : ''}</span></span></div>`).join('')}${c.allergies ? `<p class="sm" style="margin-top:10px"><b>${esc(c.name)}'s allergies:</b> ${esc(c.allergies)}</p>` : ''}</section></div>`;
+}
+const CEXC = ['Food', 'Medical', 'Hygiene', 'Accessories', 'Grooming', 'Others'];
+function tabExp(c) {
+  const cur = curYM(), mine = S.cexp.filter(e => e.split[c.id] != null).sort((a, b) => b.date.localeCompare(a.date)), month = sum(mine.filter(e => e.date.startsWith(cur)), e => e.split[c.id]);
+  const byCat = CEXC.map(k => [k, sum(mine.filter(e => e.date.startsWith(cur) && e.category === k), e => e.split[c.id])]).filter(x => x[1]);
+  return `<section class="card"><div class="ch"><h3>${esc(c.name)} · ${ymLabel(cur)}</h3><button class="btn sm pri" data-a="modal" data-k="cexp">＋ Expense</button></div><div class="row between"><span><b style="font-size:20px">${money(month)}</b> ${c.budget ? `<span class="mut">of ${money(c.budget)} budget</span>` : ''}</span>${c.budget && month > c.budget ? chip(`Over budget by ${money(month - c.budget)}`, 'red') : ''}</div>${c.budget ? bar(month, c.budget) : ''}<div class="row" style="margin-top:10px">${byCat.map(([k, v]) => chip(`${k} ${money(v)}`, 'ac')).join('')}</div></section>
+  <section class="card"><h3>Expenses</h3>${mine.length ? `<div class="scroll"><table class="tbl"><tr><th>Date</th><th>Category</th><th>Description</th><th class="num">${esc(c.name)}'s share</th><th class="num">Total</th><th></th></tr>${mine.map(e => `<tr class="click" data-a="modal" data-k="cexp" data-id="${e.id}"><td class="nw">${fd(e.date)}</td><td>${esc(e.category)}</td><td>${esc(e.desc)}${Object.keys(e.split).length > 1 ? `<br><span class="mut sm">Shared · ${Object.keys(e.split).map(k => (kit(k) || {}).name).join(', ')}</span>` : ''}</td><td class="num">${money(e.split[c.id])}</td><td class="num">${money(e.amount)}</td><td>${e.fin ? chip('💰 Finance', 'ac') : ''}${e.files && e.files.length ? ' 📎' : ''}</td></tr>`).join('')}</table></div>` : '<div class="empty">No expenses yet</div>'}</section>`;
+}
+/* cat expense: shared between cats (equal or custom) and optionally the same transaction in My Finance */
+MOD.cexp = p => {
+  const e = p.id ? S.cexp.find(x => x.id === p.id) : { date: today(), category: 'Food', desc: '', amount: '', split: { [U.cat || (S.kitties.find(k => k.status === 'Active') || {}).id]: 0 }, acct: S.fin.defAcct, notes: '', fin: true, files: [] };
+  const t = e.fin && S.txns.find(x => x.id === e.id), cats = S.kitties.filter(k => k.status === 'Active' || e.split[k.id] != null), ids = Object.keys(e.split);
+  const custom = p.id && ids.length > 1 && new Set(Object.values(e.split).map(v => Math.round(v))).size > 1;
+  return { title: p.id ? 'Edit cat expense' : 'New cat expense', wide: true, body: `<form id="fCe" data-f="cexp" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Date</span><input type="date" name="date" value="${e.date}" required></label><label class="field"><span>Category</span><select name="category">${opts(CEXC, e.category)}</select></label><label class="field"><span>Amount (${S.settings.cur})</span><input type="number" step="0.01" min="0.01" name="amount" value="${e.amount}" required></label><label class="field full"><span>Description</span><input name="desc" value="${esc(e.desc)}" required></label>
+    <div class="field full"><span>Which cats · split</span><div class="row">${seg('ceSplit', [['equal', 'Split equally'], ['custom', 'Custom amounts']], custom ? 'custom' : 'equal')}</div><input type="hidden" name="mode" id="ce-mode" value="${custom ? 'custom' : 'equal'}"><div id="ce-split" class="splitg ${custom ? '' : 'custom-off'}" style="margin-top:8px">${cats.map(k => `<label><input type="checkbox" name="cat_${k.id}" ${ids.includes(k.id) ? 'checked' : ''}> ${esc(k.name)}<input class="camt" type="number" step="0.01" min="0" name="amt_${k.id}" value="${e.split[k.id] || ''}" aria-label="${esc(k.name)} amount"></label>`).join('')}</div></div>
+    <label class="field"><span>Payment account</span><select name="acct">${acctOpts(e.acct)}</select></label><label class="field full"><span>Notes</span><input name="notes" value="${esc(e.notes)}"></label><label class="field full"><span>Receipt / attachment</span><input type="file" name="file" multiple accept="image/*,application/pdf">${fileLinks(e.files)}</label>
+    <div class="field full"><label class="ck"><input type="checkbox" name="fin" ${e.fin ? 'checked' : ''}> Also record in My Finance (one transaction for the full amount)</label><label class="field" style="max-width:280px;margin-top:6px"><span>Budget wallet</span><select name="wallet">${walOpts(t ? t.wallet : ((fcat('c-pets') || {}).wallet || ''))}</select></label></div></form>`,
+    foot: `${p.id ? `<button class="btn ghost danger l" data-a="cexpDel" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fCe">Save</button>` };
+};
+A.ceSplit = (x, el) => { document.getElementById('ce-mode').value = x.v; document.getElementById('ce-split').classList.toggle('custom-off', x.v === 'equal'); el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); };
+F.cexp = async (v, f, fd_) => {
+  const id = f.dataset.id, total = r2(v.amount), sel = Object.keys(v).filter(k => k.startsWith('cat_')).map(k => k.slice(4));
+  if (!sel.length) { toast('Tick at least one cat', 'err'); return; }
+  let split = {};
+  if (v.mode === 'custom') { sel.forEach(k => { split[k] = r2(v['amt_' + k]); }); const s = r2(sum(Object.values(split), x => x)); if (s !== total) { toast(`Shares add up to ${money(s)}, not ${money(total)}`, 'err'); return; } }
+  else { /* equal: cents rounded down, the leftover cent goes to the first cat */ const each = Math.floor(total / sel.length * 100) / 100; sel.forEach((k, i) => { split[k] = i ? each : r2(total - each * (sel.length - 1)); }); }
+  const e = id ? S.cexp.find(x => x.id === id) : { id: 'cx' + uid(), files: [] };
+  Object.assign(e, { date: v.date, category: v.category, desc: v.desc.trim(), amount: total, split, acct: v.acct, notes: v.notes.trim() });
+  for (const fl of fd_.getAll('file').filter(x => x && x.size)) { const src = await readFile(fl); if (src) e.files.push({ name: fl.name, src }); }
+  const want = !!v.fin, t = S.txns.find(x => x.id === e.id), names = sel.map(k => kit(k).name).join(', ');
+  if (want) { const o = { date: e.date, type: 'expense', desc: `${e.desc} (${names})`, amount: total, cat: 'c-pets', acct: e.acct, wallet: v.wallet || '', src: 'cats' }; if (t) { const changed = ['date', 'desc', 'amount', 'acct', 'wallet'].filter(k => String(t[k]) !== String(o[k])); changed.forEach(k => t.hist.push({ at: nowT(), field: k, from: t[k], to: o[k] })); Object.assign(t, o); } else S.txns.push({ id: e.id, ...o, hist: [] }); }
+  else if (t) { if (!confirm('Remove this expense from My Finance?')) return; S.txns = S.txns.filter(x => x !== t); }
+  e.fin = want;
+  if (!id) S.cexp.push(e);
+  const over = sel.map(k => kit(k)).filter(k => k.budget && sum(S.cexp.filter(x => x.date.startsWith(curYM()) && x.split[k.id] != null), x => x.split[k.id]) > k.budget);
+  closeModal(); toast(over.length ? `Saved · ${over.map(k => k.name).join(', ')} over monthly budget` : want ? 'Saved in My Cats and My Finance' : 'Saved in My Cats', over.length ? 'err' : 'ok'); commit();
+};
+function delCatExp(id) { const e = S.cexp.find(x => x.id === id), t = S.txns.find(x => x.id === id); toBin('Cats', 'cexp', `Cat expense · ${fd((e || t).date)} · ${(e || t).desc} · ${money((e || t).amount)}`, { cexp: e, txn: t }); S.cexp = S.cexp.filter(x => x.id !== id); S.txns = S.txns.filter(x => x.id !== id); toast(t ? 'Moved to Recycle Bin (My Cats and My Finance)' : 'Moved to Recycle Bin'); }
+A.cexpDel = x => { const e = S.cexp.find(y => y.id === x.id); if (!confirm(`Move this expense to the Recycle Bin?${e.fin ? ' It is also removed from My Finance.' : ''}`)) return; delCatExp(x.id); closeModal(); commit(); };
+function tabPhotos(c) {
+  const all = S.photos.filter(p => p.cat === c.id).sort((a, b) => b.date.localeCompare(a.date)), list = all.filter(p => !U.album || p.album === U.album);
+  return `<section class="card"><div class="ch"><h3>Photo journal</h3><button class="btn sm" data-a="modal" data-k="albums">Albums</button></div>
+    <form class="row" data-f="photoAdd" style="margin-bottom:14px"><input type="file" name="file" multiple accept="image/*" required style="width:auto;flex:2" aria-label="Photos"><select name="album" style="width:auto" aria-label="Album">${opts(S.albums, U.album || S.albums[1])}</select><input type="date" name="date" value="${today()}" style="width:auto" aria-label="Date"><input name="caption" placeholder="Caption" style="width:auto;flex:1" aria-label="Caption"><button class="btn pri">Upload</button></form>
+    <div class="row" style="margin-bottom:12px"><button class="mood sm ${!U.album ? 'on' : ''}" style="--mc:var(--ac)" data-a="album" data-v="">All · ${all.length}</button>${S.albums.map(a => { const n = all.filter(p => p.album === a).length; return `<button class="mood sm ${U.album === a ? 'on' : ''}" style="--mc:var(--ac)" data-a="album" data-v="${esc(a)}">${esc(a)}${n ? ' · ' + n : ''}</button>`; }).join('')}</div>
+    ${list.length ? `<div class="pgrid">${list.map(p => `<button class="ph1" data-a="modal" data-k="photo" data-id="${p.id}"><img src="${p.src}" alt="${esc(p.caption)}" loading="lazy"><span>${fd(p.date)}${p.caption ? ' · ' + esc(p.caption) : ''}</span></button>`).join('')}</div>` : '<div class="empty">No photos here yet</div>'}</section>`;
+}
+A.album = x => { U.album = x.v; render(); };
+F.photoAdd = async (v, f, fd_) => { const fs = fd_.getAll('file').filter(x => x && x.size); let n = 0; for (const fl of fs) { const src = await readFile(fl); if (src) { S.photos.push({ id: uid(), cat: U.cat, date: v.date || today(), src, caption: v.caption.trim(), album: v.album }); n++; } } toast(`${n} photo${n === 1 ? '' : 's'} added`); commit(); };
+MOD.photo = p => { const ph_ = S.photos.find(x => x.id === p.id), c = kit(ph_.cat);
+  return { title: `${c.name} · ${fd(ph_.date)}`, wide: true, body: `<img src="${ph_.src}" alt="" style="width:100%;max-height:60vh;object-fit:contain;border-radius:12px;background:var(--line)"><form id="fPh" data-f="photo" class="fgrid" style="margin-top:12px"><label class="field"><span>Date</span><input type="date" name="date" value="${ph_.date}"></label><label class="field"><span>Album</span><select name="album">${opts(S.albums, ph_.album)}</select></label><label class="field full"><span>Caption</span><input name="caption" value="${esc(ph_.caption)}"></label></form>`,
+    foot: `<button class="btn ghost danger l" data-a="photoDel" data-id="${p.id}">Delete</button><button class="btn" data-a="photoProfile" data-id="${p.id}">${c.photo === ph_.src ? '✓ Profile photo' : 'Use as profile photo'}</button><button class="btn pri" form="fPh">Save</button>` }; };
+F.photo = v => { const ph_ = S.photos.find(x => x.id === U.modal.p.id); Object.assign(ph_, { date: v.date, album: v.album, caption: v.caption.trim() }); closeModal(); commit(); };
+A.photoProfile = x => { const ph_ = S.photos.find(y => y.id === x.id); kit(ph_.cat).photo = ph_.src; toast('Profile photo updated'); commit(); };
+A.photoDel = x => { const ph_ = S.photos.find(y => y.id === x.id); if (!confirmDel('this photo')) return; toBin('Cats', 'rec', `Photo · ${kit(ph_.cat).name} · ${fd(ph_.date)}`, { type: 'photos', item: ph_ }); S.photos = S.photos.filter(y => y !== ph_); closeModal(); commit(); };
+MOD.albums = () => ({ title: 'Albums', body: `${S.albums.map((a, i) => `<form class="row" data-f="albRen" data-i="${i}" style="margin-bottom:8px"><input name="name" value="${esc(a)}" class="grow" style="width:auto" aria-label="Album name"><button class="btn sm">Rename</button></form>`).join('')}<h4>New album</h4><form class="row" data-f="albAdd"><input name="name" required class="grow" style="width:auto" aria-label="New album"><button class="btn sm pri">Add</button></form>`, foot: `<button class="btn" data-a="closeModal">Done</button>` });
+F.albRen = (v, f) => { const old = S.albums[+f.dataset.i], nw = v.name.trim(); S.albums[+f.dataset.i] = nw; S.photos.forEach(p => { if (p.album === old) p.album = nw; }); commit(); };
+F.albAdd = v => { S.albums.push(v.name.trim()); commit(); };
+A.catCsv = x => { const c = kit(U.cat);
+  if (x.v === 'weight') download(`${c.name}-weight.csv`, csv([['Date', 'Weight (kg)', 'Notes'], ...S.cw.filter(w => w.cat === c.id).sort((a, b) => a.date.localeCompare(b.date)).map(w => [fd(w.date), w.kg, w.note])]), 'text/csv');
+  if (x.v === 'exp') download(`${c.name}-expenses.csv`, csv([['Date', 'Category', 'Description', `${c.name}'s share`, 'Total', 'In My Finance'], ...S.cexp.filter(e => e.split[c.id] != null).map(e => [fd(e.date), e.category, e.desc, e.split[c.id], e.amount, e.fin ? 'Yes' : 'No'])]), 'text/csv');
+  if (x.v === 'feed') download(`${c.name}-feeding.csv`, csv([['Date', 'Time', 'Meal', 'Food', 'Amount', 'Notes'], ...S.feed.filter(f => f.cat === c.id).map(f => { const fo = S.foods.find(y => y.id === f.food) || {}; return [fd(f.at.slice(0, 10)), f.at.slice(11, 16), f.meal, fo.name, f.amount, f.notes]; })]), 'text/csv'); };
+A.catPrint = x => { const c = kit(U.cat), P = document.getElementById('print');
+  P.innerHTML = x.v === 'vac' ? `<h2>${esc(c.name)} · Vaccination history</h2><p>${esc(c.breed)} · born ${fd(c.birthday)} · microchip ${esc(c.chip || '—')}</p><table><tr><th>Vaccine</th><th>Date</th><th>Next due</th><th>Clinic</th><th>Batch</th></tr>${S.vac.filter(v => v.cat === c.id).sort((a, b) => a.date.localeCompare(b.date)).map(v => `<tr><td>${esc(v.name)}</td><td>${fd(v.date)}</td><td>${fd(v.next)}</td><td>${esc(v.clinic)}</td><td>${esc(v.batch)}</td></tr>`).join('')}</table>`
+    : `<h2>${esc(c.name)} · Medical report</h2><p>${esc(c.breed)} · born ${fd(c.birthday)} · allergies ${esc(c.allergies || 'none')} · conditions ${esc(c.conditions || 'none')}</p><table><tr><th>Date</th><th>Reason</th><th>Diagnosis</th><th>Treatment</th><th>Medication</th></tr>${S.visits.filter(v => v.cat === c.id).sort((a, b) => a.date.localeCompare(b.date)).map(v => `<tr><td>${fd(v.date)}</td><td>${esc(v.reason)}</td><td>${esc(v.diagnosis)}</td><td>${esc(v.treatment)}</td><td>${esc(v.meds)}</td></tr>`).join('')}</table>`;
+  window.print(); };
+
+/* =====================================================================
+   MODULE 04 · MY SCRIPT LIBRARY
+   ===================================================================== */
+const FONTS = { serif: 'Georgia,"Songti SC","STSong",serif', sans: 'system-ui,"PingFang SC","Microsoft YaHei",sans-serif', hand: '"Comic Sans MS","Kaiti SC","STKaiti",cursive', mono: '"Courier New","FangSong",monospace' };
+const scr = id => S.scripts.find(s => s.id === id);
+const stars = r => r ? '★'.repeat(r) + '☆'.repeat(5 - r) : 'Unrated';
+function cover(s) { const c = s.cover || {}, img = c.mode === 'image' && c.img; return `<div class="book deco-${img ? 'none' : c.deco || 'none'} ${img ? 'img' : ''}" style="${img ? `background-image:url(${c.img})` : `background-color:${c.bg || '#6b5a8e'}`};color:${c.fg || '#fff'};font-family:${FONTS[c.font] || FONTS.serif}"><div class="bt">${esc(s.name)}</div><div class="bm"><span>${s.rating ? '★'.repeat(s.rating) : 'Unrated'}</span><span>▶ ${s.plays.length}</span></div></div>`; }
+const SSTAT = ['Want to Play', 'In Progress', 'Completed', 'Abandoned'];
+function sFiltered() { const f = U.sf, q = f.q.trim().toLowerCase(); return S.scripts.filter(s => (!q || (s.name + ' ' + (s.type || '') + ' ' + s.genre.join(' ')).toLowerCase().includes(q)) && (!f.genre || s.genre.includes(f.genre)) && (!f.status || s.status === f.status) && (!f.col || s.collections.includes(f.col)) && (!f.rating || (f.rating === '0' ? !s.rating : s.rating >= +f.rating))).sort((a, b) => b.created.localeCompare(a.created)); }
+function pgScripts() {
+  const s = U.scr && scr(U.scr); if (s) return scriptDetail(s);
+  const list = sFiltered(), f = U.sf;
+  const flt = `<div class="flt"><input class="q" id="sf-q" data-i="sfQ" placeholder="Search scripts" value="${esc(f.q)}" aria-label="Search"><select data-c="sf" data-k="genre" aria-label="Genre">${opts([['', 'All genres'], ...S.genres], f.genre)}</select><select data-c="sf" data-k="rating" aria-label="Rating">${opts([['', 'Any rating'], ['5', '★★★★★'], ['4', '★★★★ & up'], ['3', '★★★ & up'], ['0', 'Unrated']], f.rating)}</select><select data-c="sf" data-k="status" aria-label="Status">${opts([['', 'Any status'], ...SSTAT], f.status)}</select><select data-c="sf" data-k="col" aria-label="Collection">${opts([['', 'All collections'], ...S.collections], f.col)}</select></div>`;
+  const head = ph('My Script Library', `${seg('sView', [['carousel', 'Shelf'], ['grid', 'Grid']], U.sview)}<button class="btn" data-a="modal" data-k="friends">Friends</button><button class="btn" data-a="modal" data-k="sLists">Genres & collections</button><button class="btn pri" data-a="modal" data-k="sNew">＋ Script</button>`);
+  if (!list.length) return head + flt + `<div class="card empty">${S.scripts.length ? 'No scripts match' : 'Your library is empty'}</div>`;
+  if (U.sview === 'grid') return head + flt + `<div class="sgrid">${list.map(s => `<button class="sgi" data-a="sOpen" data-id="${s.id}">${cover(s)}<span class="sm">${chip(s.status, s.status === 'Completed' ? 'green' : s.status === 'In Progress' ? 'blue' : s.status === 'Abandoned' ? 'red' : '')}</span></button>`).join('')}</div>`;
+  U.sidx = Math.max(0, Math.min(U.sidx, list.length - 1)); const c = list[U.sidx];
+  return head + flt + `<div class="car" id="car"><button class="carb l" data-a="carMove" data-n="-1" aria-label="Previous" ${U.sidx ? '' : 'disabled'}>‹</button><div class="stage">${list.map((s, i) => { const o = i - U.sidx, a = Math.abs(o); if (a > 4) return ''; return `<button class="cbook" style="transform:translateX(${o * 62}%) translateZ(${-a * 150}px) rotateY(${o ? (o < 0 ? 42 : -42) : 0}deg);z-index:${50 - a};opacity:${a > 3 ? 0 : 1 - a * 0.16}" data-a="carPick" data-i="${i}" data-id="${s.id}" aria-label="${esc(s.name)}" ${a > 3 ? 'tabindex="-1"' : ''}>${cover(s)}</button>`; }).join('')}</div><button class="carb r" data-a="carMove" data-n="1" aria-label="Next" ${U.sidx < list.length - 1 ? '' : 'disabled'}>›</button></div>
+    <div class="carinfo"><h2>${esc(c.name)}</h2><p class="mut" style="margin:4px 0 10px">${c.genre.map(esc).join(' · ')}${c.type ? ' · ' + esc(c.type) : ''} · ${esc(c.status)} · ${stars(c.rating)} · played ${c.plays.length}×</p><button class="btn pri" data-a="sOpen" data-id="${c.id}">Open</button> <span class="mut sm">${U.sidx + 1} / ${list.length}</span></div>`;
+}
+A.sView = x => { U.sview = x.v; render(); };
+IN.sfQ = t => { U.sf.q = t.value; U.sidx = 0; render(); };
+C.sf = t => { U.sf[t.dataset.k] = t.value; U.sidx = 0; render(); };
+A.carMove = x => { const n = sFiltered().length; U.sidx = Math.max(0, Math.min(n - 1, U.sidx + +x.n)); render(); };
+A.carPick = x => { if (+x.i === U.sidx) A.sOpen({ id: x.id }); else { U.sidx = +x.i; render(); } };
+function carSwipe() { const el = document.getElementById('car'); if (!el) return; let x0 = null; el.onpointerdown = e => { x0 = e.clientX; }; el.onpointerup = e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) A.carMove({ n: dx < 0 ? 1 : -1 }); }; }
+A.sOpen = x => { U.scr = x.id; U.stab = 'info'; U.editSec = null; render(); window.scrollTo(0, 0); };
+A.sBack = () => { U.scr = null; render(); };
+const SF = [['type', 'Script type'], ['date', 'Game date'], ['character', 'Character played'], ['players', 'Player count'], ['duration', 'Game duration'], ['location', 'Location'], ['gm', 'Game master'], ['who', 'Players']];
+const STABS = [['info', 'Details'], ['story', 'Story'], ['review', 'Review'], ['plays', 'Play history'], ['docs', 'Documents'], ['cover', 'Cover']];
+function sInfoVal(s, k) { const last = s.plays.slice().sort((a, b) => b.date.localeCompare(a.date))[0]; return k === 'type' ? s.type : k === 'date' ? (last ? fd(last.date) : '') : k === 'character' ? (last ? last.character : '') : k === 'who' ? (last ? last.players.join(', ') : '') : (s.info || {})[k] || ''; }
+function scriptDetail(s) {
+  const head = `<button class="lnk" data-a="sBack" style="padding-left:0;margin-bottom:8px">‹ Library</button><section class="card"><div class="shead">${cover(s)}<div><h1>${esc(s.name)}</h1><div class="row" style="margin:8px 0">${s.genre.map(g => chip(g, 'ac')).join('')}${chip(s.status, s.status === 'Completed' ? 'green' : s.status === 'In Progress' ? 'blue' : s.status === 'Abandoned' ? 'red' : '')}${s.collections.map(c => chip('♥ ' + c)).join('')}</div>
+    <div class="stars" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map(i => `<button data-a="sRate" data-v="${i}" aria-label="${i} star${i > 1 ? 's' : ''}">${i <= s.rating ? '★' : '☆'}</button>`).join('')} <span class="sm mut">${s.rating ? s.rating + ' / 5' : 'Unrated'}</span>${s.rating ? ` <button class="lnk sm" data-a="sRate" data-v="0">Clear</button>` : ''}</div>
+    <p class="mut sm" style="margin:6px 0 12px">Played ${s.plays.length}×${s.plays.length ? ' · last ' + fd(s.plays.slice().sort((a, b) => b.date.localeCompare(a.date))[0].date) : ''}</p>${s.intro ? `<p style="margin:0 0 12px">${esc(s.intro)}</p>` : ''}
+    <div class="row"><button class="btn" data-a="modal" data-k="sEdit">Edit details</button><button class="btn" data-a="modal" data-k="play">＋ Play record</button><button class="btn ghost danger" data-a="sDel">Delete</button></div></div></div></section>`;
+  return head + tabs('stab', STABS, U.stab) + ({ info: sInfo, story: sStory, review: sReview, plays: sPlays, docs: sDocs, cover: sCover }[U.stab])(s);
+}
+function sInfo(s) { const hide = s.hide || []; return `<section class="card"><dl class="dd">${SF.filter(([k]) => !hide.includes(k)).map(([k, l]) => `<dt>${l}</dt><dd>${esc(sInfoVal(s, k)) || '<span class="mut">—</span>'}</dd>`).join('')}${(s.custom || []).map(c => `<dt>${esc(c.k)}</dt><dd>${esc(c.v) || '—'}</dd>`).join('')}</dl></section>`; }
+A.sRate = x => { scr(U.scr).rating = +x.v; commit(); };
+MOD.sNew = () => ({ title: 'New script', body: `<form id="fSn" data-f="sNew" class="fgrid"><label class="field full"><span>Script name *</span><input name="name" required></label><label class="field"><span>Status</span><select name="status">${opts(SSTAT, 'Completed')}</select></label><label class="field"><span>Script type</span><input name="type" placeholder="盒装本 / 城限 / 独家"></label><div class="field full"><span>Genre</span><div class="row">${S.genres.map(g => `<label class="ck"><input type="checkbox" name="g_${esc(g)}"> ${esc(g)}</label>`).join('')}</div></div></form>`, foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fSn">Create</button>` });
+const COLORS = ['#5b3a29', '#24364f', '#2f5641', '#6b2e46', '#5a4fb3', '#e86a5c', '#17171a', '#a7792c'];
+F.sNew = v => { const s = { id: uid(), name: v.name.trim(), type: v.type.trim(), genre: S.genres.filter(g => v['g_' + g]), status: v.status, rating: 0, created: today(), cover: { mode: 'custom', bg: COLORS[S.scripts.length % COLORS.length], fg: '#fff', font: 'serif', deco: 'frame', img: '' }, info: {}, custom: [], hide: [], intro: '', world: '', background: '', sections: [], review: {}, collections: [], plays: [], docs: [] }; S.scripts.push(s); U.scr = s.id; U.stab = 'info'; closeModal(); toast('Script added'); commit(); };
+MOD.sEdit = () => { const s = scr(U.scr), hide = s.hide || [], cf = [...(s.custom || []), { k: '', v: '' }, { k: '', v: '' }];
+  return { title: 'Edit details', wide: true, body: `<form id="fSe" data-f="sEdit" class="fgrid"><label class="field full"><span>Script name *</span><input name="name" value="${esc(s.name)}" required></label><label class="field"><span>Status</span><select name="status">${opts(SSTAT, s.status)}</select></label><label class="field"><span>Script type</span><input name="type" value="${esc(s.type || '')}"></label>${[['players', 'Player count'], ['duration', 'Game duration'], ['location', 'Location'], ['gm', 'Game master']].map(([k, l]) => `<label class="field"><span>${l}</span><input name="i_${k}" value="${esc((s.info || {})[k] || '')}"></label>`).join('')}<label class="field full"><span>Short introduction</span><textarea name="intro" rows="2">${esc(s.intro)}</textarea></label>
+    <div class="field full"><span>Genre</span><div class="row">${S.genres.map(g => `<label class="ck"><input type="checkbox" name="g_${esc(g)}" ${s.genre.includes(g) ? 'checked' : ''}> ${esc(g)}</label>`).join('')}</div></div>
+    <div class="field full"><span>Collections</span><div class="row">${S.collections.map(g => `<label class="ck"><input type="checkbox" name="c_${esc(g)}" ${s.collections.includes(g) ? 'checked' : ''}> ${esc(g)}</label>`).join('')}</div></div>
+    <div class="field full"><span>Show on Details</span><div class="row">${SF.map(([k, l]) => `<label class="ck"><input type="checkbox" name="show_${k}" ${hide.includes(k) ? '' : 'checked'}> ${l}</label>`).join('')}</div></div>
+    <div class="field full"><span>Custom fields</span>${cf.map((c, i) => `<div class="row" style="margin-bottom:6px"><input name="ck_${i}" value="${esc(c.k)}" placeholder="Field name" style="flex:1;width:auto" aria-label="Field name"><input name="cv_${i}" value="${esc(c.v)}" placeholder="Value" style="flex:2;width:auto" aria-label="Value"></div>`).join('')}</div></form>`,
+    foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fSe">Save</button>` }; };
+F.sEdit = v => { const s = scr(U.scr); s.name = v.name.trim(); s.status = v.status; s.type = v.type.trim(); s.intro = v.intro.trim(); s.info = s.info || {}; ['players', 'duration', 'location', 'gm'].forEach(k => { s.info[k] = v['i_' + k].trim(); });
+  s.genre = S.genres.filter(g => v['g_' + g]); s.collections = S.collections.filter(g => v['c_' + g]); s.hide = SF.map(([k]) => k).filter(k => !v['show_' + k]);
+  s.custom = Object.keys(v).filter(k => k.startsWith('ck_') && v[k].trim()).map(k => ({ k: v[k].trim(), v: (v['cv_' + k.slice(3)] || '').trim() })); closeModal(); toast('Saved'); commit(); };
+A.sDel = () => { const s = scr(U.scr); if (!confirm(`Move "${s.name}" to the Recycle Bin? Its play history, review and documents go with it.`)) return; toBin('Scripts', 'script', `Script · ${s.name}`, s); S.scripts = S.scripts.filter(x => x !== s); U.scr = null; toast('Moved to Recycle Bin'); commit(); };
+function sStory(s) {
+  return `<section class="card"><form data-f="sStory" class="fgrid"><label class="field full"><span>Short introduction</span><textarea name="intro" rows="2">${esc(s.intro)}</textarea></label><label class="field full"><span>World setting</span><textarea name="world" rows="3">${esc(s.world)}</textarea></label><label class="field full"><span>Background</span><textarea name="background" rows="3">${esc(s.background)}</textarea></label><div><button class="btn pri">Save</button></div></form></section>
+  <section class="card"><div class="ch"><h3>Story sections</h3></div>${s.sections.map((x, i) => U.editSec === x.id ? `<form class="sec" data-f="secSave" data-id="${x.id}"><input name="name" value="${esc(x.name)}" required list="secn" aria-label="Section name"><textarea name="text" rows="5" style="margin-top:8px" aria-label="Text">${esc(x.text)}</textarea><div class="row" style="margin-top:8px"><button class="btn sm pri">Save</button><button type="button" class="btn sm ghost" data-a="secEdit" data-id="">Cancel</button></div></form>` : `<div class="sec"><div class="row between"><b>${esc(x.name)}</b><span class="nw"><button class="lnk" data-a="secMove" data-id="${x.id}" data-n="-1" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="lnk" data-a="secMove" data-id="${x.id}" data-n="1" ${i < s.sections.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button><button class="lnk" data-a="secEdit" data-id="${x.id}">Edit</button><button class="lnk danger" data-a="secDel" data-id="${x.id}">Delete</button></span></div><p>${esc(x.text) || '<span class="mut">—</span>'}</p></div>`).join('')}
+    <datalist id="secn">${['Character Introduction', 'Main Case', 'Investigation', 'Important Clues', 'Story Development', 'Final Reveal', 'Ending'].map(n => `<option value="${n}">`).join('')}</datalist>
+    <form class="row" data-f="secAdd"><input name="name" required list="secn" placeholder="New section name" class="grow" style="width:auto" aria-label="New section"><button class="btn">＋ Section</button></form></section>`;
+}
+F.sStory = v => { const s = scr(U.scr); s.intro = v.intro.trim(); s.world = v.world.trim(); s.background = v.background.trim(); toast('Story saved'); commit(); };
+F.secAdd = v => { const x = { id: uid(), name: v.name.trim(), text: '' }; scr(U.scr).sections.push(x); U.editSec = x.id; commit(); };
+A.secEdit = x => { U.editSec = x.id || null; render(); };
+F.secSave = (v, f) => { const x = scr(U.scr).sections.find(y => y.id === f.dataset.id); x.name = v.name.trim(); x.text = v.text; U.editSec = null; toast('Section saved'); commit(); };
+A.secMove = x => { const a = scr(U.scr).sections, i = a.findIndex(y => y.id === x.id), j = i + +x.n; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; commit(); };
+A.secDel = x => { if (!confirm('Delete this section?')) return; const s = scr(U.scr); s.sections = s.sections.filter(y => y.id !== x.id); commit(); };
+const GR = [['fav', 'Favourite part'], ['memorable', 'Most memorable moment'], ['character', 'Character experience'], ['disliked', 'What I disliked']];
+function sReview(s) { const r = s.review || {}; return `<section class="card"><form data-f="sReview" class="fgrid"><label class="field full"><span>My personal review</span><textarea name="free" rows="7">${esc(r.free || '')}</textarea></label>${GR.map(([k, l]) => `<label class="field full"><span>${l}</span><textarea name="${k}" rows="2">${esc(r[k] || '')}</textarea></label>`).join('')}<label class="field"><span>Would I recommend?</span><select name="recommend">${opts(['', 'Yes', 'Maybe', 'No'], r.recommend)}</select></label><div class="full"><button class="btn pri">Save review</button></div></form></section>`; }
+F.sReview = v => { scr(U.scr).review = v; toast('Review saved'); commit(); };
+function sPlays(s) { const ps = s.plays.slice().sort((a, b) => b.date.localeCompare(a.date)); return `<section class="card"><div class="ch"><h3>Play history · ${ps.length}</h3><button class="btn sm pri" data-a="modal" data-k="play">＋ Play record</button></div>${ps.map(p => `<div class="vcard"><div class="row between"><b>${fd(p.date)}${p.character ? ' · ' + esc(p.character) : ''}</b><button class="lnk" data-a="modal" data-k="play" data-id="${p.id}">Edit</button></div><div class="sm mut">${[p.duration, p.location, p.gm && 'GM ' + p.gm].filter(Boolean).map(esc).join(' · ')}</div>${p.players.length ? `<div class="row" style="margin-top:6px">${p.players.map(n => chip(n)).join('')}</div>` : ''}${p.notes ? `<p class="sm" style="margin:6px 0 0">${esc(p.notes)}</p>` : ''}</div>`).join('') || '<div class="empty">Not played yet</div>'}</section>`; }
+MOD.play = p => { const s = scr(U.scr), r = p.id ? s.plays.find(x => x.id === p.id) : { date: today(), character: '', players: [], duration: (s.info || {}).duration || '', location: (s.info || {}).location || '', gm: (s.info || {}).gm || '', notes: '' };
+  return { title: p.id ? 'Edit play record' : 'New play record', wide: true, body: `<form id="fPl" data-f="play" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Game date</span><input type="date" name="date" value="${r.date}" required></label><label class="field"><span>Character played</span><input name="character" value="${esc(r.character)}"></label><label class="field"><span>Game duration</span><input name="duration" value="${esc(r.duration)}"></label><label class="field"><span>Location</span><input name="location" value="${esc(r.location)}"></label><label class="field"><span>Game master</span><input name="gm" value="${esc(r.gm)}"></label>
+    <div class="field full"><span>Players</span><div class="row">${[...new Set([...S.friends, ...r.players])].map(n => `<label class="ck"><input type="checkbox" name="p_${esc(n)}" ${r.players.includes(n) ? 'checked' : ''}> ${esc(n)}</label>`).join('')}</div><input name="newp" placeholder="New players, comma separated" style="margin-top:8px"></div><label class="field full"><span>Personal notes</span><textarea name="notes" rows="3">${esc(r.notes)}</textarea></label></form>`,
+    foot: `${p.id ? `<button class="btn ghost danger l" data-a="playDel" data-id="${p.id}">Delete</button>` : ''}<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fPl">Save</button>` }; };
+F.play = (v, f) => { const s = scr(U.scr), id = f.dataset.id, r = id ? s.plays.find(x => x.id === id) : { id: uid() };
+  const nw = (v.newp || '').split(/[,，]/).map(x => x.trim()).filter(Boolean); nw.forEach(n => { if (!S.friends.includes(n)) S.friends.push(n); });
+  Object.assign(r, { date: v.date, character: v.character.trim(), duration: v.duration.trim(), location: v.location.trim(), gm: v.gm.trim(), notes: v.notes.trim(), players: [...Object.keys(v).filter(k => k.startsWith('p_')).map(k => k.slice(2)), ...nw] });
+  if (!id) { s.plays.push(r); if (s.status === 'Want to Play') s.status = 'Completed'; } closeModal(); toast('Play record saved'); commit(); };
+A.playDel = x => { const s = scr(U.scr); if (!confirm('Delete this play record?')) return; s.plays = s.plays.filter(p => p.id !== x.id); closeModal(); commit(); };
+function sDocs(s) { const fol = [...new Set([...S.folders, ...s.docs.map(d => d.folder)])];
+  return `<section class="card"><div class="ch"><h3>Documents</h3><button class="btn sm pri" data-a="modal" data-k="doc">＋ Add</button></div>${fol.map(fo => { const ds = s.docs.filter(d => d.folder === fo); return `<details ${ds.length ? 'open' : ''} class="sec"><summary><b>📁 ${esc(fo)}</b> <span class="mut sm">${ds.length}</span></summary>${ds.map(d => `<div style="padding:8px 0;border-top:1px solid var(--line);margin-top:8px"><div class="row between"><b>${d.kind === 'text' ? '📝' : d.src && d.src.startsWith('data:image') ? '🖼️' : '📄'} ${esc(d.name)}</b><span><button class="lnk" data-a="modal" data-k="doc" data-id="${d.id}">Edit</button><button class="lnk danger" data-a="docDel" data-id="${d.id}">Delete</button></span></div>${d.kind === 'text' ? `<p>${esc(d.text)}</p>` : d.src.startsWith('data:image') ? `<img src="${d.src}" alt="" style="max-width:100%;max-height:320px;border-radius:8px;margin-top:6px">` : `<a href="${d.src}" download="${esc(d.name)}" target="_blank">Open file</a>`}</div>`).join('')}</details>`; }).join('')}</section>`; }
+MOD.doc = p => { const s = scr(U.scr), d = p.id ? s.docs.find(x => x.id === p.id) : { folder: S.folders[0], name: '', kind: 'text', text: '' };
+  return { title: p.id ? 'Edit document' : 'Add document', body: `<form id="fDo" data-f="doc" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Folder</span><input name="folder" list="fol" value="${esc(d.folder)}" required><datalist id="fol">${S.folders.map(f => `<option value="${esc(f)}">`).join('')}</datalist></label><label class="field"><span>Name</span><input name="name" value="${esc(d.name)}"></label><label class="field full"><span>Text</span><textarea name="text" rows="5">${esc(d.text || '')}</textarea></label><label class="field full"><span>Or a file (image / PDF)</span><input type="file" name="file" accept="image/*,application/pdf"></label></form>`,
+    foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fDo">Save</button>` }; };
+F.doc = async (v, f, fd_) => { const s = scr(U.scr), id = f.dataset.id, fl = fd_.get('file'); const d = id ? s.docs.find(x => x.id === id) : { id: uid() };
+  d.folder = v.folder.trim(); d.name = v.name.trim() || (fl && fl.size ? fl.name : 'Note'); if (fl && fl.size) { const src = await readFile(fl); if (!src) return; d.kind = 'file'; d.src = src; d.text = ''; } else { if (!v.text.trim() && !id) { toast('Write some text or choose a file', 'err'); return; } if (d.kind !== 'file') { d.kind = 'text'; d.text = v.text; } }
+  if (!id) s.docs.push(d); closeModal(); toast('Saved'); commit(); };
+A.docDel = x => { const s = scr(U.scr); if (!confirm('Delete this document?')) return; s.docs = s.docs.filter(d => d.id !== x.id); commit(); };
+function sCover(s) { const c = s.cover; return `<section class="card"><div class="shead"><div id="cprev">${cover(s)}</div><div>${seg('cvMode', [['custom', 'Custom design'], ['image', 'Original cover']], c.mode)}
+  ${c.mode === 'image' ? `<form data-f="cvImg" class="row" style="margin-top:14px"><input type="file" name="file" accept="image/*" required style="width:auto"><button class="btn pri">Upload</button></form>${c.img ? '' : '<p class="mut sm">No image yet</p>'}`
+  : `<div class="fgrid" style="margin-top:14px"><label class="field"><span>Background</span><input type="color" data-c="cv" data-k="bg" value="${c.bg}"></label><label class="field"><span>Text colour</span><input type="color" data-c="cv" data-k="fg" value="${c.fg}"></label><label class="field"><span>Font</span><select data-c="cv" data-k="font">${opts([['serif', 'Classic serif'], ['sans', 'Modern sans'], ['hand', 'Handwritten'], ['mono', 'Typewriter']], c.font)}</select></label><label class="field"><span>Decoration</span><select data-c="cv" data-k="deco">${opts([['none', 'None'], ['frame', 'Frame'], ['stars', 'Stars'], ['dots', 'Dots'], ['band', 'Band']], c.deco)}</select></label></div><div class="row" style="margin-top:12px">${COLORS.map(col => `<button class="ib" style="background:${col}" data-a="cvBg" data-v="${col}" aria-label="Colour ${col}"></button>`).join('')}</div>`}</div></div></section>`; }
+A.cvMode = x => { scr(U.scr).cover.mode = x.v; commit(); };
+C.cv = t => { scr(U.scr).cover[t.dataset.k] = t.value; commit(); };
+A.cvBg = x => { scr(U.scr).cover.bg = x.v; commit(); };
+F.cvImg = async (v, f, fd_) => { const src = await readFile(fd_.get('file')); if (src) { scr(U.scr).cover.img = src; toast('Cover updated'); commit(); } };
+MOD.friends = () => ({ title: 'Friends', body: `${S.friends.map((n, i) => `<form class="row" data-f="frRen" data-i="${i}" style="margin-bottom:8px"><input name="name" value="${esc(n)}" class="grow" style="width:auto" aria-label="Name"><button class="btn sm">Rename</button><button type="button" class="btn sm ghost danger" data-a="frDel" data-i="${i}">Remove</button></form>`).join('')}<h4>Add friend</h4><form class="row" data-f="frAdd"><input name="name" required class="grow" style="width:auto" aria-label="Name"><button class="btn sm pri">Add</button></form>`, foot: `<button class="btn" data-a="closeModal">Done</button>` });
+F.frRen = (v, f) => { const old = S.friends[+f.dataset.i], nw = v.name.trim(); S.friends[+f.dataset.i] = nw; S.scripts.forEach(s => s.plays.forEach(p => { p.players = p.players.map(x => x === old ? nw : x); })); toast('Renamed in all play records'); commit(); };
+F.frAdd = v => { if (!S.friends.includes(v.name.trim())) S.friends.push(v.name.trim()); commit(); };
+A.frDel = x => { S.friends.splice(+x.i, 1); commit(); };
+MOD.sLists = () => ({ title: 'Genres & collections', body: `<h4 style="margin-top:0">Genres</h4><div class="row">${S.genres.map((g, i) => `<span class="chip ac">${esc(g)} <button class="lnk danger" data-a="lstDel" data-k="genres" data-i="${i}" aria-label="Remove">✕</button></span>`).join('')}</div><form class="row" data-f="lstAdd" data-k="genres" style="margin-top:8px"><input name="name" required placeholder="New genre" class="grow" style="width:auto" aria-label="New genre"><button class="btn sm">Add</button></form>
+  <h4>Collections</h4><div class="row">${S.collections.map((g, i) => `<span class="chip">${esc(g)} <button class="lnk danger" data-a="lstDel" data-k="collections" data-i="${i}" aria-label="Remove">✕</button></span>`).join('')}</div><form class="row" data-f="lstAdd" data-k="collections" style="margin-top:8px"><input name="name" required placeholder="New collection" class="grow" style="width:auto" aria-label="New collection"><button class="btn sm">Add</button></form>`, foot: `<button class="btn" data-a="closeModal">Done</button>` });
+F.lstAdd = (v, f) => { const a = S[f.dataset.k]; if (!a.includes(v.name.trim())) a.push(v.name.trim()); commit(); };
+A.lstDel = x => { const a = S[x.k], g = a[+x.i]; if (!confirm(`Remove "${g}"? Scripts keep it until you edit them.`)) return; a.splice(+x.i, 1); commit(); };
+
+/* =====================================================================
+   SETTINGS · RECYCLE BIN · BACKUP
+   ===================================================================== */
+function pgSettings() {
+  return ph('Settings') + tabs('set', [['prefs', 'Preferences'], ['backup', 'Backup & export'], ['bin', `Recycle Bin${S.bin.length ? ' · ' + S.bin.length : ''}`]], U.set) + ({ prefs: setPrefs, backup: setBackup, bin: setBin }[U.set])();
+}
+function setPrefs() { const st = S.settings, TH = [['cream', 'Cream', '#b9803f'], ['pink', 'Soft Pink', '#cc6584'], ['sage', 'Sage Green', '#5c8a68'], ['blue', 'Blue', '#4673b8']];
+  return `<section class="card"><h3>Theme</h3><div class="row" style="margin:12px 0">${TH.map(([k, l, c]) => `<button class="mood ${st.theme === k ? 'on' : ''}" style="--mc:${c}" data-a="setTheme" data-v="${k}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};vertical-align:-1px"></span> ${l}</button>`).join('')}</div>${seg('setDark', [['0', '☀ Light'], ['1', '☾ Dark']], st.dark ? '1' : '0')}</section>
+  <section class="card"><div class="fgrid"><label class="field"><span>Currency</span><select data-c="setCur">${opts([['RM', 'RM · Malaysian Ringgit'], ['S$', 'S$ · Singapore Dollar'], ['$', '$ · US Dollar']], st.cur)}</select></label><label class="field"><span>Time zone</span><input value="Malaysia Time (GMT+8)" disabled></label><label class="field"><span>Date format</span><input value="DD/MM/YYYY" disabled></label><label class="field"><span>Language</span><input value="English" disabled></label><label class="field"><span>Remind me (days before)</span><input type="number" min="0" max="60" data-c="setRem" value="${st.remDays}"></label><label class="field"><span>Default payment account</span><select data-c="setAcct">${acctOpts(S.fin.defAcct)}</select></label></div></section>
+  <section class="card"><div class="ch"><h3>Notifications</h3>${'Notification' in window ? `<button class="btn sm" data-a="notifAsk">${Notification.permission === 'granted' ? '✓ Allowed on this device' : 'Allow on this device'}</button>` : chip('Not supported in this browser')}</div><label class="ck"><input type="checkbox" data-c="setNotif" ${st.notif ? 'checked' : ''}> Vaccination, vet appointment and medication reminders</label></section>`; }
+A.setTheme = x => { S.settings.theme = x.v; commit(); };
+A.setDark = x => { S.settings.dark = x.v === '1'; commit(); };
+C.setCur = t => { S.settings.cur = t.value; commit(); };
+C.setRem = t => { S.settings.remDays = Math.max(0, +t.value || 0); commit(); };
+C.setAcct = t => { S.fin.defAcct = t.value; commit(); };
+C.setNotif = t => { S.settings.notif = t.checked; commit(); };
+A.notifAsk = () => Notification.requestPermission().then(p => { if (p === 'granted') { const r = catReminders(); if (r.length) new Notification('My Cats', { body: `${r[0].c.name} · ${r[0].t}` }); } render(); });
+function setBackup() {
+  const sz = Math.round(JSON.stringify(S).length / 1024);
+  return `<section class="card"><div class="ch"><h3>Full backup</h3><span class="mut sm">${sz} KB</span></div><div class="row"><button class="btn pri" data-a="backup">Download backup</button><label class="btn">Restore from backup<input type="file" accept="application/json" data-c="restore" hidden></label></div></section>
+  <section class="card"><h3>Selective export</h3><form data-f="selExport" class="fgrid" style="margin-top:12px"><label class="field"><span>Cat</span><select name="cat">${opts([['', 'All cats'], ...S.kitties.map(c => [c.id, c.name])])}</select></label><label class="field"><span>Records</span><select name="mod">${opts([['all', 'Everything'], ['cw', 'Weight'], ['vac', 'Vaccinations'], ['visits', 'Vet visits'], ['meds', 'Medication'], ['health', 'Daily health'], ['feed', 'Feeding'], ['cexp', 'Expenses'], ['photos', 'Photos']])}</select></label><label class="field"><span>From</span><input type="date" name="from"></label><label class="field"><span>To</span><input type="date" name="to"></label><div class="full"><button class="btn">Export</button></div></form></section>
+  <section class="card"><div class="ch"><h3>Start over</h3><div class="row"><button class="btn danger" data-a="resetDemo">Load demo data</button><button class="btn pri danger" data-a="resetEmpty">Clear everything</button></div></div></section>`; }
+A.resetEmpty = () => { if (!confirm('Delete ALL data and start empty? Download a backup first if you need it. This cannot be undone.')) return; S = blank(); U.cat = null; U.scr = null; U.draft = null; U.dirty = false; toast('All data cleared'); commit(); };
+A.backup = () => download(`my-life-0087-backup-${today()}.json`, JSON.stringify(S), 'application/json');
+C.restore = t => { const f = t.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (!d.v || !d.kitties || !d.txns) throw 0; if (!confirm('Replace everything with this backup?')) return; S = d; toast('Backup restored'); commit(); } catch (e) { toast('That file is not a backup from this app', 'err'); } }; r.readAsText(f); };
+F.selExport = v => { const mods = v.mod === 'all' ? ['cw', 'vac', 'visits', 'meds', 'health', 'feed', 'cexp', 'photos'] : [v.mod], out = { exported: nowT(), cats: S.kitties.filter(c => !v.cat || c.id === v.cat) };
+  const dt = o => (o.date || (o.at || '').slice(0, 10) || o.start || ''), inR = o => (!v.from || dt(o) >= v.from) && (!v.to || dt(o) <= v.to);
+  mods.forEach(m => { out[m] = S[m].filter(o => (m === 'cexp' ? (!v.cat || o.split[v.cat] != null) : (!v.cat || o.cat === v.cat)) && inR(o)); });
+  download(`my-cats-export-${today()}.json`, JSON.stringify(out, null, 1), 'application/json'); };
+A.resetDemo = () => { if (!confirm('Reset all data to the demo data? Everything you entered is lost.')) return; S = seed(); runRules(); U.cat = null; U.scr = null; U.draft = null; U.dirty = false; toast('Demo data restored'); commit(); };
+function setBin() {
+  return `<section class="card"><div class="ch"><h3>Recycle Bin</h3>${S.bin.length ? `<button class="btn danger sm" data-a="binEmpty">Empty Recycle Bin</button>` : ''}</div>${S.bin.length ? `<table class="tbl"><tr><th>Module</th><th>Item</th><th>Deleted</th><th></th></tr>${S.bin.map(b => `<tr><td>${chip(b.mod, 'ac')}</td><td>${esc(b.label)}</td><td class="nw">${fdt(b.at)}</td><td class="r nw"><button class="btn sm" data-a="binRestore" data-id="${b.id}">Restore</button><button class="lnk danger" data-a="binKill" data-id="${b.id}">Delete forever</button></td></tr>`).join('')}</table>` : '<div class="empty">Recycle Bin is empty</div>'}</section>`;
+}
+A.binRestore = x => {
+  const b = S.bin.find(y => y.id === x.id), d = b.data;
+  if (b.kind === 'diary') { if (S.diary[d.date] && !confirm(`${fd(d.date)} already has a diary. Replace it?`)) return; S.diary[d.date] = d.entry; }
+  else if (b.kind === 'note') S.notes.push(d);
+  else if (b.kind === 'txn') S.txns.push(d.txn);
+  else if (b.kind === 'cexp') { if (d.cexp) S.cexp.push(d.cexp); if (d.txn) S.txns.push(d.txn); }
+  else if (b.kind === 'rec') S[d.type].push(d.item);
+  else if (b.kind === 'row') S[d.coll].push(d.item);
+  else if (b.kind === 'script') S.scripts.push(d);
+  S.bin = S.bin.filter(y => y !== b); toast('Restored'); commit();
+};
+A.binKill = x => { if (!confirm('Delete this permanently? This cannot be undone.')) return; S.bin = S.bin.filter(y => y.id !== x.id); commit(); };
+A.binEmpty = () => { if (!confirm(`Permanently delete all ${S.bin.length} items? This cannot be undone.`)) return; S.bin = []; toast('Recycle Bin emptied'); commit(); };
+
+MOD.welcome = () => ({ title: 'Welcome', body: `<div style="text-align:center;padding:8px 0"><div style="font-size:44px;color:var(--ac)">✿</div><h2 style="margin:8px 0 4px">My Life</h2><p class="mut" style="margin:0">#0087</p></div>`, foot: `<button class="btn" data-a="startDemo">Try with demo data</button><button class="btn pri" data-a="startEmpty">Start empty</button>` });
+A.startDemo = () => { save(); closeModal(); };
+A.startEmpty = () => { S = blank(); U.mod = 'diary'; U.modal = null; commit(); };
+load(); render();
+/* installed app: works offline; asks the browser to keep the data (not cleared when space is low) */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>
