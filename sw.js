@@ -1,6 +1,6 @@
 /* My Life #0087 — offline cache. Opens from cache at once, then fetches the newest version for next time.
    Cloud data (Supabase) is never cached here: only the app files and the login library. */
-const CACHE = 'my-life-0087-v2';
+const CACHE = 'my-life-0087-v3';
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', LIB];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
