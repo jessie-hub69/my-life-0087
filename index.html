@@ -148,7 +148,7 @@ input,select,textarea{border:0;background:var(--fill);border-radius:12px;padding
 details.more>summary{cursor:pointer;color:var(--ac);font-weight:600;list-style:none;padding:6px 0}details.more>summary::-webkit-details-marker{display:none}details.more>summary:before{content:'＋ '}details.more[open]>summary:before{content:'－ '}details.more .fgrid{margin-top:10px}details.card.more>summary{color:var(--ink)}
 .fgrid.one{grid-template-columns:1fr}
 .ccard{position:relative}.msync:not([hidden]){left:50%;right:auto;transform:translateX(-50%);top:calc(4px + env(safe-area-inset-top))}.cbadge{position:absolute;top:10px;right:10px;font-style:normal;background:var(--card);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;box-shadow:var(--sh)}
-.chero{background:color-mix(in srgb,var(--ac) 10%,var(--card))}.chead .av{width:76px;height:76px}
+.chero{background:color-mix(in srgb,var(--ac) 10%,var(--card))}.avpick{position:relative;cursor:pointer;display:inline-block;flex:none}.avpick i{position:absolute;right:-2px;bottom:-2px;font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.chead .av{width:76px;height:76px}
 .shead .sgi{cursor:pointer}
 @media (max-width:760px){.gear{display:grid;place-items:center}.ph{align-items:center}.ph .acts{flex-wrap:nowrap}.hero b{font-size:30px}}
 /* ===== Liquid glass: white, light gray, light blue ===== */
@@ -218,11 +218,11 @@ const csv = rows => '﻿' + rows.map(r => r.map(c => `"${String(c ?? '').replace
 /* files are kept in the browser in this prototype; pictures are shrunk to save space */
 function readFile(f) {
   return new Promise((res, rej) => {
-    if (f.size > 3e6) { toast(`${f.name} is larger than 3 MB`, 'err'); res(null); return; }
+    const isImg = f.type.startsWith('image/') || /\.(jpe?g|png|heic|heif|webp|gif)$/i.test(f.name); if (f.size > (isImg ? 40e6 : 3e6)) { toast(`${f.name} is too large`, 'err'); res(null); return; }
     const r = new FileReader(); r.onerror = rej;
     r.onload = () => {
-      if (!f.type.startsWith('image/')) { res(r.result); return; }
-      const img = new Image(); img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .78)); }; img.onerror = () => res(r.result); img.src = r.result;
+      if (!isImg) { res(r.result); return; }
+      const img = new Image(); img.onload = () => { const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .78)); }; img.onerror = () => { toast('This photo format cannot be shown. Try a JPG or PNG.', 'err'); res(null); }; img.src = r.result;
     };
     r.readAsDataURL(f);
   });
@@ -698,7 +698,7 @@ A.catOpen = x => { U.cat = x.id; const tb = x.tab || 'profile'; if (HITEMS.some(
 A.catBack = () => { U.cat = null; render(); };
 function catProfile(c) {
   const k = kg(c.id);
-  const head = back('catBack', 'Cats') + `<section class="card chero"><div class="chead">${avatar(c)}<div class="grow"><h1>${esc(c.name)}</h1><div class="row" style="margin-top:6px">${c.birthday ? chip(age(c.birthday)) : ''}${k ? chip(k + ' kg', 'ac') : ''}${c.status !== 'Active' ? chip(c.status) : ''}</div></div><button class="btn sm" data-a="modal" data-k="cat" data-id="${c.id}">Edit</button></div></section>`;
+  const head = back('catBack', 'Cats') + `<section class="card chero"><div class="chead"><label class="avpick" aria-label="Change photo">${avatar(c)}<i aria-hidden="true">📷</i><input type="file" accept="image/*" data-c="catPhoto" hidden></label><div class="grow"><h1>${esc(c.name)}</h1><div class="row" style="margin-top:6px">${c.birthday ? chip(age(c.birthday)) : ''}${k ? chip(k + ' kg', 'ac') : ''}${c.status !== 'Active' ? chip(c.status) : ''}</div></div><button class="btn sm" data-a="modal" data-k="cat" data-id="${c.id}">Edit</button></div></section>`;
   if (['weight', 'vac', 'vet', 'meds', 'health'].includes(U.ctab)) { U.htab = U.ctab; U.ctab = 'hl'; }
   const body = { profile: tabProfile, hl: tabHl, food: tabFood, exp: tabExp, photos: tabPhotos }[U.ctab](c);
   return head + tabs('ctab', CTABS, U.ctab) + body;
@@ -708,13 +708,14 @@ function tabHl(c) {
   if (!on.some(h => h[0] === U.htab)) U.htab = on[0][0];
   return `<div style="margin-bottom:14px;overflow-x:auto">${seg('hTab', on, U.htab)}</div>` + ({ weight: tabWeight, vac: tabVac, vet: tabVet, meds: tabMeds, health: tabHealth }[U.htab])(c);
 }
-A.hTab = x => { U.htab = x.v; render(); };/* status never deletes records; other statuses move off the dashboard */
+A.hTab = x => { U.htab = x.v; render(); };
+C.catPhoto = async t => { const file = t.files && t.files[0]; if (!file) return; toast('Adding photo…'); const src = await readFile(file); if (!src) return; const c = kit(U.cat); c.photo = src; S.photos.push({ id: uid(), cat: c.id, date: today(), src, caption: 'Profile photo', album: 'Daily Life' }); toast('Profile photo updated'); commit(); };/* status never deletes records; other statuses move off the dashboard */
 C.catStatus = t => { const c = kit(U.cat), was = c.status; c.status = t.value; toast(`${c.name}: ${was} → ${t.value}`); commit(); };
 const PF = [['Basic information', [['gender', 'Gender'], ['birthday', 'Birthday', 'date'], ['breed', 'Breed'], ['color', 'Colour / appearance']]], ['Personal details', [['personality', 'Personality'], ['favFood', 'Favourite food'], ['favToy', 'Favourite toy'], ['habits', 'Special habits'], ['notes', 'Notes / description']]], ['Additional information', [['adoption', 'Adoption date', 'date'], ['chip', 'Microchip number'], ['neutered', 'Neutered / spayed'], ['blood', 'Blood type'], ['allergies', 'Allergies'], ['conditions', 'Existing health conditions'], ['vet', 'Emergency contact / vet clinic']]]];
 function tabProfile(c) { return PF.slice(0, 2).map(([h, fs]) => `<section class="card"><h3 style="margin-bottom:10px">${h}</h3><dl class="dd">${fs.map(([k, l, t]) => `<dt>${l}</dt><dd>${c[k] ? esc(t === 'date' ? fd(c[k]) : c[k]) : '<span class="mut">—</span>'}</dd>`).join('')}${h === 'Basic information' ? `<dt>Current weight</dt><dd>${kg(c.id) ? kg(c.id) + ' kg' : '—'}</dd>` : ''}</dl></section>`).join('') +
   `<details class="card more"><summary>More details</summary>${PF.slice(2).map(([h, fs]) => `<dl class="dd" style="margin-top:12px">${fs.map(([k, l, t]) => `<dt>${l}</dt><dd>${c[k] ? esc(t === 'date' ? fd(c[k]) : c[k]) : '<span class="mut">—</span>'}</dd>`).join('')}</dl>`).join('')}<h4>Status</h4><select data-c="catStatus" aria-label="Status" style="width:auto">${opts(['Active', 'Archived', 'Rehomed', 'Passed Away'], c.status)}</select><h4>Export</h4><div class="row"><button class="btn sm" data-a="catCsv" data-v="weight">Weight history (Excel)</button><button class="btn sm" data-a="catCsv" data-v="exp">Expenses (Excel)</button><button class="btn sm" data-a="catCsv" data-v="feed">Feeding (Excel)</button><button class="btn sm" data-a="catPrint" data-v="vac">Vaccination history (PDF)</button><button class="btn sm" data-a="catPrint" data-v="med">Medical report (PDF)</button></div></details>`; }
 MOD.cat = p => { const c = p.id ? kit(p.id) : { name: '', status: 'Active', tone: '#c8a27a' };
-  return { title: p.id ? `Edit ${c.name}` : 'Add a cat', wide: true, body: `<form id="fCat" data-f="cat" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Cat name *</span><input name="name" value="${esc(c.name)}" required></label><label class="field"><span>Photo</span><input type="file" name="photoF" accept="image/*"></label><label class="field"><span>Card colour</span><input type="color" name="tone" value="${c.tone || '#c8a27a'}"></label>
+  return { title: p.id ? `Edit ${c.name}` : 'Add a cat', wide: true, body: `<form id="fCat" data-f="cat" data-id="${p.id || ''}" class="fgrid"><label class="field"><span>Cat name *</span><input name="name" value="${esc(c.name)}" required></label><label class="field"><span>Photo</span><span class="row" style="flex-wrap:nowrap">${c.photo ? `<img src="${c.photo}" alt="" style="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none">` : ''}<input type="file" name="photoF" accept="image/*"></span></label><label class="field"><span>Card colour</span><input type="color" name="tone" value="${c.tone || '#c8a27a'}"></label>
     ${PF.map(([h, fs]) => `<h4 class="full">${h}</h4>` + fs.map(([k, l, t]) => k === 'gender' ? `<label class="field"><span>${l}</span><select name="gender">${opts(['', 'Female', 'Male'], c.gender)}</select></label>` : k === 'neutered' ? `<label class="field"><span>${l}</span><select name="neutered">${opts(['', 'Spayed', 'Neutered', 'Not yet', 'Unknown'], c.neutered)}</select></label>` : `<label class="field ${k === 'notes' || k === 'vet' ? 'full' : ''}"><span>${l}</span><input type="${t || 'text'}" name="${k}" value="${esc(c[k] || '')}"></label>`).join('')).join('')}
     <label class="field"><span>Monthly budget (${S.settings.cur})</span><input type="number" step="0.01" min="0" name="budget" value="${c.budget || ''}"></label></form>`,
     foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fCat">Save</button>` }; };
