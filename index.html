@@ -148,7 +148,7 @@ input,select,textarea{border:0;background:var(--fill);border-radius:12px;padding
 details.more>summary{cursor:pointer;color:var(--ac);font-weight:600;list-style:none;padding:6px 0}details.more>summary::-webkit-details-marker{display:none}details.more>summary:before{content:'＋ '}details.more[open]>summary:before{content:'－ '}details.more .fgrid{margin-top:10px}details.card.more>summary{color:var(--ink)}
 .fgrid.one{grid-template-columns:1fr}
 .ccard{position:relative}.msync:not([hidden]){left:50%;right:auto;transform:translateX(-50%);top:calc(4px + env(safe-area-inset-top))}.cbadge{position:absolute;top:10px;right:10px;font-style:normal;background:var(--card);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;box-shadow:var(--sh)}
-.chero{background:color-mix(in srgb,var(--ac) 10%,var(--card))}.avpick{position:relative;cursor:pointer;display:inline-block;flex:none}.avpick i{position:absolute;right:-2px;bottom:-2px;font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.chead .av{width:76px;height:76px}
+.chero{background:color-mix(in srgb,var(--ac) 10%,var(--card))}.tl{margin-top:22px}.tly{font-size:13px;font-weight:700;color:var(--mut);margin:18px 0 10px 4px}.tlr{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.tld{width:44px;flex:none;padding-top:12px;display:flex;align-items:baseline;gap:3px}.tld b{font-size:22px;line-height:1}.tld span{font-size:12px;color:var(--mut);font-weight:600}.tlc{flex:1;min-width:0;text-align:left;display:flex;flex-direction:column;gap:7px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit}.tlm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.tmood{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--mc) 18%,transparent)}.tmx{font-size:16px}.tlt{font-size:14px;line-height:1.5;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tln{font-size:13px;color:var(--mut);line-height:1.45}.tln i{font-style:normal;font-weight:600;margin-right:6px;color:var(--ac)}.tlmore{display:block;margin:6px auto 0}.avpick{position:relative;cursor:pointer;display:inline-block;flex:none}.avpick i{position:absolute;right:-2px;bottom:-2px;font-style:normal;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.chead .av{width:76px;height:76px}
 .shead .sgi{cursor:pointer}
 @media (max-width:760px){.gear{display:grid;place-items:center}.ph{align-items:center}.ph .acts{flex-wrap:nowrap}.hero b{font-size:30px}}
 /* ===== Liquid glass: white, light gray, light blue ===== */
@@ -392,8 +392,25 @@ function pgDiary() {
   const head = ph('My Diary', `<button class="btn pri" data-a="dDay" data-d="${today()}">✎ Today</button>`);
   const mbar = `<div class="mbar"><button class="ib" data-a="dMonth" data-n="-1" aria-label="Previous month">‹</button><b>${MONTHS[m - 1]} ${y}</b><button class="ib" data-a="dMonth" data-n="1" aria-label="Next month">›</button></div>`;
   const m0 = Object.keys(S.diary).filter(d => d.startsWith(U.ym)).length;
-  return head + `<div class="dwrap"><section class="card">${mbar}${calHTML()}</section>${m0 ? `<p class="mut sm dcount">${m0} day${m0 > 1 ? 's' : ''} written in ${MONTHS[m - 1]}</p>` : ''}</div>`;
+  return head + `<div class="dwrap"><section class="card">${mbar}${calHTML()}</section>${m0 ? `<p class="mut sm dcount">${m0} day${m0 > 1 ? 's' : ''} written in ${MONTHS[m - 1]}</p>` : ''}${tlHTML()}</div>`;
 }
+function tlHTML() {
+  const days = [...new Set([...Object.keys(S.diary), ...S.notes.map(n => n.date)])].sort().reverse();
+  if (!days.length) return '';
+  const lim = U.tlN || 20; let yr = '', h = '';
+  days.slice(0, lim).forEach(d => {
+    const e = S.diary[d], md = e && mood(e.mood), more = e ? (e.moods || []).map(mood).filter(Boolean) : [], ns = S.notes.filter(n => n.date === d).sort((a, b) => a.at.localeCompare(b.at));
+    if (d.slice(0, 4) !== yr) { yr = d.slice(0, 4); h += `<div class="tly">${yr}</div>`; }
+    h += `<div class="tlr"><div class="tld"><b>${+d.slice(8)}</b><span>${MONTHS[+d.slice(5, 7) - 1].slice(0, 3)}</span></div><button class="tlc card" data-a="dDay" data-d="${d}">`
+      + (md || more.length ? `<span class="tlm">${md ? `<span class="tmood" style="--mc:${md.color}">${md.emoji} ${esc(md.name)}</span>` : ''}${more.map(x => `<span class="tmx" title="${esc(x.name)}">${x.emoji}</span>`).join('')}</span>` : '')
+      + (e && e.text ? `<span class="tlt">${esc(e.text)}</span>` : '')
+      + ns.map(n => `<span class="tln"><i>${esc((n.at || '').slice(-5))}</i>${esc(n.text)}</span>`).join('')
+      + `</button></div>`;
+  });
+  if (days.length > lim) h += `<button class="lnk tlmore" data-a="tlMore">Show more</button>`;
+  return `<section class="tl">${h}</section>`;
+}
+A.tlMore = () => { U.tlN = (U.tlN || 20) + 20; render(); };
 function calHTML() {
   const [y, m] = U.ym.split('-').map(Number), off = wdi(U.ym + '-01'), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), t = today();
   let h = WD.map(d => `<div class="cwd">${d}</div>`).join('') + '<div></div>'.repeat(off);
