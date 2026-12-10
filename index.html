@@ -83,15 +83,18 @@ dl.dd{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:0}dl.dd d
 .shead{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start}.stars{font-size:22px;letter-spacing:2px}.stars button{border:0;background:none;padding:0 1px;color:var(--amber);font-size:24px}
 .sec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}.sec p{white-space:pre-line;margin:6px 0 0}
 .bnav{display:none}
+.auth{min-height:100vh;display:grid;place-items:center;padding:20px}.acard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 24px;width:min(380px,100%);box-shadow:var(--sh)}.acard .brand{justify-content:center;padding:0 0 20px}.acard form{display:flex;flex-direction:column;gap:12px}.acard .btn.pri{padding:11px;margin-top:4px}.alinks{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:14px}.amsg,.aerr{border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:12px}.amsg{background:#dff1e6;color:#21683d}.aerr{background:#fbe0dd;color:#a2322b}
+.sync{margin-top:auto;border:0;background:none;text-align:left;font-size:12px;color:var(--mut);padding:10px 12px;border-radius:10px}.sync:hover{background:var(--acp)}.sync-ok{color:var(--green)}.sync-saving{color:var(--blue)}.sync-offline{color:var(--amber)}.sync-error{color:var(--red);font-weight:700}.msync{display:none}
 @media print{body>*{display:none!important}#print{display:block!important;padding:20px;color:#000}#print table{width:100%;border-collapse:collapse}#print td,#print th{border:1px solid #999;padding:6px;text-align:left;font-size:12px}}
 #print{display:none}
 @media (max-width:860px){.dlay,.two{grid-template-columns:1fr}.qe{grid-template-columns:1fr 1fr}.qe .btn{grid-column:1/-1}.wrow{grid-template-columns:1fr 1fr;row-gap:2px}.wrow.h{display:none}.shead{grid-template-columns:1fr;justify-items:center}dl.dd{grid-template-columns:1fr}dl.dd dt{margin-top:6px}.stats{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.app{grid-template-columns:1fr}.nav{display:none}.main{padding:16px 14px 96px}.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);gap:1px;padding:4px 0}.bnav button span:first-child{font-size:20px}.bnav button.on{color:var(--ac);font-weight:700}.car{height:340px}.stage,.cbook .book{width:180px;height:262px}h1{font-size:21px}.mrow{grid-template-columns:48px 1fr 44px;}.mrow .btn{grid-column:auto}.cgrid{grid-template-columns:1fr 1fr;gap:10px}.ccard .cimg{font-size:36px}.ccard div.ci{padding:8px 10px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi b{font-size:17px}}
+@media (max-width:760px){.app{grid-template-columns:1fr}.nav{display:none}.main{padding:16px 14px 96px}.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}.bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mut);gap:1px;padding:4px 0}.bnav button span:first-child{font-size:20px}.bnav button.on{color:var(--ac);font-weight:700}.car{height:340px}.stage,.cbook .book{width:180px;height:262px}h1{font-size:21px}.mrow{grid-template-columns:48px 1fr 44px;}.mrow .btn{grid-column:auto}.cgrid{grid-template-columns:1fr 1fr;gap:10px}.ccard .cimg{font-size:36px}.ccard div.ci{padding:8px 10px}.msync:not([hidden]){display:block;position:fixed;top:calc(8px + env(safe-area-inset-top));right:10px;z-index:45;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--mut);box-shadow:var(--sh)}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi b{font-size:17px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="print"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 /* ============ basics ============ */
 const KEY = 'life-0087';
@@ -140,8 +143,9 @@ let S;
 const U = { mod: 'diary', fin: 'overview', ym: today().slice(0, 7), dday: today(), dview: 'cal', draft: null, dirty: false, editNote: null, modal: null,
   tf: { q: '', cat: '', acct: '', wallet: '', type: '', from: '', to: '' }, tview: 'list', tym: today().slice(0, 7), qManual: false,
   cat: null, ctab: 'profile', catOthers: false, wtrend: 'all', album: '',
-  scr: null, stab: 'info', sview: 'carousel', sidx: 0, sf: { q: '', genre: '', rating: '', status: '', col: '' }, set: 'prefs', editSec: null };
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Browser storage is full. Remove some photos or attachments.', 'err'); } }
+  scr: null, stab: 'info', sview: 'carousel', sidx: 0, sf: { q: '', genre: '', rating: '', status: '', col: '' }, set: 'account', editSec: null };
+/* every change is kept on this phone first, then sent to the cloud (see ACCOUNT & CLOUD SYNC) */
+function save() { S._ts = Date.now(); try { localStorage.setItem(KEYU, JSON.stringify(S)); } catch (e) { toast('Phone storage is full. Remove some photos or attachments.', 'err'); } schedulePush(); }
 function commit() { save(); render(); }
 function toBin(mod, kind, label, data) { S.bin.unshift({ id: uid(), mod, kind, label, data, at: nowT() }); }
 
@@ -241,7 +245,6 @@ function blank() {
   s.foods = s.foods.filter(f => f.id !== 'f4');
   return s;
 }
-function load() { let first = false; try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; } if (!S || !S.v) { S = seed(); first = true; } const n = runRules(); if (n) save(); if (first) U.modal = { kind: 'welcome', p: {} }; }
 
 /* ============ events ============ */
 const A = {}, F = {}, IN = {}, C = {}, MOD = {};
@@ -267,13 +270,14 @@ function confirmDel(what) { return confirm(`Move ${what} to the Recycle Bin?`); 
 /* ============ render ============ */
 const NAV = [['diary', '📔', 'My Diary', 'Diary'], ['finance', '💰', 'My Finance', 'Finance'], ['cats', '🐱', 'My Cats', 'Cats'], ['scripts', '📚', 'My Script Library', 'Scripts'], ['settings', '⚙️', 'Settings', 'Settings']];
 function render() {
+  if (!S) { renderAuth(); return; }
   const act = document.activeElement, aid = act && act.id, sel = aid && typeof act.selectionStart === 'number' ? [act.selectionStart, act.selectionEnd] : null;
   const keep = [...document.querySelectorAll('[data-keep]')].map(e => [e.dataset.keep, e.scrollTop]);
   document.documentElement.dataset.theme = S.settings.theme; document.documentElement.classList.toggle('dark', !!S.settings.dark);
   const page = { diary: pgDiary, finance: pgFinance, cats: pgCats, scripts: pgScripts, settings: pgSettings }[U.mod]();
   const nb = S.bin.length;
-  document.getElementById('app').innerHTML = `<div class="app"><nav class="nav" aria-label="Main"><div class="brand"><i>✿</i><div><b>My Life</b><span>#0087</span></div></div>${NAV.map(([k, i, l]) => `<button class="nv ${U.mod === k ? 'on' : ''}" data-a="nav" data-v="${k}" ${U.mod === k ? 'aria-current="page"' : ''}><span>${i}</span><span>${l}</span>${k === 'settings' && nb ? `<em title="Recycle Bin">${nb}</em>` : ''}</button>`).join('')}</nav>
-    <main class="main">${page}</main></div><nav class="bnav" aria-label="Main">${NAV.map(([k, i, , s]) => `<button class="${U.mod === k ? 'on' : ''}" data-a="nav" data-v="${k}"><span>${i}</span><span>${s}</span></button>`).join('')}</nav>${modalHTML()}`;
+  document.getElementById('app').innerHTML = `<div class="app"><nav class="nav" aria-label="Main"><div class="brand"><i>✿</i><div><b>My Life</b><span>#0087</span></div></div>${NAV.map(([k, i, l]) => `<button class="nv ${U.mod === k ? 'on' : ''}" data-a="nav" data-v="${k}" ${U.mod === k ? 'aria-current="page"' : ''}><span>${i}</span><span>${l}</span>${k === 'settings' && nb ? `<em title="Recycle Bin">${nb}</em>` : ''}</button>`).join('')}<button class="sync" data-a="goAccount">${syncHTML()}</button></nav>
+    <main class="main">${page}</main></div><button class="msync" data-a="goAccount" ${AUTH.sync === 'ok' ? 'hidden' : ''}>${syncHTML()}</button><nav class="bnav" aria-label="Main">${NAV.map(([k, i, , s]) => `<button class="${U.mod === k ? 'on' : ''}" data-a="nav" data-v="${k}"><span>${i}</span><span>${s}</span></button>`).join('')}</nav>${modalHTML()}`;
   keep.forEach(([k, t]) => { const e = document.querySelector(`[data-keep="${k}"]`); if (e) e.scrollTop = t; });
   if (aid) { const el = document.getElementById(aid); if (el && el !== document.activeElement) { el.focus({ preventScroll: true }); if (sel && el.setSelectionRange) try { el.setSelectionRange(...sel); } catch (e) {} } }
   if (U.mod === 'scripts' && !U.scr && U.sview === 'carousel') carSwipe();
@@ -891,7 +895,7 @@ A.lstDel = x => { const a = S[x.k], g = a[+x.i]; if (!confirm(`Remove "${g}"? Sc
    SETTINGS · RECYCLE BIN · BACKUP
    ===================================================================== */
 function pgSettings() {
-  return ph('Settings') + tabs('set', [['prefs', 'Preferences'], ['backup', 'Backup & export'], ['bin', `Recycle Bin${S.bin.length ? ' · ' + S.bin.length : ''}`]], U.set) + ({ prefs: setPrefs, backup: setBackup, bin: setBin }[U.set])();
+  return ph('Settings') + tabs('set', [['account', 'Account'], ['prefs', 'Preferences'], ['backup', 'Backup & export'], ['bin', `Recycle Bin${S.bin.length ? ' · ' + S.bin.length : ''}`]], U.set) + ({ account: setAccount, prefs: setPrefs, backup: setBackup, bin: setBin }[U.set])();
 }
 function setPrefs() { const st = S.settings, TH = [['cream', 'Cream', '#b9803f'], ['pink', 'Soft Pink', '#cc6584'], ['sage', 'Sage Green', '#5c8a68'], ['blue', 'Blue', '#4673b8']];
   return `<section class="card"><h3>Theme</h3><div class="row" style="margin:12px 0">${TH.map(([k, l, c]) => `<button class="mood ${st.theme === k ? 'on' : ''}" style="--mc:${c}" data-a="setTheme" data-v="${k}"><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};vertical-align:-1px"></span> ${l}</button>`).join('')}</div>${seg('setDark', [['0', '☀ Light'], ['1', '☾ Dark']], st.dark ? '1' : '0')}</section>
@@ -937,7 +941,142 @@ A.binEmpty = () => { if (!confirm(`Permanently delete all ${S.bin.length} items?
 MOD.welcome = () => ({ title: 'Welcome', body: `<div style="text-align:center;padding:8px 0"><div style="font-size:44px;color:var(--ac)">✿</div><h2 style="margin:8px 0 4px">My Life</h2><p class="mut" style="margin:0">#0087</p></div>`, foot: `<button class="btn" data-a="startDemo">Try with demo data</button><button class="btn pri" data-a="startEmpty">Start empty</button>` });
 A.startDemo = () => { save(); closeModal(); };
 A.startEmpty = () => { S = blank(); U.mod = 'diary'; U.modal = null; commit(); };
-load(); render();
+
+/* =====================================================================
+   ACCOUNT & CLOUD SYNC  (Supabase: email + password login, one data document per user)
+   - The whole app data is one JSON document in table app_state, readable only by its owner (row level security).
+   - Every change is saved on the phone at once and sent to the cloud 1.5 s later; offline changes wait and are sent when back online.
+   - Opening the app (or coming back to it) fetches the cloud copy if another device changed it.
+   - If both this phone and another device changed it, the user picks which copy to keep.
+   ===================================================================== */
+/* public by design: data is protected by row level security, not by keeping this key secret */
+const SB_URL = 'https://lpzahdfbjtkeeyhzhzfh.supabase.co', SB_KEY = 'sb_publishable_qewF__VbZkGlen8DGaL7bg_3LtbcQMQ';
+const APP_URL = location.origin + location.pathname;
+const AUTH = { user: null, mode: 'login', msg: '', err: '', busy: false, sync: 'ok', last: '', base: 0, pending: false };
+let sb = null, KEYU = KEY, pushT = null;
+const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
+const SYNC = { ok: ['✓', 'Synced'], saving: ['↻', 'Saving…'], offline: ['☁', 'Offline · saved on this phone'], error: ['!', 'Not synced'] };
+const syncHTML = () => { const [i, l] = SYNC[AUTH.sync]; return `<span class="sync-${AUTH.sync}">${i}</span> ${l}`; };
+function setSync(s) { AUTH.sync = s; document.querySelectorAll('.sync, .msync').forEach(e => { e.innerHTML = syncHTML(); if (e.classList.contains('msync')) e.hidden = s === 'ok'; }); const a = document.getElementById('acct-sync'); if (a) a.innerHTML = syncHTML() + (AUTH.last ? ` <span class="mut sm">· ${fdt(AUTH.last)}</span>` : ''); }
+function schedulePush() { if (!AUTH.user) return; AUTH.pending = true; localStorage.setItem(KEYU + ':pending', '1'); setSync(navigator.onLine ? 'saving' : 'offline'); clearTimeout(pushT); pushT = setTimeout(push, 1500); }
+async function push(force) {
+  if (!sb || !AUTH.user || (!AUTH.pending && !force)) return;
+  if (!navigator.onLine) { setSync('offline'); return; }
+  try {
+    const { data: r, error: e1 } = await sb.from('app_state').select('ts').eq('user_id', AUTH.user.id).maybeSingle(); if (e1) throw e1;
+    if (!force && r && r.ts > AUTH.base && r.ts !== S._ts) { conflict(r.ts); return; }
+    const ts = S._ts || Date.now();
+    const { error } = await sb.from('app_state').upsert({ user_id: AUTH.user.id, data: S, ts, updated_at: new Date().toISOString() }); if (error) throw error;
+    AUTH.base = ts; AUTH.last = nowT(); localStorage.setItem(KEYU + ':base', ts);
+    if (S._ts === ts) { AUTH.pending = false; localStorage.removeItem(KEYU + ':pending'); setSync('ok'); } else schedulePush();
+  } catch (e) { AUTH.err = e.message; setSync(navigator.onLine ? 'error' : 'offline'); }
+}
+async function pull(force) {
+  if (!sb || !AUTH.user || !navigator.onLine) return;
+  try {
+    const { data: r, error } = await sb.from('app_state').select('data, ts').eq('user_id', AUTH.user.id).maybeSingle(); if (error) throw error;
+    if (!r) { if (force) push(true); return; }
+    if (force || (r.ts > (S._ts || 0) && !AUTH.pending && !U.dirty)) {
+      const changed = r.ts !== S._ts; S = r.data; S._ts = r.ts; AUTH.base = r.ts; AUTH.pending = false; AUTH.last = nowT();
+      localStorage.setItem(KEYU, JSON.stringify(S)); localStorage.setItem(KEYU + ':base', r.ts); localStorage.removeItem(KEYU + ':pending');
+      if (U.modal && U.modal.kind === 'conflict') U.modal = null; setSync('ok'); render(); if (changed && !force) toast('Updated from your other device');
+    } else if (r.ts > AUTH.base && AUTH.pending) conflict(r.ts);
+    else if (AUTH.pending) push();
+  } catch (e) { AUTH.err = e.message; setSync('error'); }
+}
+function conflict(ts) { if (U.dirty) return; U.modal = { kind: 'conflict', p: { ts } }; render(); }
+MOD.conflict = p => ({ title: 'Changed on another device', body: `<dl class="dd"><dt>This phone</dt><dd>${S._ts ? fdt(new Date(S._ts + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ')) : '—'}</dd><dt>Cloud</dt><dd>${p.ts ? fdt(new Date(+p.ts + 8 * 3600e3).toISOString().slice(0, 16).replace('T', ' ')) : '—'}</dd></dl>`,
+  foot: `<button class="btn" data-a="useCloud">Use cloud copy</button><button class="btn pri" data-a="keepPhone">Keep this phone's copy</button>` });
+A.useCloud = () => { U.modal = null; pull(true); };
+A.keepPhone = () => { U.modal = null; render(); push(true); };
+MOD.legacy = () => ({ title: 'Data on this phone', body: `<p style="margin:0">This phone has data from before you logged in, and your account already has data in the cloud.</p>`,
+  foot: `<button class="btn" data-a="legacyDrop">Use cloud data</button><button class="btn pri" data-a="legacyUse">Use this phone's data</button>` });
+A.legacyDrop = () => { if (!confirm("Delete this phone's older data and use the cloud data?")) return; localStorage.removeItem(KEY); closeModal(); };
+A.legacyUse = () => { if (!confirm("Replace the cloud data with this phone's data?")) return; S = parse(localStorage.getItem(KEY)); localStorage.removeItem(KEY); U.modal = null; save(); push(true); render(); };
+window.addEventListener('online', () => { if (AUTH.user) AUTH.pending ? push() : pull(); });
+window.addEventListener('offline', () => { if (AUTH.user) setSync('offline'); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && AUTH.user) pull(); });
+
+async function boot() {
+  const lastU = parse(localStorage.getItem(KEY + ':user'));
+  if (/type=recovery/.test(location.hash)) AUTH.mode = 'reset';
+  if (window.supabase && !SB_URL.includes('YOUR-')) {
+    sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: KEY + ':auth' } });
+    sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') { AUTH.mode = 'reset'; S = null; AUTH.user = null; renderAuth(); } });
+    let session = null; try { session = (await sb.auth.getSession()).data.session; } catch (e) {}
+    if (AUTH.mode === 'reset') { renderAuth(); return; }
+    if (session) { await enter(session.user); return; }
+  }
+  /* no connection: the last person logged in on this phone can keep using this phone's copy */
+  if (lastU && (!navigator.onLine || !sb)) { await enter(lastU, true); return; }
+  renderAuth();
+}
+async function enter(user, offline) {
+  AUTH.user = { id: user.id, email: user.email }; AUTH.err = ''; AUTH.msg = ''; localStorage.setItem(KEY + ':user', JSON.stringify(AUTH.user));
+  KEYU = KEY + ':' + user.id;
+  const local = parse(localStorage.getItem(KEYU)), legacy = parse(localStorage.getItem(KEY));
+  AUTH.base = +localStorage.getItem(KEYU + ':base') || 0; AUTH.pending = localStorage.getItem(KEYU + ':pending') === '1';
+  let remote = null, first = false, adopt = false, reachable = false;
+  if (!offline && sb) { try { const { data, error } = await sb.from('app_state').select('data, ts').eq('user_id', user.id).maybeSingle(); if (error) throw error; remote = data; reachable = true; } catch (e) { AUTH.err = e.message; } }
+  U.modal = null;
+  if (local && local.v) {
+    S = local;
+    if (remote && remote.ts > (local._ts || 0) && !AUTH.pending) { S = remote.data; S._ts = remote.ts; AUTH.base = remote.ts; }
+    else if (remote && remote.ts > AUTH.base && AUTH.pending && remote.ts !== local._ts) U.modal = { kind: 'conflict', p: { ts: remote.ts } };
+  } else if (remote) { S = remote.data; S._ts = remote.ts; AUTH.base = remote.ts; if (legacy && legacy.v) U.modal = { kind: 'legacy', p: {} }; }
+  else if (legacy && legacy.v) { S = legacy; localStorage.removeItem(KEY); adopt = true; }
+  else { S = seed(); first = true; }
+  if (remote && !AUTH.pending) AUTH.last = nowT();
+  localStorage.setItem(KEYU, JSON.stringify(S));
+  if (runRules() || adopt || (reachable && !remote && !first)) save();
+  if (first) U.modal = { kind: 'welcome', p: {} };
+  AUTH.sync = offline || !reachable ? (navigator.onLine && sb ? 'error' : 'offline') : AUTH.pending ? 'saving' : 'ok';
+  render();
+  if (AUTH.pending && reachable && !U.modal) push();
+}
+function renderAuth() {
+  const th = (S && S.settings) || {}; document.documentElement.dataset.theme = th.theme || 'cream'; document.documentElement.classList.toggle('dark', !!th.dark);
+  const m = AUTH.mode, b = AUTH.busy ? 'disabled' : '', email = esc(AUTH.email || '');
+  const pw = (n, ac, ph_) => `<label class="field"><span>${ph_}</span><input type="password" name="${n}" autocomplete="${ac}" minlength="${n === 'password' && m === 'login' ? 1 : 8}" required></label>`;
+  const em = `<label class="field"><span>Email</span><input type="email" name="email" value="${email}" autocomplete="email" required autofocus></label>`;
+  const body = !sb ? `<p class="mut" style="text-align:center">Cannot reach the server.</p><button class="btn pri" data-a="reload">Try again</button>`
+    : m === 'login' ? `<form data-f="login">${em}${pw('password', 'current-password', 'Password')}<button class="btn pri" ${b}>${AUTH.busy ? 'Logging in…' : 'Log in'}</button></form><div class="alinks"><button class="lnk" data-a="authMode" data-v="signup">Create account</button><button class="lnk" data-a="authMode" data-v="forgot">Forgot password?</button></div>`
+    : m === 'signup' ? `<form data-f="signup">${em}${pw('password', 'new-password', 'Password (8+ characters)')}${pw('password2', 'new-password', 'Confirm password')}<button class="btn pri" ${b}>${AUTH.busy ? 'Creating…' : 'Create account'}</button></form><div class="alinks"><button class="lnk" data-a="authMode" data-v="login">Log in instead</button></div>`
+    : m === 'forgot' ? `<form data-f="forgot">${em}<button class="btn pri" ${b}>${AUTH.busy ? 'Sending…' : 'Send reset link'}</button></form><div class="alinks"><button class="lnk" data-a="authMode" data-v="login">Back to log in</button></div>`
+    : `<form data-f="reset"><h3 style="text-align:center">New password</h3>${pw('password', 'new-password', 'New password (8+ characters)')}${pw('password2', 'new-password', 'Confirm password')}<button class="btn pri" ${b}>${AUTH.busy ? 'Saving…' : 'Save password'}</button></form>`;
+  document.getElementById('app').innerHTML = `<div class="auth"><div class="acard"><div class="brand"><i>✿</i><div><b>My Life</b><span>#0087</span></div></div>${AUTH.msg ? `<div class="amsg" role="status">${esc(AUTH.msg)}</div>` : ''}${AUTH.err ? `<div class="aerr" role="alert">${esc(AUTH.err)}</div>` : ''}${body}</div></div>`;
+  setTimeout(() => { const e = document.querySelector('.acard input[name=email]'), p = document.querySelector('.acard input[type=password]'), t = e && !e.value ? e : p || e; if (t) t.focus(); }, 0);
+}
+const authErr = e => /invalid login/i.test(e.message) ? 'Wrong email or password.' : /email not confirmed/i.test(e.message) ? 'This email is not confirmed yet. Open the confirmation email first.' : /already registered/i.test(e.message) ? 'This email already has an account.' : /rate limit/i.test(e.message) ? 'Too many tries. Wait a minute and try again.' : e.message;
+async function authRun(fn) { AUTH.busy = true; AUTH.err = ''; AUTH.msg = ''; renderAuth(); try { await fn(); } catch (e) { AUTH.err = navigator.onLine ? authErr(e) : 'No internet connection.'; } AUTH.busy = false; if (!S) renderAuth(); }
+A.authMode = x => { AUTH.mode = x.v; AUTH.err = ''; AUTH.msg = ''; renderAuth(); };
+A.reload = () => location.reload();
+F.login = v => authRun(async () => { AUTH.email = v.email.trim(); const { data, error } = await sb.auth.signInWithPassword({ email: AUTH.email, password: v.password }); if (error) throw error; AUTH.busy = false; await enter(data.user); });
+F.signup = v => authRun(async () => {
+  AUTH.email = v.email.trim(); if (v.password !== v.password2) throw new Error('Passwords do not match.');
+  const { data, error } = await sb.auth.signUp({ email: AUTH.email, password: v.password, options: { emailRedirectTo: APP_URL } }); if (error) throw error;
+  if (data.session) { AUTH.busy = false; await enter(data.user); } else { AUTH.mode = 'login'; AUTH.msg = `Confirmation email sent to ${AUTH.email}.`; }
+});
+F.forgot = v => authRun(async () => { AUTH.email = v.email.trim(); const { error } = await sb.auth.resetPasswordForEmail(AUTH.email, { redirectTo: APP_URL }); if (error) throw error; AUTH.mode = 'login'; AUTH.msg = `Password reset link sent to ${AUTH.email}.`; });
+F.reset = v => authRun(async () => { if (v.password !== v.password2) throw new Error('Passwords do not match.'); const { data, error } = await sb.auth.updateUser({ password: v.password }); if (error) throw error; history.replaceState(null, '', APP_URL); AUTH.mode = 'login'; AUTH.busy = false; await enter(data.user); toast('Password changed'); });
+A.goAccount = () => { if (!guard()) return; U.mod = 'settings'; U.set = 'account'; U.cat = null; U.scr = null; U.modal = null; render(); };
+function setAccount() {
+  return `<section class="card"><div class="ch"><h3>Account</h3><button class="btn sm danger" data-a="logout">Log out</button></div><dl class="dd"><dt>Email</dt><dd>${esc(AUTH.user.email)}</dd><dt>Cloud sync</dt><dd id="acct-sync">${syncHTML()}${AUTH.last ? ` <span class="mut sm">· ${fdt(AUTH.last)}</span>` : ''}</dd></dl>${AUTH.sync === 'error' && AUTH.err ? `<p class="sm neg">${esc(AUTH.err)}</p>` : ''}<div class="row" style="margin-top:12px"><button class="btn sm" data-a="syncNow">Sync now</button></div></section>
+  <section class="card"><h3>Change password</h3><form data-f="chpw" class="fgrid" style="margin-top:12px"><label class="field"><span>New password (8+ characters)</span><input type="password" name="password" minlength="8" autocomplete="new-password" required></label><label class="field"><span>Confirm password</span><input type="password" name="password2" minlength="8" autocomplete="new-password" required></label><div class="full"><button class="btn">Change password</button></div></form></section>`;
+}
+A.syncNow = () => { if (!navigator.onLine) { toast('No internet connection', 'err'); return; } AUTH.pending ? push() : pull(); toast('Syncing…'); };
+F.chpw = async (v, f) => { if (v.password !== v.password2) { toast('Passwords do not match', 'err'); return; } if (!sb || !navigator.onLine) { toast('No internet connection', 'err'); return; } const { error } = await sb.auth.updateUser({ password: v.password }); if (error) { toast(authErr(error), 'err'); return; } f.reset(); toast('Password changed'); };
+/* logging out removes this account's data from the phone; it stays in the cloud */
+A.logout = async () => {
+  if (!guard()) return;
+  if (AUTH.pending && !confirm(`Some changes are not in the cloud yet${navigator.onLine ? '' : ' (no internet)'} and will be lost. Log out anyway?`)) return;
+  if (!AUTH.pending && !confirm('Log out?')) return;
+  clearTimeout(pushT); if (sb) await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+  [KEYU, KEYU + ':base', KEYU + ':pending', KEY + ':user'].forEach(k => localStorage.removeItem(k));
+  AUTH.email = AUTH.user.email; AUTH.user = null; AUTH.pending = false; AUTH.mode = 'login'; AUTH.msg = ''; AUTH.err = ''; S = null; KEYU = KEY;
+  U.modal = null; U.mod = 'diary'; U.cat = null; U.scr = null; U.draft = null; U.dirty = false; renderAuth();
+};
+boot();
 /* installed app: works offline; asks the browser to keep the data (not cleared when space is low) */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
