@@ -368,16 +368,20 @@ details.more>summary{cursor:pointer;color:var(--ac);font-weight:600;list-style:n
 .cfd .av{width:42px;height:42px;font-size:16px}.cfd span{font-weight:600;color:var(--ink);font-size:13px;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cfd.on{border-color:var(--green);color:var(--green)}.cfd.on b{font-weight:700}
 .crem{margin-top:10px}.crem .rem{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:inherit;color:inherit}.crem .rem:last-child{border-bottom:0}
 .wup{color:var(--amber);font-weight:700}.wdn{color:var(--blue);font-weight:700}
-.lstats{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:10px;align-items:stretch;margin-bottom:14px}
-.lstats>span{background:var(--card);border-radius:16px;padding:10px 12px;font-size:12px;color:var(--mut);box-shadow:var(--sh);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lstats>span b{display:block;font-size:20px;color:var(--ink);font-family:var(--rd);overflow:hidden;text-overflow:ellipsis}
-.lstats .lucky{align-self:center}
-@media (max-width:760px){.lstats{grid-template-columns:repeat(3,1fr)}.lstats .lucky{grid-column:1/-1}}
+/* script detail: cover (tap to upload), name, stars */
+.sdet{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:24px 18px}
+.sdet .sgi{position:relative;cursor:pointer}.scam{position:absolute;right:-8px;bottom:-8px;width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:16px;box-shadow:var(--sh)}
+.sdn{display:flex;align-items:center;gap:8px;margin-top:10px}.sdn h1{font-size:26px}
+.sdet .stars button{font-size:32px}
+.wpick{display:flex;justify-content:center;margin-top:12px}
+.cgone{margin-top:28px}[data-theme=tabby] .cgone{font-family:var(--hd);font-size:22px;color:var(--ink)}
+/* grid view: two books per row on a phone */
+@media (max-width:760px){.sgrid{grid-template-columns:1fr 1fr;gap:20px 12px}.sgrid .book{width:100%;max-width:150px;height:auto;aspect-ratio:150/218}}
 .spk{margin-left:5px;font-size:11px;font-weight:700;opacity:.65}
 [data-theme=tabby] .msb{border:var(--bd);height:14px}
 [data-theme=tabby] .cfd{border:1.4px dashed rgba(90,64,48,.3);border-radius:var(--wob)}[data-theme=tabby] .cfd.on{border:1.6px solid var(--green);background:#f1fbf3}
 [data-theme=tabby] .cfd .av{border:3px solid #fff;box-shadow:0 0 0 1.4px var(--ol)}
-[data-theme=tabby] .lstats>span{border:var(--bd);border-radius:var(--wob);box-shadow:var(--pop)}[data-theme=tabby] .lstats>span:nth-child(1){transform:rotate(-1.2deg)}[data-theme=tabby] .lstats>span:nth-child(3){transform:rotate(1deg)}
-[data-theme=tabby] .lstats>span b{font-family:var(--hd);font-size:26px;color:var(--ac)}
+[data-theme=tabby] .scam{border:var(--bd);background:#fff;box-shadow:none}[data-theme=tabby] .sdn h1{font-size:34px}
 .dark[data-theme=tabby] .cfd.on{background:rgba(48,209,88,.1)}
 /* ===== Tabby · one art style for the toys: flat crayon fills, brown pen outline, white sticker edge, no gloss ===== */
 /* spin: category chips + option chips */
@@ -637,8 +641,6 @@ const NEKO = '<i class="neko" data-a="neko" aria-hidden="true"><svg viewBox="0 0
 const neko = () => { const h = new Date().getHours(), st = S && S.diary[today()] ? 'happy' : (h >= 23 || h < 6) ? 'sleep' : 'wait';
   return NEKO.replace('class="neko"', `class="neko ${st}"`).replace('aria-hidden="true"', `data-st="${st}" aria-label="${st === 'happy' ? 'Purr' : 'Write today'}"`); };
 A.neko = (x, el) => { if (x.st !== 'happy') { A.dDay({ d: today() }); return; } el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); };
-/* consecutive days with a diary, counting back from today (or yesterday if today isn't written yet) */
-const streak = () => { let d = today(), n = 0; if (!S.diary[d]) d = addD(d, -1); while (S.diary[d] && n < 3660) { n++; d = addD(d, -1); } return n; };
 function render() {
   if (!S) { renderAuth(); return; }
   const act = document.activeElement, aid = act && act.id, sel = aid && typeof act.selectionStart === 'number' ? [act.selectionStart, act.selectionEnd] : null;
@@ -744,16 +746,13 @@ function draft() { if (!U.draft || U.draft.d !== U.dday) { const e = S.diary[U.d
 function pgDiary() {
   if (U.memo) return pgMemo();
   const [y, m] = U.ym.split('-').map(Number);
-  const t = today(), tm = S.diary[t] && mood(S.diary[t].mood), sk = streak();
   const mbar = `<div class="mbar"><button class="ib" data-a="dMonth" data-n="-1" aria-label="Previous month">‹</button><b>${MONTHS[m - 1]} ${y}</b><button class="ib" data-a="dMonth" data-n="1" aria-label="Next month">›</button></div>`;
   const m0 = Object.keys(S.diary).filter(d => d.startsWith(U.ym)).length;
-  /* today card: the date as a big sticker, with the two ways in (write today / open the memoir) */
-  const hero = `<section class="card dhero"><button class="dhd" data-a="dDay" data-d="${t}" aria-label="Write today"><b>${+t.slice(8)}</b><span>${MONTHS[+t.slice(5, 7) - 1].slice(0, 3)}</span>${tm ? `<i>${tm.emoji}</i>` : ''}</button><div class="dhx"><b>${WDL[wdi(t)]}</b><span class="mut sm">${m0 ? `${m0} day${m0 > 1 ? 's' : ''} written in ${MONTHS[m - 1]}` : `Nothing written in ${MONTHS[m - 1]} yet`}</span>${sk > 1 ? `<span class="dstreak">🐾 ${sk} days in a row</span>` : ''}<div class="row"><button class="btn pri" data-a="dDay" data-d="${t}">✎ Today</button><button class="btn memob" data-a="memoOpen">✦ 回忆录</button></div></div></section>`;
   /* this month's moods as one coloured strip, biggest first */
   const mc = {}; Object.entries(S.diary).forEach(([d, e]) => { if (d.startsWith(U.ym) && e.mood) mc[e.mood] = (mc[e.mood] || 0) + 1; });
   const mk = Object.entries(mc).map(([id, n]) => [mood(id), n]).filter(x => x[0]).sort((a, b) => b[1] - a[1]);
   const msum = mk.length ? `<div class="msum"><div class="msb">${mk.map(([md, n]) => `<i style="flex:${n};background:${md.color}" title="${esc(md.name)} · ${n}"></i>`).join('')}</div><div class="msl">${mk.map(([md, n]) => `<span>${md.emoji} ${esc(md.name)} <b>${n}</b></span>`).join('')}</div></div>` : '';
-  return ph('My Diary') + `<div class="dwrap">${hero}<section class="card">${mbar}${calHTML()}${msum}</section>${tlHTML()}</div>`;
+  return ph('My Diary', `<button class="btn memob" data-a="memoOpen">✦ 回忆录</button><button class="btn pri" data-a="dDay" data-d="${today()}">✎ Today</button>`) + `<div class="dwrap"><section class="card">${mbar}${calHTML()}${msum}</section>${tlHTML()}</div>`;
 }
 function tlHTML() {
   const days = [...new Set([...Object.keys(S.diary), ...S.notes.map(n => n.date)])].sort().reverse();
@@ -1196,7 +1195,8 @@ const HITEMS = [['weight', 'Weight'], ['vac', 'Vaccines'], ['vet', 'Vet'], ['med
 const hOn = () => HITEMS.filter(h => (S.settings.health || []).includes(h[0]));
 function pgCats() {
   const c = U.cat && kit(U.cat); if (c) return catProfile(c);
-  const act = S.kitties.filter(x => x.status === 'Active'), oth = S.kitties.filter(x => x.status !== 'Active'), rem = catReminders(), cur = curYM();
+  /* cats who passed away always stay on the page; only Archived / Rehomed fold away */
+  const act = S.kitties.filter(x => x.status === 'Active'), gone = S.kitties.filter(x => x.status === 'Passed Away'), oth = S.kitties.filter(x => x.status !== 'Active' && x.status !== 'Passed Away'), rem = catReminders(), cur = curYM();
   const spent = sum(S.cexp.filter(e => e.date.startsWith(cur)), e => e.amount);
   /* weight on the polaroid, with the change since the previous weigh-in */
   const wt = x => { const w = S.cw.filter(y => y.cat === x.id).sort((a, b) => a.date.localeCompare(b.date)); if (!w.length) return ''; const k = +w[w.length - 1].kg, p = w.length > 1 ? +w[w.length - 2].kg : null, dl = p == null ? 0 : Math.round((k - p) * 100) / 100;
@@ -1208,8 +1208,9 @@ function pgCats() {
     <div class="cfed">${act.map(x => `<button class="cfd ${fedN(x) ? 'on' : ''}" data-a="catOpen" data-id="${x.id}" data-tab="food">${avatar(x)}<span>${esc(x.name)}</span><b>${fedN(x) ? `🍽 ×${fedN(x)}` : '🍽 —'}</b></button>`).join('')}</div>
     ${rem.length ? `<div class="crem">${rem.slice(0, 6).map(r => `<button class="rem" data-a="catOpen" data-id="${r.c.id}" data-tab="${r.tab}">${avatar(r.c)}<span class="grow">${esc(r.c.name)} · ${esc(r.t)}<br><span class="mut sm">${fd(r.d)}</span></span>${chip(r.tone === 'red' ? 'Overdue' : r.d === t ? 'Today' : 'Soon', r.tone)}</button>`).join('')}</div>` : ''}</section>` : '';
   return ph('My Cats', `<button class="btn pri" data-a="modal" data-k="cat">＋ Add</button>`) + care +
-    `<div class="cgrid">${act.map(card).join('') || '<div class="empty">Add your first cat</div>'}</div>
-    ${oth.length ? `<div style="margin-top:22px;text-align:center"><button class="lnk" data-a="catOthers">${U.catOthers ? 'Hide' : 'Show'} other cats · ${oth.length}</button>${U.catOthers ? ['Archived', 'Rehomed', 'Passed Away'].map(s => { const l = oth.filter(x => x.status === s); return l.length ? `<h4>${s}</h4><div class="cgrid">${l.map(card).join('')}</div>` : ''; }).join('') : ''}</div>` : ''}`;
+    `<div class="cgrid">${act.map(card).join('') || (gone.length ? '' : '<div class="empty">Add your first cat</div>')}</div>
+    ${gone.length ? `<h4 class="cgone">🌙 Passed Away</h4><div class="cgrid">${gone.map(card).join('')}</div>` : ''}
+    ${oth.length ? `<div style="margin-top:22px;text-align:center"><button class="lnk" data-a="catOthers">${U.catOthers ? 'Hide' : 'Show'} other cats · ${oth.length}</button>${U.catOthers ? ['Archived', 'Rehomed'].map(s => { const l = oth.filter(x => x.status === s); return l.length ? `<h4>${s}</h4><div class="cgrid">${l.map(card).join('')}</div>` : ''; }).join('') : ''}</div>` : ''}`;
 }A.catOthers = () => { U.catOthers = !U.catOthers; render(); };
 A.catOpen = x => { U.cat = x.id; const tb = x.tab || 'profile'; if (HITEMS.some(h => h[0] === tb)) { U.ctab = 'hl'; U.htab = tb; } else U.ctab = tb; U.album = ''; render(); window.scrollTo(0, 0); };
 A.catBack = () => { U.cat = null; render(); };
@@ -1410,30 +1411,28 @@ A.catPrint = x => { const c = kit(U.cat), P = document.getElementById('print');
 const FONTS = { serif: 'Georgia,"Songti SC","STSong",serif', sans: 'system-ui,"PingFang SC","Microsoft YaHei",sans-serif', hand: '"Comic Sans MS","Kaiti SC","STKaiti",cursive', mono: '"Courier New","FangSong",monospace' };
 const scr = id => S.scripts.find(s => s.id === id);
 const stars = r => r ? '★'.repeat(r) + '☆'.repeat(5 - r) : 'Unrated';
-function cover(s) { const c = s.cover || {}, img = c.mode === 'image' && c.img; return `<div class="book deco-${img ? 'none' : c.deco || 'none'} ${img ? 'img' : ''}" style="${img ? `background-image:url(${c.img})` : `background-color:${c.bg || '#6b5a8e'}`};color:${c.fg || '#fff'};font-family:${FONTS[c.font] || FONTS.serif}"><div class="bt">${esc(s.name)}</div><div class="bm"><span>${s.rating ? '★'.repeat(s.rating) : 'Unrated'}</span><span>▶ ${s.plays.length}</span></div></div>`; }
+function cover(s) { const c = s.cover || {}, img = c.mode === 'image' && c.img; return `<div class="book deco-${img ? 'none' : c.deco || 'none'} ${img ? 'img' : ''}" style="${img ? `background-image:url(${c.img})` : `background-color:${c.bg || '#6b5a8e'}`};color:${c.fg || '#fff'};font-family:${FONTS[c.font] || FONTS.serif}"><div class="bt">${esc(s.name)}</div><div class="bm"><span>${s.rating ? '★'.repeat(s.rating) : 'Unrated'}</span></div></div>`; }
 const SSTAT = ['Want to Play', 'In Progress', 'Completed', 'Abandoned'];
 function sFiltered() { const f = U.sf, q = f.q.trim().toLowerCase(); return S.scripts.filter(s => (!q || (s.name + ' ' + (s.type || '') + ' ' + s.genre.join(' ')).toLowerCase().includes(q)) && (!f.genre || s.genre.includes(f.genre)) && (!f.status || s.status === f.status) && (!f.col || s.collections.includes(f.col)) && (!f.rating || (f.rating === '0' ? !s.rating : s.rating >= +f.rating))).sort((a, b) => b.created.localeCompare(a.created)); }
 function pgScripts() {
   const s = U.scr && scr(U.scr); if (s) return scriptDetail(s);
   if (U.lib === 'watch') return pgWatch();
   const list = sFiltered(), f = U.sf;
-  let flt = `<div class="flt"><input class="q" id="sf-q" data-i="sfQ" placeholder="Search scripts" value="${esc(f.q)}" aria-label="Search"><select data-c="sf" data-k="genre" aria-label="Genre">${opts([['', 'All genres'], ...S.genres], f.genre)}</select><select data-c="sf" data-k="rating" aria-label="Rating">${opts([['', 'Any rating'], ['5', '★★★★★'], ['4', '★★★★ & up'], ['3', '★★★ & up'], ['0', 'Unrated']], f.rating)}</select><select data-c="sf" data-k="status" aria-label="Status">${opts([['', 'Any status'], ...SSTAT], f.status)}</select><select data-c="sf" data-k="col" aria-label="Collection">${opts([['', 'All collections'], ...S.collections], f.col)}</select></div>`;
-  const anyF = f.q || f.genre || f.status || f.col || f.rating;
-  /* library at a glance: plays, average stars, the friend you play with most; plus a lucky pick from "Want to Play" */
-  const pl = S.scripts.flatMap(s => s.plays), rt = S.scripts.filter(s => s.rating), fc = {};
-  pl.forEach(p => (p.players || []).forEach(n => { fc[n] = (fc[n] || 0) + 1; }));
-  const topF = Object.entries(fc).sort((a, b) => b[1] - a[1])[0], want = S.scripts.filter(s => s.status === 'Want to Play');
-  const lst = S.scripts.length ? `<div class="lstats"><span><b>${pl.length}</b>plays</span><span><b>${rt.length ? (sum(rt, s => s.rating) / rt.length).toFixed(1) + '★' : '—'}</b>avg rating</span><span><b>${topF ? esc(topF[0]) : '—'}</b>${topF ? `played together ${topF[1]}×` : 'best buddy'}</span>${want.length ? `<button class="btn lucky" data-a="sLucky">🎲 Pick one</button>` : ''}</div>` : '';
-  const head = ph('My Library', `<button class="ib" data-a="sfToggle" aria-label="Search">⌕</button><button class="btn pri" data-a="modal" data-k="sNew">＋ Add</button>`) + libSeg() + lst + `<div class="row between" style="margin-bottom:14px">${seg('sView', [['carousel', 'Shelf'], ['grid', 'Grid']], U.sview)}<span class="mut sm">${list.length} script${list.length === 1 ? '' : 's'}</span></div>`;
+  /* kept simple: name, cover and stars only; search is by name. Old filters stay cleared so nothing gets hidden */
+  U.sf.genre = U.sf.status = U.sf.col = U.sf.rating = '';
+  let flt = `<div class="flt"><input class="q" id="sf-q" data-i="sfQ" placeholder="Search scripts" value="${esc(f.q)}" aria-label="Search"></div>`;
+  const anyF = f.q;
+  const head = ph('My Library', `<button class="ib" data-a="sfToggle" aria-label="Search">⌕</button><button class="btn pri" data-a="modal" data-k="sNew">＋ Add</button>`) + libSeg() + `<div class="row between" style="margin-bottom:14px">${seg('sView', [['carousel', 'Shelf'], ['grid', 'Grid']], U.sview)}<span class="mut sm">${list.length} script${list.length === 1 ? '' : 's'}</span></div>`;
   if (!(U.sfOpen || anyF)) flt = '';
   if (!list.length) return head + flt + `<div class="card empty">${S.scripts.length ? 'No scripts match' : 'Your library is empty'}</div>`;
-  if (U.sview === 'grid') return head + flt + `<div class="sgrid">${list.map(s => `<button class="sgi" data-a="sOpen" data-id="${s.id}">${cover(s)}<span class="sm">${chip(s.status, s.status === 'Completed' ? 'green' : s.status === 'In Progress' ? 'blue' : s.status === 'Abandoned' ? 'red' : '')}</span></button>`).join('')}</div>`;
+  if (U.sview === 'grid') return head + flt + `<div class="sgrid">${list.map(s => `<button class="sgi" data-a="sOpen" data-id="${s.id}">${cover(s)}</button>`).join('')}</div>`;
   U.sidx = Math.max(0, Math.min(U.sidx, list.length - 1)); const c = list[U.sidx];
   return head + flt + `<div class="car" id="car"><button class="carb l" data-a="carMove" data-n="-1" aria-label="Previous" ${U.sidx ? '' : 'disabled'}>‹</button><div class="stage">${list.map((s, i) => { const o = i - U.sidx, a = Math.abs(o); if (a > 4) return ''; return `<button class="cbook" style="transform:translateX(${o * 62}%) translateZ(${-a * 150}px) rotateY(${o ? (o < 0 ? 42 : -42) : 0}deg);z-index:${50 - a};opacity:${a > 3 ? 0 : 1 - a * 0.16}" data-a="carPick" data-i="${i}" data-id="${s.id}" aria-label="${esc(s.name)}" ${a > 3 ? 'tabindex="-1"' : ''}>${cover(s)}</button>`; }).join('')}</div><button class="carb r" data-a="carMove" data-n="1" aria-label="Next" ${U.sidx < list.length - 1 ? '' : 'disabled'}>›</button></div>
-    <div class="carinfo"><h2>${esc(c.name)}</h2><p class="mut" style="margin:4px 0 10px">${c.genre.map(esc).join(' · ')}${c.type ? ' · ' + esc(c.type) : ''} · ${esc(c.status)} · ${stars(c.rating)} · played ${c.plays.length}×</p><button class="btn pri" data-a="sOpen" data-id="${c.id}">Open</button> <span class="mut sm">${U.sidx + 1} / ${list.length}</span></div>`;
+    <div class="carinfo"><h2>${esc(c.name)}</h2><p class="mut" style="margin:4px 0 10px">${stars(c.rating)}</p><button class="btn pri" data-a="sOpen" data-id="${c.id}">Open</button> <span class="mut sm">${U.sidx + 1} / ${list.length}</span></div>`;
 }
 A.sView = x => { U.sview = x.v; render(); };
-A.sLucky = () => { const w = S.scripts.filter(s => s.status === 'Want to Play'); if (!w.length) return; const s = w[Math.floor(Math.random() * w.length)]; toast(`🎲 ${s.name}`); A.sOpen({ id: s.id }); };
+/* 我想看: pick one at random (follows the type filter) and open it */
+A.wLucky = () => { const f = U.wf || '', w = (S.watch || []).filter(x => (x.st || 'seen') === 'want' && (!f || x.kind === f)); if (!w.length) return; const p = w[Math.floor(Math.random() * w.length)]; toast(`🎲 ${p.name}`); A.modal({ k: 'watch', id: p.id }); };
 /* ---- Spin: categories of options, picked by a wheel or a capsule (扭蛋) machine ---- */
 const SPC_D = ['#cfe3ff', '#ffd6e2', '#d3f2e3', '#fff0c2', '#e4dbff', '#ffe0c9', '#d0f0fa', '#f6dcff', '#e2f5c8', '#ffd9d0'];
 /* warm crayon colours for the orange-cat look */
@@ -1516,7 +1515,7 @@ function pgWatch() {
     + `<div class="wst">${seg('wSt', [['seen', '我看过'], ['want', '我想看']], st)}</div>`
     + `<div class="row between" style="margin-bottom:6px"><div class="chips">${[['', '全部'], ...WK].map(([k, l]) => `<button class="chip ${f === k ? 'ac' : ''}" data-a="wFilt" data-v="${k}">${l}</button>`).join('')}</div><span class="mut sm">${list.length}</span></div>`;
   if (!list.length) return head + `<div class="empty">${all.length ? 'Nothing in this type yet' : st === 'want' ? 'Tap ＋ Add to save something to watch' : 'Tap ＋ Add to log what you watched'}</div>`;
-  if (st === 'want') return head + `<div class="wgrid" style="margin-top:14px">${list.map(card).join('')}</div>`;
+  if (st === 'want') return head + `<div class="wpick"><button class="btn pri" data-a="wLucky">🎲 Pick one</button></div><div class="wgrid" style="margin-top:14px">${list.map(card).join('')}</div>`;
   const by = {}; list.forEach(w => { const k = (w.date || '').slice(0, 7) || 'none'; (by[k] = by[k] || []).push(w); });
   return head + Object.entries(by).map(([ym, ws]) => `<div class="wmo">${ym === 'none' ? 'No date' : ymLabel(ym)} · ${ws.length}</div><div class="wgrid">${ws.map(card).join('')}</div>`).join('');
 }
@@ -1549,18 +1548,21 @@ A.sBack = () => { U.scr = null; render(); };
 const SF = [['type', 'Script type'], ['date', 'Game date'], ['character', 'Character played'], ['players', 'Player count'], ['duration', 'Game duration'], ['location', 'Location'], ['gm', 'Game master'], ['who', 'Players']];
 const STABS = [['info', 'Details'], ['review', 'Review'], ['plays', 'Plays'], ['story', 'Story'], ['docs', 'Files']];
 function sInfoVal(s, k) { const last = s.plays.slice().sort((a, b) => b.date.localeCompare(a.date))[0]; return k === 'type' ? s.type : k === 'date' ? (last ? fd(last.date) : '') : k === 'character' ? (last ? last.character : '') : k === 'who' ? (last ? last.players.join(', ') : '') : (s.info || {})[k] || ''; }
+/* a script is just: cover, name, stars. Older play logs, reviews and files stay saved, only not shown */
 function scriptDetail(s) {
-  const head = back('sBack', 'Library') + `<section class="card"><div class="shead"><button class="sgi" data-a="tab" data-k="stab" data-v="cover" aria-label="Edit cover">${cover(s)}</button><div><h1>${esc(s.name)}</h1><div class="row" style="margin:8px 0">${s.genre.map(g => chip(g, 'ac')).join('')}${chip(s.status, s.status === 'Completed' ? 'green' : s.status === 'In Progress' ? 'blue' : s.status === 'Abandoned' ? 'red' : '')}${s.collections.map(c => chip('♥ ' + c)).join('')}</div>
-    <div class="stars" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map(i => `<button data-a="sRate" data-v="${i}" aria-label="${i} star${i > 1 ? 's' : ''}">${i <= s.rating ? '★' : '☆'}</button>`).join('')} <span class="sm mut">${s.rating ? s.rating + ' / 5' : 'Unrated'}</span>${s.rating ? ` <button class="lnk sm" data-a="sRate" data-v="0">Clear</button>` : ''}</div>
-    <p class="mut sm" style="margin:6px 0 12px">Played ${s.plays.length}×${s.plays.length ? ' · last ' + fd(s.plays.slice().sort((a, b) => b.date.localeCompare(a.date))[0].date) : ''}</p>${s.intro ? `<p style="margin:0 0 12px">${esc(s.intro)}</p>` : ''}
-    <div class="row"><button class="btn pri" data-a="modal" data-k="play">＋ Play</button><button class="btn" data-a="modal" data-k="sEdit">Edit</button><label class="btn upl">📷 Cover<input type="file" accept="image/*" data-c="cvFile" hidden></label></div></div></div></section>`;
-  return head + tabs('stab', STABS, U.stab) + (U.stab === 'cover' ? back('tab', 'Done', 'data-k="stab" data-v="info"') : '') + ({ info: sInfo, story: sStory, review: sReview, plays: sPlays, docs: sDocs, cover: sCover }[U.stab])(s);
+  return back('sBack', 'Library') + `<section class="card sdet"><label class="sgi upl" aria-label="Upload cover">${cover(s)}<input type="file" accept="image/*" data-c="cvFile" hidden><span class="scam">📷</span></label>
+    <div class="sdn"><h1>${esc(s.name)}</h1><button class="ib" data-a="modal" data-k="sName" aria-label="Rename">✎</button></div>
+    <div class="stars" role="group" aria-label="Rating">${[1, 2, 3, 4, 5].map(i => `<button data-a="sRate" data-v="${i}" aria-label="${i} star${i > 1 ? 's' : ''}">${i <= s.rating ? '★' : '☆'}</button>`).join('')}</div>
+    <div class="mut sm">${s.rating ? s.rating + ' / 5' : 'Unrated'}${s.rating ? ` · <button class="lnk sm" data-a="sRate" data-v="0">Clear</button>` : ''}</div></section>
+    <div style="text-align:center"><button class="lnk danger" data-a="sDel">Delete this script</button></div>`;
 }
+MOD.sName = () => ({ title: 'Rename', body: `<form id="fSnm" data-f="sName" class="fgrid one"><label class="field"><span>Script name</span><input name="name" value="${esc(scr(U.scr).name)}" required autocomplete="off"></label></form>`, foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fSnm">Save</button>` });
+F.sName = v => { scr(U.scr).name = v.name.trim(); closeModal(); toast('Saved'); commit(); };
 function sInfo(s) { const hide = s.hide || []; return `<section class="card"><dl class="dd">${SF.filter(([k]) => !hide.includes(k)).map(([k, l]) => `<dt>${l}</dt><dd>${esc(sInfoVal(s, k)) || '<span class="mut">—</span>'}</dd>`).join('')}${(s.custom || []).map(c => `<dt>${esc(c.k)}</dt><dd>${esc(c.v) || '—'}</dd>`).join('')}</dl></section><div style="text-align:center"><button class="lnk danger" data-a="sDel">Delete this script</button></div>`; }
 A.sRate = x => { scr(U.scr).rating = +x.v; commit(); };
-MOD.sNew = () => ({ title: 'New script', body: `<form id="fSn" data-f="sNew" class="fgrid"><label class="field full"><span>Script name *</span><input name="name" required></label><label class="field"><span>Status</span><select name="status">${opts(SSTAT, 'Completed')}</select></label><label class="field"><span>Script type</span><input name="type" placeholder="盒装本 / 城限 / 独家"></label><div class="field full"><span>Genre</span><div class="row">${S.genres.map(g => `<label class="ck"><input type="checkbox" name="g_${esc(g)}"> ${esc(g)}</label>`).join('')}</div></div></form>`, foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fSn">Create</button>` });
+MOD.sNew = () => ({ title: 'New script', body: `<form id="fSn" data-f="sNew" class="fgrid one"><label class="field"><span>Script name</span><input name="name" required autocomplete="off"></label><label class="field"><span>Cover</span><input type="file" name="file" accept="image/*"></label></form>`, foot: `<button class="btn ghost" data-a="closeModal">Cancel</button><button class="btn pri" form="fSn">Create</button>` });
 const COLORS = ['#5b3a29', '#24364f', '#2f5641', '#6b2e46', '#5a4fb3', '#e86a5c', '#17171a', '#a7792c'];
-F.sNew = v => { const s = { id: uid(), name: v.name.trim(), type: v.type.trim(), genre: S.genres.filter(g => v['g_' + g]), status: v.status, rating: 0, created: today(), cover: { mode: 'custom', bg: COLORS[S.scripts.length % COLORS.length], fg: '#fff', font: 'serif', deco: 'frame', img: '' }, info: {}, custom: [], hide: [], intro: '', world: '', background: '', sections: [], review: {}, collections: [], plays: [], docs: [] }; S.scripts.push(s); U.scr = s.id; U.stab = 'info'; closeModal(); toast('Script added'); commit(); };
+F.sNew = async (v, f, fd_) => { const file = fd_.get('file'), img = file && file.size ? await readFile(file) : ''; const s = { id: uid(), name: v.name.trim(), type: '', genre: [], status: 'Completed', rating: 0, created: today(), cover: { mode: img ? 'image' : 'custom', bg: COLORS[S.scripts.length % COLORS.length], fg: '#fff', font: 'serif', deco: 'frame', img: img || '' }, info: {}, custom: [], hide: [], intro: '', world: '', background: '', sections: [], review: {}, collections: [], plays: [], docs: [] }; S.scripts.push(s); U.scr = s.id; U.stab = 'info'; closeModal(); toast('Script added'); commit(); };
 MOD.sEdit = () => { const s = scr(U.scr), hide = s.hide || [], cf = [...(s.custom || []), { k: '', v: '' }, { k: '', v: '' }];
   return { title: 'Edit details', wide: true, body: `<form id="fSe" data-f="sEdit" class="fgrid"><label class="field full"><span>Script name *</span><input name="name" value="${esc(s.name)}" required></label><label class="field"><span>Status</span><select name="status">${opts(SSTAT, s.status)}</select></label><label class="field"><span>Script type</span><input name="type" value="${esc(s.type || '')}"></label>${[['players', 'Player count'], ['duration', 'Game duration'], ['location', 'Location'], ['gm', 'Game master']].map(([k, l]) => `<label class="field"><span>${l}</span><input name="i_${k}" value="${esc((s.info || {})[k] || '')}"></label>`).join('')}<label class="field full"><span>Short introduction</span><textarea name="intro" rows="2">${esc(s.intro)}</textarea></label>
     <div class="field full"><span>Genre</span><div class="row">${S.genres.map(g => `<label class="ck"><input type="checkbox" name="g_${esc(g)}" ${s.genre.includes(g) ? 'checked' : ''}> ${esc(g)}</label>`).join('')}</div></div>
